@@ -13,6 +13,7 @@ from datetime import datetime, timezone, timedelta
 # Caminhos exatos no GitHub / Repositório
 CAMINHO_SEGMENTOS = "data/Fato_Segmentos.xlsx"
 CAMINHO_VERTICAIS = "data/Fato_Verticais.xlsx"
+CAMINHO_VERBETES = "data/verbetes.json"
 CAMINHO_CTI = "assets/CTI.png"
 CAMINHO_LOGO_HORIZONTAL = "assets/Logotipo Horizontal SPAI.png"
 CAMINHO_LOGO_SPAI_VERTICAL = "assets/SPAI_Vertical.png"
@@ -31,6 +32,70 @@ def normalizar_texto(txt):
     txt = txt.strip().lower()
     txt = unicodedata.normalize('NFKD', txt).encode('ASCII', 'ignore').decode('utf-8')
     return txt
+
+# Higieniza artefatos de quebra de página do PDF nos textos dos verbetes
+def limpar_texto_verbete(txt):
+    if not isinstance(txt, str):
+        return ""
+    txt = re.sub(r"\s*\d+\s*DICIONÁRIO DO FOMENTO À INOVAÇÃO NO BRASIL\s*\d+\s*", " ", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt
+
+# Carrega e higieniza a lista de verbetes de data/verbetes.json
+@st.cache_data(ttl=300)
+def carregar_verbetes_json(caminho_json):
+    if not os.path.exists(caminho_json):
+        return None
+    try:
+        with open(caminho_json, "r", encoding="utf-8") as f:
+            dados = json.load(f)
+        return processar_lista_verbetes(dados)
+    except Exception:
+        return None
+
+def processar_lista_verbetes(dados_brutos):
+    if not isinstance(dados_brutos, list):
+        return []
+    lista_limpa = []
+    for item in dados_brutos:
+        if not isinstance(item, dict):
+            continue
+        verbete = limpar_texto_verbete(item.get("verbete", ""))
+        definicao = limpar_texto_verbete(item.get("definicao", ""))
+        referencia = limpar_texto_verbete(item.get("referencia", ""))
+        if not verbete or not definicao:
+            continue
+        primeira_letra = normalizar_texto(verbete)[:1].upper()
+        if not primeira_letra or not primeira_letra.isalpha():
+            primeira_letra = "#"
+        lista_limpa.append({
+            "verbete": verbete,
+            "definicao": definicao,
+            "referencia": referencia,
+            "letra": primeira_letra,
+        })
+    lista_limpa.sort(key=lambda x: normalizar_texto(x["verbete"]))
+    return lista_limpa
+
+# Formata a referência transformando URLs em links clicáveis seguros
+def formatar_referencia_html(ref_txt):
+    if not ref_txt:
+        return ""
+    partes = re.split(r"(https?://[^\s<>\"']+)", ref_txt)
+    resultado = []
+    for parte in partes:
+        if parte.startswith(("http://", "https://")):
+            url_limpa = parte.rstrip(".,;)")
+            sufixo = parte[len(url_limpa):]
+            url_esc = html.escape(url_limpa, quote=True)
+            resultado.append(
+                f'<a href="{url_esc}" target="_blank" rel="noopener noreferrer" '
+                f'style="color:#005f73; font-weight:600; text-decoration:underline; word-break:break-all;">'
+                f'{html.escape(url_limpa)}</a>{html.escape(sufixo)}'
+            )
+        else:
+            resultado.append(html.escape(parte))
+    return "".join(resultado)
 
 # Padroniza o rótulo de exibição da categoria no formato institucional
 def formatar_categoria_exibicao(cat):
@@ -546,7 +611,7 @@ st.markdown("""
         color: #ffffff !important;
     }
 
-    /* Pills (Nível 2 - Subcategorias) */
+    /* Pills (Nível 2 - Subcategorias e Filtro Alfabético) */
     div[data-testid="stPills"] {
         margin-top: 2px !important;
         margin-bottom: 6px !important;
@@ -804,6 +869,64 @@ st.markdown("""
         line-height: 1.5;
     }
 
+    /* Cards de Verbetes (Dicionário de Inovação) */
+    .verbete-card {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-left: 5px solid #005f73;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .verbete-card:hover {
+        border-color: #0a9396;
+        box-shadow: 0 4px 12px rgba(0, 95, 115, 0.10);
+    }
+    .verbete-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+    .verbete-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        color: #005f73;
+        letter-spacing: 0.2px;
+        line-height: 1.3;
+    }
+    .verbete-badge-letra {
+        background-color: #e6f4f1;
+        color: #005f73;
+        border: 1px solid #94d2bd;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 9px;
+        border-radius: 999px;
+        flex-shrink: 0;
+    }
+    .verbete-definicao {
+        font-size: 13.5px;
+        color: #1e293b;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+    .verbete-referencia {
+        font-size: 11.5px;
+        color: #475569;
+        background-color: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        padding: 8px 10px;
+        border-radius: 6px;
+        line-height: 1.45;
+    }
+    .verbete-referencia strong {
+        color: #0f172a;
+    }
+
     /* Grade de Cards de Distribuição (Verticais Tecnológicas e Segmentos de Mercado) */
     .dist-grid-top {
         display: grid;
@@ -967,6 +1090,7 @@ def carregar_excel_fato(caminho_exato):
 df_spai = carregar_base_geral()
 df_segmentos = carregar_excel_fato(CAMINHO_SEGMENTOS)
 df_verticais = carregar_excel_fato(CAMINHO_VERTICAIS)
+lista_verbetes = carregar_verbetes_json(CAMINHO_VERBETES)
 
 # Função para consultar Verticais e Segmentos de um ambiente específico
 def buscar_detalhes_ambiente(nome_ambiente):
@@ -1204,7 +1328,7 @@ if os.path.exists(CAMINHO_LOGO_HORIZONTAL):
 
 painel_selecionado = st.sidebar.radio(
     "Navegação por Painel:",
-    ["Visão Geral", "Verticais Tecnológicas", "Segmentos de Mercado"],
+    ["Visão Geral", "Verticais Tecnológicas", "Segmentos de Mercado", "Dicionário de Inovação"],
     index=0
 )
 
@@ -1976,6 +2100,118 @@ elif painel_selecionado == "Segmentos de Mercado":
         "Ajudam a identificar oportunidades de <i>Open Innovation</i> (Inovação Aberta) com grandes corporações e a direcionar novos negócios para mercados com alto potencial de tração e escala."
     )
     renderizar_painel_fato(df_segmentos, "Segmento de Mercado", "Segmentos de Mercado", explicacao_segmentos)
+
+# ====================================================
+# PAINEL 4: DICIONÁRIO DE INOVAÇÃO
+# ====================================================
+elif painel_selecionado == "Dicionário de Inovação":
+    st.title("Dicionário do Fomento à Inovação no Brasil")
+    st.caption("Glossário de conceitos, instrumentos legais, mecanismos financeiros e termos técnicos do ecossistema de ciência, tecnologia e inovação")
+
+    st.markdown("""
+    <div class="concept-card">
+        <div class="concept-title">📖 Referência Conceitual e Normativa</div>
+        <div class="concept-text">
+            Este dicionário reúne definições técnicas, econômicas e jurídicas utilizadas nas políticas públicas de <b>Ciência, Tecnologia e Inovação (CT&I)</b> no Brasil, 
+            apoiando gestores de ambientes de inovação, empreendedores, pesquisadores e instituições na compreensão de instrumentos de fomento, propriedade intelectual e compras públicas.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    verbetes_ativos = lista_verbetes
+    if verbetes_ativos is None:
+        st.warning("⚠️ O arquivo `data/verbetes.json` não foi localizado no repositório.")
+        up_json = st.file_uploader("Enviar arquivo `verbetes.json`", type=["json"], key="up_verbetes_json")
+        if up_json is not None:
+            try:
+                dados_up = json.load(up_json)
+                verbetes_ativos = processar_lista_verbetes(dados_up)
+                st.success("Arquivo JSON carregado com sucesso!")
+            except Exception as e:
+                st.error(f"Erro ao ler o arquivo JSON: {e}")
+
+    if verbetes_ativos:
+        letras_disponiveis = sorted(list({v["letra"] for v in verbetes_ativos}))
+        opcoes_letras = ["Todas"] + letras_disponiveis
+
+        if "busca_verbete_dic" not in st.session_state:
+            st.session_state["busca_verbete_dic"] = ""
+        if "letra_verbete_dic" not in st.session_state or st.session_state["letra_verbete_dic"] not in opcoes_letras:
+            st.session_state["letra_verbete_dic"] = "Todas"
+
+        def limpar_filtros_dic():
+            st.session_state["busca_verbete_dic"] = ""
+            st.session_state["letra_verbete_dic"] = "Todas"
+
+        col_b, col_rst = st.columns([6, 1], vertical_alignment="center")
+        with col_b:
+            termo_dic = st.text_input(
+                label="Buscar termo",
+                placeholder="🔎 Buscar verbete ou palavra-chave na definição (ex: Subvenção, ICT, Startup, Lei do Bem, TRL)...",
+                key="busca_verbete_dic",
+                label_visibility="collapsed",
+            )
+        with col_rst:
+            st.button("↺ Limpar", key="btn_limpar_dic", on_click=limpar_filtros_dic, use_container_width=True)
+
+        st.markdown("<div style='font-size:12.5px; font-weight:700; color:#475569; margin: 4px 0 4px 0;'>Índice Alfabético:</div>", unsafe_allow_html=True)
+        if hasattr(st, "pills"):
+            letra_sel = st.pills(
+                label="Índice Alfabético",
+                options=opcoes_letras,
+                key="letra_verbete_dic",
+                label_visibility="collapsed",
+            )
+            if not letra_sel:
+                letra_sel = "Todas"
+        else:
+            letra_sel = st.selectbox("Índice Alfabético:", opcoes_letras, key="letra_verbete_dic_sel", label_visibility="collapsed")
+
+        termo_norm_dic = normalizar_texto(termo_dic)
+        verbetes_filtrados = [
+            v for v in verbetes_ativos
+            if (letra_sel == "Todas" or v["letra"] == letra_sel)
+            and (
+                not termo_norm_dic
+                or termo_norm_dic in normalizar_texto(v["verbete"])
+                or termo_norm_dic in normalizar_texto(v["definicao"])
+            )
+        ]
+
+        st.markdown("---")
+
+        dk1, dk2, dk3 = st.columns(3)
+        dk1.markdown(f'<div class="metric-card"><div class="metric-val">{len(verbetes_ativos)}</div><div class="metric-lbl">Verbetes no Dicionário</div></div>', unsafe_allow_html=True)
+        dk2.markdown(f'<div class="metric-card"><div class="metric-val">{len(verbetes_filtrados)}</div><div class="metric-lbl">Verbetes Exibidos</div></div>', unsafe_allow_html=True)
+        dk3.markdown(f'<div class="metric-card"><div class="metric-val">{len(letras_disponiveis)}</div><div class="metric-lbl">Letras Indexadas</div></div>', unsafe_allow_html=True)
+
+        st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
+
+        if not verbetes_filtrados:
+            st.info("Nenhum verbete encontrado para os critérios de busca selecionados.")
+        else:
+            for item_v in verbetes_filtrados:
+                verbete_esc = html.escape(item_v["verbete"])
+                definicao_esc = html.escape(item_v["definicao"])
+                letra_esc = html.escape(item_v["letra"])
+                ref_html = formatar_referencia_html(item_v["referencia"])
+
+                bloco_ref = (
+                    f'<div class="verbete-referencia"><strong>Referência:</strong> {ref_html}</div>'
+                    if ref_html else ""
+                )
+
+                st.markdown(
+                    f'<div class="verbete-card">'
+                    f'<div class="verbete-header">'
+                    f'<div class="verbete-title">{verbete_esc}</div>'
+                    f'<span class="verbete-badge-letra">{letra_esc}</span>'
+                    f'</div>'
+                    f'<div class="verbete-definicao">{definicao_esc}</div>'
+                    f'{bloco_ref}'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
 
 # ----------------------------------------------------
 # RODAPÉ
