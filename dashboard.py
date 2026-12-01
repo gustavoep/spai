@@ -98,6 +98,104 @@ def formatar_referencia_html(ref_txt):
             resultado.append(html.escape(parte))
     return "".join(resultado)
 
+# Extrai todas as datas DD/MM/AAAA de um texto de prazo
+def extrair_datas_prazo(texto_prazo: str):
+    datas_encontradas = []
+    for d_str in re.findall(r"\b(\d{2}/\d{2}/\d{4})\b", texto_prazo or ""):
+        try:
+            datas_encontradas.append(datetime.strptime(d_str, "%d/%m/%Y").date())
+        except ValueError:
+            continue
+    return datas_encontradas
+
+# Separa cada chamada individual da página da FAPESP e filtra somente inscrições abertas
+def parsear_chamadas_fapesp(markdown_bruto: str, data_hoje):
+    if not markdown_bruto:
+        return []
+
+    linhas = [ln.strip() for ln in markdown_bruto.splitlines() if ln.strip()]
+    blocos = []
+    bloco_atual = []
+
+    for ln in linhas:
+        ln_limpa = re.sub(r"^[#*\-\s]+", "", ln).strip()
+        if re.match(r"^Chamada\s+FAPESP\s+\d+/\d{4}", ln_limpa, flags=re.IGNORECASE):
+            if len(bloco_atual) > 1:
+                titulo_anterior = bloco_atual.pop()
+                blocos.append(bloco_atual)
+                bloco_atual = [titulo_anterior, ln_limpa]
+            else:
+                bloco_atual.append(ln_limpa)
+        else:
+            bloco_atual.append(ln_limpa)
+
+    if bloco_atual:
+        blocos.append(bloco_atual)
+
+    editais_abertos = []
+    for bloco in blocos:
+        idx_cod = next(
+            (idx for idx, txt in enumerate(bloco) if re.match(r"^Chamada\s+FAPESP\s+\d+/\d{4}", txt, flags=re.IGNORECASE)),
+            None,
+        )
+        if idx_cod is None:
+            continue
+
+        titulo_raw = bloco[idx_cod - 1] if idx_cod > 0 else bloco[idx_cod]
+        m_link = re.search(r"\[([^\]]+)\]\((https?://[^\)]+)\)", titulo_raw)
+        if m_link:
+            titulo = m_link.group(1).strip()
+            link_direto = m_link.group(2).strip()
+        else:
+            titulo = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", titulo_raw).strip()
+            link_direto = "https://fapesp.br/chamadas/"
+
+        codigo_chamada = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", bloco[idx_cod]).strip()
+        prazo_texto = ""
+        apoio_texto = "FAPESP"
+        descricao_partes = []
+
+        for txt in bloco[idx_cod + 1:]:
+            txt_sem_md = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", txt).strip()
+            if not txt_sem_md:
+                continue
+            t_norm = normalizar_texto(txt_sem_md)
+
+            if any(k in t_norm for k in ["data limite", "data-limite", "prazo final", "prazos para recebimento", "submissao", "fluxo continuo"]):
+                prazo_texto = txt_sem_md
+            elif t_norm.startswith("apoio:"):
+                apoio_texto = txt_sem_md.split(":", 1)[1].strip()
+            else:
+                if link_direto == "https://fapesp.br/chamadas/":
+                    m_sub = re.search(r"\((https?://[^\)]+)\)", txt)
+                    if m_sub:
+                        link_direto = m_sub.group(1).strip()
+                if len(txt_sem_md) > 25:
+                    descricao_partes.append(txt_sem_md)
+
+        datas_prazo = extrair_datas_prazo(prazo_texto)
+        eh_fluxo_continuo = "fluxo continuo" in normalizar_texto(prazo_texto)
+
+        if datas_prazo:
+            if max(datas_prazo) < data_hoje:
+                continue
+        elif not eh_fluxo_continuo:
+            continue
+
+        editais_abertos.append({
+            "Título": titulo,
+            "Chamada": codigo_chamada,
+            "Prazo": prazo_texto or "Fluxo contínuo",
+            "Data_Ordenacao": min([d for d in datas_prazo if d >= data_hoje], default=datetime(2099, 12, 31).date()),
+            "Descrição": " ".join(descricao_partes).strip(),
+            "Apoio": apoio_texto,
+            "Escopo": "São Paulo",
+            "Link Oficial": link_direto,
+        })
+
+    editais_abertos.sort(key=lambda x: x["Data_Ordenacao"])
+    return editais_abertos
+
 # Busca dinâmica de editais e programas em aberto via Tavily (cache de 24 horas)
 @st.cache_data(ttl=86400, show_spinner=False)
 def buscar_editais_atualizados(escopo: str, termo_extra: str = ""):
@@ -111,43 +209,51 @@ def buscar_editais_atualizados(escopo: str, termo_extra: str = ""):
 
     client = TavilyClient(api_key=api_key)
     agora_br = datetime.now(FUSO_BRASILIA)
-    ano_atual = agora_br.year
+    hoje_br = agora_br.date()
+    registros = []
 
     if escopo == "São Paulo":
-        query = f"inscrições abertas editais startups inovação aceleração São Paulo FAPESP InvestSP Sebrae SP {ano_atual} {termo_extra}"
+        extracao = client.extract(urls=["https://fapesp.br/chamadas/"])
+        for item in extracao.get("results", []):
+            raw_content = item.get("raw_content", "")
+            registros.extend(parsear_chamadas_fapesp(raw_content, hoje_br))
     else:
-        query = f"inscrições abertas editais startups inovação aceleração nacional Brasil FINEP InovAtiva {ano_atual} {termo_extra}"
+        ano_atual = agora_br.year
+        resposta = client.search(
+            query=f"chamada pública edital inscrições abertas data limite submissão {ano_atual} FINEP CNPq InovAtiva {termo_extra}",
+            search_depth="advanced",
+            max_results=10,
+            include_domains=["finep.gov.br", "gov.br", "inovativa.online", "cnpq.br"],
+        )
+        for item in resposta.get("results", []):
+            titulo = (item.get("title") or "").strip()
+            conteudo = (item.get("content") or "").strip()
+            datas = extrair_datas_prazo(conteudo)
+            if datas and max(datas) < hoje_br:
+                continue
+            prazo_str = f"Prazo identificado: {max(datas).strftime('%d/%m/%Y')}" if datas else "Consultar edital"
+            registros.append({
+                "Título": titulo,
+                "Chamada": "Chamada Nacional",
+                "Prazo": prazo_str,
+                "Data_Ordenacao": min([d for d in datas if d >= hoje_br], default=datetime(2099, 12, 31).date()),
+                "Descrição": conteudo[:320] + ("..." if len(conteudo) > 320 else ""),
+                "Apoio": "Governo Federal / Agências Nacionais",
+                "Escopo": "Nacional",
+                "Link Oficial": item.get("url", ""),
+            })
 
-    resposta = client.search(
-        query=query,
-        search_depth="advanced",
-        max_results=8,
-        include_domains=[
-            "inovacao.sp.gov.br",
-            "fapesp.br",
-            "sebraesp.com.br",
-            "finep.gov.br",
-            "inovativa.online",
-            "capitaai.com.br",
-            "gov.br",
-            "startse.com",
-            "abstartups.com.br",
-        ],
-    )
+    df_res = pd.DataFrame(registros)
 
-    resultados = []
-    for item in resposta.get("results", []):
-        conteudo_raw = (item.get("content") or "").strip()
-        resumo_fmt = (conteudo_raw[:240] + "...") if len(conteudo_raw) > 240 else conteudo_raw
-        resultados.append({
-            "Título / Programa": item.get("title", ""),
-            "Escopo": escopo,
-            "Resumo": resumo_fmt,
-            "Link Oficial": item.get("url", ""),
-            "Relevância": round(item.get("score", 0) * 100, 1),
-        })
+    if not df_res.empty and termo_extra.strip():
+        t_norm = normalizar_texto(termo_extra)
+        mask = df_res.apply(
+            lambda r: t_norm in normalizar_texto(f"{r['Título']} {r['Chamada']} {r['Descrição']} {r['Apoio']}"),
+            axis=1,
+        )
+        df_res = df_res[mask].reset_index(drop=True)
 
-    return pd.DataFrame(resultados), agora_br.strftime("%d/%m/%Y às %H:%M")
+    return df_res, agora_br.strftime("%d/%m/%Y às %H:%M")
 
 # Padroniza o rótulo de exibição da categoria no formato institucional
 def formatar_categoria_exibicao(cat):
@@ -921,7 +1027,7 @@ st.markdown("""
         line-height: 1.5;
     }
 
-    /* Cards de Verbetes (Dicionário de Inovação) */
+    /* Cards de Verbetes e Editais */
     .verbete-card {
         background-color: #ffffff;
         border: 1px solid #cbd5e1;
@@ -1278,7 +1384,6 @@ def renderizar_drawer_detalhes(dados):
     tipo_esc = html.escape(dados["tipo"])
     cat_esc = html.escape(dados["categoria"])
 
-    # Bloco da Resolução de Credenciamento (apenas descrição textual)
     res_txt = dados.get("resolucao_txt", "").strip()
     if res_txt:
         res_txt_esc = html.escape(res_txt)
@@ -1294,14 +1399,12 @@ def renderizar_drawer_detalhes(dados):
             f'<div class="drawer-value"><i>Não informada na planilha.</i></div>'
         )
 
-    # Link de Site
     site_raw = dados["site"].strip()
     if site_raw:
         site_url = site_raw if site_raw.startswith(("http://", "https://")) else f"https://{site_raw}"
     else:
         site_url = f"https://www.google.com/search?q={quote(dados['nome'] + ' ' + dados['municipio'])}"
 
-    # Link de Contato
     contato_raw = dados["contato"].strip()
     if "@" in contato_raw:
         contato_url = f"mailto:{contato_raw}"
@@ -1650,7 +1753,6 @@ if painel_selecionado == "Visão Geral":
 
     st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
-    # Grupo de destaque: Parques Tecnológicos, Centros de Inovação e Incubadoras (nesta ordem)
     base_total = max(total_membros, 1)
     destaques_principais = [
         {
@@ -1732,7 +1834,6 @@ if painel_selecionado == "Visão Geral":
             unsafe_allow_html=True,
         )
 
-    # Faixa secundária: formatos complementares e Distritos de Inovação em destaque
     pct_conexao = formatar_percentual_ptbr((centros_conexao / base_total) * 100)
     pct_acel = formatar_percentual_ptbr((aceleradoras / base_total) * 100)
     pct_outros = formatar_percentual_ptbr((outros / base_total) * 100)
@@ -2268,25 +2369,26 @@ elif painel_selecionado == "Dicionário de Inovação":
 # PAINEL 5: EDITAIS E PROGRAMAS EM ABERTO
 # ====================================================
 elif painel_selecionado == "Editais e Programas em Aberto":
-    st.title("🚀 Radar de Editais de Inovação e Startups")
-    st.markdown("Monitoramento dinâmico de chamadas públicas, aceleração e fomento em **São Paulo** e no **Brasil**.")
+    st.title("🚀 Radar de Editais e Programas em Aberto")
+    hoje_fmt = datetime.now(FUSO_BRASILIA).strftime("%d/%m/%Y")
+    st.caption(f"Chamadas públicas com inscrições abertas vigentes na data da consulta ({hoje_fmt})")
 
     col_f_ed1, col_f_ed2, col_f_ed3 = st.columns([2, 2.5, 1.3], vertical_alignment="bottom")
     with col_f_ed1:
         escopo_selecionado = st.multiselect(
             "Abrangência:",
             options=["São Paulo", "Nacional"],
-            default=["São Paulo", "Nacional"],
+            default=["São Paulo"],
             key="escopo_editais_tavily",
         )
     with col_f_ed2:
         palavra_chave = st.text_input(
-            "Setor ou palavra-chave (opcional):",
-            placeholder="Ex: IA, saúde, subvenção, agro",
+            "Filtrar por palavra-chave, agência ou tema (opcional):",
+            placeholder="Ex: PIPE, BEPE, IA, CERN, Software Livre, MCTI...",
             key="palavra_chave_editais_tavily",
         )
     with col_f_ed3:
-        if st.button("🔄 Forçar atualização", use_container_width=True, key="btn_atualizar_tavily"):
+        if st.button("🔄 Atualizar agora", use_container_width=True, key="btn_atualizar_tavily"):
             buscar_editais_atualizados.clear()
             st.rerun()
 
@@ -2299,7 +2401,7 @@ elif painel_selecionado == "Editais e Programas em Aberto":
         ultima_atualizacao = ""
         chave_ausente = False
 
-        with st.spinner("Consultando fontes oficiais e agregadores..."):
+        with st.spinner("Extraindo chamadas vigentes e verificando prazos de inscrição..."):
             for escopo in escopo_selecionado:
                 try:
                     df_temp, ultima_atualizacao = buscar_editais_atualizados(escopo, palavra_chave)
@@ -2316,34 +2418,39 @@ elif painel_selecionado == "Editais e Programas em Aberto":
             df_final = pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
             if ultima_atualizacao:
-                st.caption(f"Última sincronização: **{ultima_atualizacao}** (cache válido por 24h)")
+                st.caption(f"Sincronizado em **{ultima_atualizacao}** · Exibindo **{len(df_final)}** chamadas com inscrições abertas em **{hoje_fmt}**")
 
             if df_final.empty:
-                st.info("Nenhum edital encontrado com os filtros atuais.")
+                st.info("Nenhum edital com prazo aberto encontrado para os filtros selecionados.")
             else:
-                st.dataframe(
-                    df_final,
-                    column_config={
-                        "Link Oficial": st.column_config.LinkColumn(
-                            "Link Oficial",
-                            display_text="Acessar edital 🔗",
-                        ),
-                        "Relevância": st.column_config.ProgressColumn(
-                            "Aderência",
-                            format="%.0f%%",
-                            min_value=0,
-                            max_value=100,
-                        ),
-                    },
-                    hide_index=True,
-                    use_container_width=True,
-                )
-
-                st.subheader("Detalhes das Oportunidades")
                 for _, row in df_final.iterrows():
-                    with st.expander(f"[{row['Escopo']}] {row['Título / Programa']}"):
-                        st.write(row["Resumo"])
-                        st.markdown(f"[Abrir página oficial]({row['Link Oficial']})")
+                    titulo_esc = html.escape(str(row["Título"]))
+                    chamada_esc = html.escape(str(row["Chamada"]))
+                    prazo_esc = html.escape(str(row["Prazo"]))
+                    desc_esc = html.escape(str(row["Descrição"]))
+                    apoio_esc = html.escape(str(row["Apoio"]))
+                    escopo_esc = html.escape(str(row["Escopo"]))
+                    link_esc = html.escape(str(row["Link Oficial"]), quote=True)
+
+                    st.markdown(
+                        f'<div class="verbete-card">'
+                        f'<div class="verbete-header">'
+                        f'<div class="verbete-title">{titulo_esc}</div>'
+                        f'<span class="verbete-badge-letra">{chamada_esc} · {escopo_esc}</span>'
+                        f'</div>'
+                        f'<div style="font-size:12.5px; font-weight:700; color:#b45309; background-color:#fef3c7; '
+                        f'border:1px solid #fcd34d; display:inline-block; padding:3px 10px; border-radius:6px; margin-bottom:9px;">'
+                        f'📅 {prazo_esc}'
+                        f'</div>'
+                        f'<div class="verbete-definicao">{desc_esc}</div>'
+                        f'<div class="verbete-referencia" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">'
+                        f'<span><strong>Apoio:</strong> {apoio_esc}</span>'
+                        f'<a href="{link_esc}" target="_blank" rel="noopener noreferrer" '
+                        f'style="color:#005f73; font-weight:700; text-decoration:underline;">Acessar chamada oficial ➔</a>'
+                        f'</div>'
+                        f'</div>',
+                        unsafe_allow_html=True,
+                    )
 
 # ----------------------------------------------------
 # RODAPÉ
