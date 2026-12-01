@@ -434,47 +434,53 @@ st.markdown("""
     .block-container { padding-top: 0.75rem; padding-bottom: 0.75rem; }
 
     /* ====================================================
-       ESTILOS DA BARRA LATERAL (HIERARQUIA E BALÕES INFO)
+       ESTILOS DA BARRA LATERAL (NAVEGAÇÃO ALINHADA E LIMPA)
        ==================================================== */
     section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {
         gap: 0.35rem !important;
     }
     .sidebar-section-hdr {
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.85px;
+        letter-spacing: 0.9px;
         color: #005f73;
         background-color: #e6f4f1;
         border-left: 3.5px solid #005f73;
-        padding: 5px 10px;
+        padding: 6px 10px;
         border-radius: 0 6px 6px 0;
-        margin-top: 10px;
+        margin-top: 12px;
         margin-bottom: 4px;
     }
-    .sidebar-sub-connector {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        height: 36px;
-        color: #0a9396;
-        font-size: 15px;
-        font-weight: 800;
-        padding-right: 2px;
-        user-select: none;
+    section[data-testid="stSidebar"] div[data-testid="stButton"] {
+        width: 100% !important;
     }
-    /* Botões de navegação da barra lateral */
     section[data-testid="stSidebar"] div[data-testid="stButton"] button {
         width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
         justify-content: flex-start !important;
         text-align: left !important;
         border-radius: 8px !important;
-        padding: 6px 11px !important;
-        min-height: 36px !important;
+        padding: 8px 12px !important;
+        min-height: 38px !important;
         height: auto !important;
-        font-size: 12.5px !important;
-        line-height: 1.25 !important;
         transition: all 0.15s ease !important;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stButton"] button > div,
+    section[data-testid="stSidebar"] div[data-testid="stButton"] button div[data-testid="stMarkdownContainer"] {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stButton"] button p {
+        width: 100% !important;
+        font-size: 13px !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+        text-align: left !important;
     }
     section[data-testid="stSidebar"] div[data-testid="stButton"] button[kind="secondary"] {
         background-color: #ffffff !important;
@@ -494,82 +500,32 @@ st.markdown("""
         font-weight: 700 !important;
         box-shadow: 0 2px 6px rgba(0, 95, 115, 0.22) !important;
     }
-    section[data-testid="stSidebar"] div[data-testid="stButton"] button p {
-        font-size: 12.5px !important;
-        margin: 0 !important;
-        text-align: left !important;
-    }
 
-    /* Balão de Info (?) específico da Barra Lateral */
-    .sb-tip-container {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 36px;
-        position: relative;
+    /* Subitens hierárquicos (Verticais Tecnológicas e Segmentos de Mercado) */
+    section[data-testid="stSidebar"] div[data-testid="stButton"]:has(p code) {
+        padding-left: 14px !important;
+        border-left: 2px solid #94d2bd !important;
+        margin-left: 8px !important;
+        width: calc(100% - 8px) !important;
     }
-    .sb-tip-wrap {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+    section[data-testid="stSidebar"] div[data-testid="stButton"]:has(p code) button {
+        min-height: 35px !important;
+        padding: 6px 11px !important;
     }
-    .sb-tip-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #e2e8f0;
-        color: #0f172a;
-        border: 1px solid #cbd5e1;
-        border-radius: 50%;
-        width: 19px;
-        height: 19px;
-        font-size: 11px;
-        font-weight: 800;
-        line-height: 1;
-        cursor: help;
-        transition: all 0.15s ease;
+    section[data-testid="stSidebar"] div[data-testid="stButton"]:has(p code) button p {
+        font-size: 12.5px !important;
     }
-    .sb-tip-wrap:hover .sb-tip-btn,
-    .sb-tip-wrap:focus-within .sb-tip-btn {
-        background-color: #005f73;
-        color: #ffffff;
-        border-color: #005f73;
+    section[data-testid="stSidebar"] div[data-testid="stButton"]:has(p code) button p code {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 6px 0 0 !important;
+        font-family: inherit !important;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        color: #0a9396 !important;
     }
-    .sb-tip-popover {
-        visibility: hidden;
-        opacity: 0;
-        position: absolute;
-        right: 0;
-        top: calc(100% + 7px);
-        width: 245px;
-        max-width: 78vw;
-        background-color: #0f172a;
-        color: #f8fafc;
-        border: 1px solid #334155;
-        border-left: 4px solid #0a9396;
-        border-radius: 9px;
-        padding: 10px 12px;
-        font-size: 11.5px;
-        font-weight: 400;
-        line-height: 1.45;
-        text-align: left;
-        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.32);
-        z-index: 99999;
-        pointer-events: none;
-        transition: opacity 0.16s ease, visibility 0.16s ease;
-    }
-    .sb-tip-popover strong {
-        color: #94d2bd;
-        font-weight: 700;
-        display: block;
-        margin-bottom: 3px;
-        font-size: 12px;
-    }
-    .sb-tip-wrap:hover .sb-tip-popover,
-    .sb-tip-wrap:focus-within .sb-tip-popover {
-        visibility: visible;
-        opacity: 1;
+    section[data-testid="stSidebar"] div[data-testid="stButton"]:has(p code) button[kind="primary"] p code {
+        color: #94d2bd !important;
     }
 
     /* Card de Destaque Executivo Principal - Total de Membros */
@@ -1611,7 +1567,7 @@ for _, r in df_spai.iterrows():
     }
 
 # ----------------------------------------------------
-# BARRA LATERAL - NAVEGAÇÃO HIERÁRQUICA COM BALÕES INFO
+# BARRA LATERAL - NAVEGAÇÃO HIERÁRQUICA ALINHADA
 # ----------------------------------------------------
 
 if os.path.exists(CAMINHO_CTI):
@@ -1627,93 +1583,19 @@ ESTRUTURA_MENU_SIDEBAR = [
     {
         "secao": "Análise do Ecossistema",
         "itens": [
-            {
-                "id": "Visão Geral",
-                "rotulo": "Visão Geral",
-                "subitem": False,
-                "descricao": "Panorama consolidado dos ambientes credenciados em São Paulo, com indicadores-chave, mapa e distribuição geográfica.",
-            },
-            {
-                "id": "Verticais Tecnológicas",
-                "rotulo": "Verticais Tecnológicas",
-                "subitem": True,
-                "descricao": "Áreas de especialização e tecnologias desenvolvidas nesses ambientes.",
-            },
-            {
-                "id": "Segmentos de Mercado",
-                "rotulo": "Segmentos de Mercado",
-                "subitem": True,
-                "descricao": "Setores econômicos e cadeias produtivas atendidas pelas empresas e startups vinculadas aos ambientes.",
-            },
+            {"id": "Visão Geral", "rotulo": "Visão Geral", "subitem": False},
+            {"id": "Verticais Tecnológicas", "rotulo": "`↳` Verticais Tecnológicas", "subitem": True},
+            {"id": "Segmentos de Mercado", "rotulo": "`↳` Segmentos de Mercado", "subitem": True},
         ],
     },
     {
         "secao": "Apoio e Oportunidades",
         "itens": [
-            {
-                "id": "Dicionário de Inovação",
-                "rotulo": "Dicionário de Inovação",
-                "subitem": False,
-                "descricao": "Glossário técnico com conceitos, tipologias de ambientes e definições metodológicas dos indicadores da plataforma.",
-            },
-            {
-                "id": "Editais e Programas em Aberto",
-                "rotulo": "Editais e Programas em Aberto",
-                "subitem": False,
-                "descricao": "Central de chamadas públicas, linhas de fomento e programas de apoio vigentes no estado.",
-            },
+            {"id": "Dicionário de Inovação", "rotulo": "Dicionário de Inovação", "subitem": False},
+            {"id": "Editais e Programas em Aberto", "rotulo": "Editais e Programas em Aberto", "subitem": False},
         ],
     },
 ]
-
-def renderizar_item_sidebar(item_cfg):
-    painel_id = item_cfg["id"]
-    rotulo = item_cfg["rotulo"]
-    eh_subitem = item_cfg["subitem"]
-    desc_esc = html.escape(item_cfg["descricao"])
-    titulo_esc = html.escape(rotulo)
-    ativo = st.session_state["painel_ativo_spai"] == painel_id
-
-    tooltip_html = (
-        f'<div class="sb-tip-container">'
-        f'<span class="sb-tip-wrap">'
-        f'<span class="sb-tip-btn" tabindex="0" aria-label="Sobre {titulo_esc}">?</span>'
-        f'<div class="sb-tip-popover" role="tooltip">'
-        f'<strong>{titulo_esc}</strong>'
-        f'{desc_esc}'
-        f'</div>'
-        f'</span>'
-        f'</div>'
-    )
-
-    if eh_subitem:
-        c_indent, c_btn, c_info = st.sidebar.columns([0.55, 4.45, 0.95], vertical_alignment="center")
-        with c_indent:
-            st.markdown('<div class="sidebar-sub-connector">↳</div>', unsafe_allow_html=True)
-        with c_btn:
-            if st.button(
-                rotulo,
-                key=f"nav_btn_{painel_id}",
-                type="primary" if ativo else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["painel_ativo_spai"] = painel_id
-                st.rerun()
-        with c_info:
-            st.markdown(tooltip_html, unsafe_allow_html=True)
-    else:
-        c_btn, c_info = st.sidebar.columns([5.0, 0.95], vertical_alignment="center")
-        with c_btn:
-            if st.button(
-                rotulo,
-                key=f"nav_btn_{painel_id}",
-                type="primary" if ativo else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["painel_ativo_spai"] = painel_id
-                st.rerun()
-        with c_info:
-            st.markdown(tooltip_html, unsafe_allow_html=True)
 
 for bloco_sec in ESTRUTURA_MENU_SIDEBAR:
     st.sidebar.markdown(
@@ -1721,7 +1603,16 @@ for bloco_sec in ESTRUTURA_MENU_SIDEBAR:
         unsafe_allow_html=True,
     )
     for item_nav in bloco_sec["itens"]:
-        renderizar_item_sidebar(item_nav)
+        painel_id = item_nav["id"]
+        ativo = st.session_state["painel_ativo_spai"] == painel_id
+        if st.sidebar.button(
+            item_nav["rotulo"],
+            key=f"nav_btn_{painel_id}",
+            type="primary" if ativo else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["painel_ativo_spai"] = painel_id
+            st.rerun()
 
 painel_selecionado = st.session_state["painel_ativo_spai"]
 
