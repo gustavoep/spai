@@ -188,71 +188,79 @@ def carregar_editais_egide_sp():
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
         ),
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
+        "Accept": "text/html,application/xhtml+xml,application/json,text/csv,*/*;q=0.8",
         "Accept-Language": "pt-BR,pt;q=0.9",
     }
 
-    html_texto = ""
     try:
         req = Request(URL_EGIDE_BASE, headers=headers_http)
         with urlopen(req, timeout=20) as resp:
-            charset = resp.headers.get_content_charset() or "utf-8"
-            html_texto = resp.read().decode(charset, errors="replace")
+            html_texto = resp.read().decode(resp.headers.get_content_charset() or "utf-8", errors="replace")
     except Exception:
-        html_texto = ""
+        return pd.DataFrame()
 
-    # Camada 1: Tabela HTML direta no documento inicial
-    if html_texto:
-        df_camada1 = extrair_tabela_bloco_html(html_texto)
-        if not df_camada1.empty:
-            return df_camada1
+    # 1. Verifica se a tabela já está no HTML inicial
+    df_html = extrair_tabela_bloco_html(html_texto)
+    if not df_html.empty:
+        return df_html
 
-        # Camada 2: Descoberta de endpoints JSON/dados referenciados nos scripts do painel
-        rotas_candidatas = set(re.findall(r'["\']([^"\']+\.json(?:\?[^"\']*)?)["\']', html_texto, flags=re.IGNORECASE))
-        scripts_js = re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', html_texto, flags=re.IGNORECASE)
-        for src in scripts_js[:6]:
-            try:
-                js_url = urljoin(URL_EGIDE_BASE, src)
-                with urlopen(Request(js_url, headers=headers_http), timeout=12) as r_js:
-                    js_txt = r_js.read().decode("utf-8", errors="replace")
-                for rota in re.findall(r'["\']([^"\']*(?:api|dados|editais|chamadas|panorama|oportunidades)[^"\']*\.json[^"\']*)["\']', js_txt, flags=re.IGNORECASE):
-                    rotas_candidatas.add(rota)
-            except Exception:
-                continue
+    # 2. Inspeciona scripts da página para encontrar endpoints CSV, Google Sheets ou JSON
+    urls_dados = set()
+    # Links diretos no HTML
+    for m in re.findall(r'https?://[^\s"\'<>]+(?:gviz/tq|pub\?output=csv|\.csv|\.json)[^\s"\'<>]*', html_texto):
+        urls_dados.add(m)
 
-        for rota in rotas_candidatas:
-            try:
-                url_json = urljoin(URL_EGIDE_BASE, rota)
-                with urlopen(Request(url_json, headers=headers_http), timeout=12) as r_j:
-                    dados_j = json.loads(r_j.read().decode("utf-8", errors="replace"))
-                if isinstance(dados_j, list) and dados_j and isinstance(dados_j[0], dict):
-                    df_j = filtrar_sp_e_nacionais(pd.DataFrame(dados_j))
-                    if not df_j.empty:
-                        return df_j
-                elif isinstance(dados_j, dict):
-                    for v in dados_j.values():
-                        if isinstance(v, list) and v and isinstance(v[0], dict):
-                            df_j = filtrar_sp_e_nacionais(pd.DataFrame(v))
-                            if not df_j.empty:
-                                return df_j
-            except Exception:
-                continue
+    # Busca nos bundles JS carregados pela página
+    scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', html_texto, flags=re.IGNORECASE)
+    for src in scripts[:8]:
+        try:
+            js_url = urljoin(URL_EGIDE_BASE, src)
+            with urlopen(Request(js_url, headers=headers_http), timeout=15) as r_js:
+                js_txt = r_js.read().decode("utf-8", errors="replace")
 
-    # Camada 3: Renderização automática em navegador headless (Playwright) para executar #uf=SP
-    try:
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            page = browser.new_page()
-            page.goto(URL_EGIDE_SP, wait_until="networkidle", timeout=35000)
-            page.wait_for_selector("table", timeout=15000)
-            html_renderizado = page.content()
-            browser.close()
-        df_camada3 = extrair_tabela_bloco_html(html_renderizado)
-        if not df_camada3.empty:
-            return df_camada3
-    except Exception:
-        pass
+            # Captura URLs de Google Sheets, CSVs ou APIs JSON embutidas no código
+            for m in re.findall(r'https?://[^\s"\'<>]+(?:docs\.google\.com/spreadsheets|gviz/tq|\.csv|\.json|/api/)[^\s"\'<>]*', js_txt):
+                urls_dados.add(m)
+
+            # Captura IDs de planilhas do Google Sheets (44 caracteres alfanuméricos)
+            for sheet_id in re.findall(r'["\']([a-zA-Z0-9-_]{44})["\']', js_txt):
+                urls_dados.add(f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv")
+        except Exception:
+            continue
+
+    # 3. Consulta cada fonte descoberta e filtra São Paulo + Nacionais
+    for url_fonte in urls_dados:
+        try:
+            if "docs.google.com/spreadsheets" in url_fonte and "out:csv" not in url_fonte:
+                m_id = re.search(r"/d/([a-zA-Z0-9-_]+)", url_fonte)
+                if m_id:
+                    url_fonte = f"https://docs.google.com/spreadsheets/d/{m_id.group(1)}/gviz/tq?tqx=out:csv"
+
+            with urlopen(Request(url_fonte, headers=headers_http), timeout=15) as r_dados:
+                conteudo = r_dados.read().decode("utf-8", errors="replace")
+
+            # Tenta ler como CSV
+            if "," in conteudo or ";" in conteudo:
+                try:
+                    df_csv = pd.read_csv(StringIO(conteudo))
+                    if df_csv.shape[1] >= 3 and len(df_csv) > 0:
+                        df_filtrado = filtrar_sp_e_nacionais(df_csv)
+                        if not df_filtrado.empty:
+                            return df_filtrado
+                except Exception:
+                    pass
+
+            # Tenta ler como JSON
+            if conteudo.strip().startswith(("{", "[")):
+                dados_j = json.loads(conteudo)
+                listas = [dados_j] if isinstance(dados_j, list) else [v for v in dados_j.values() if isinstance(v, list)]
+                for lst in listas:
+                    if lst and isinstance(lst[0], dict):
+                        df_json = filtrar_sp_e_nacionais(pd.DataFrame(lst))
+                        if not df_json.empty:
+                            return df_json
+        except Exception:
+            continue
 
     return pd.DataFrame()
 
