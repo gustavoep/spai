@@ -9,6 +9,7 @@ import html
 import unicodedata
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
+from tavily import TavilyClient
 
 # Caminhos exatos no GitHub / Repositório
 CAMINHO_SEGMENTOS = "data/Fato_Segmentos.xlsx"
@@ -96,6 +97,57 @@ def formatar_referencia_html(ref_txt):
         else:
             resultado.append(html.escape(parte))
     return "".join(resultado)
+
+# Busca dinâmica de editais e programas em aberto via Tavily (cache de 24 horas)
+@st.cache_data(ttl=86400, show_spinner=False)
+def buscar_editais_atualizados(escopo: str, termo_extra: str = ""):
+    try:
+        api_key = st.secrets.get("TAVILY_API_KEY", os.environ.get("TAVILY_API_KEY", ""))
+    except Exception:
+        api_key = os.environ.get("TAVILY_API_KEY", "")
+
+    if not api_key or api_key == "SUA_CHAVE_TAVILY_AQUI":
+        return None, ""
+
+    client = TavilyClient(api_key=api_key)
+    agora_br = datetime.now(FUSO_BRASILIA)
+    ano_atual = agora_br.year
+
+    if escopo == "São Paulo":
+        query = f"inscrições abertas editais startups inovação aceleração São Paulo FAPESP InvestSP Sebrae SP {ano_atual} {termo_extra}"
+    else:
+        query = f"inscrições abertas editais startups inovação aceleração nacional Brasil FINEP InovAtiva {ano_atual} {termo_extra}"
+
+    resposta = client.search(
+        query=query,
+        search_depth="advanced",
+        max_results=8,
+        include_domains=[
+            "inovacao.sp.gov.br",
+            "fapesp.br",
+            "sebraesp.com.br",
+            "finep.gov.br",
+            "inovativa.online",
+            "capitaai.com.br",
+            "gov.br",
+            "startse.com",
+            "abstartups.com.br",
+        ],
+    )
+
+    resultados = []
+    for item in resposta.get("results", []):
+        conteudo_raw = (item.get("content") or "").strip()
+        resumo_fmt = (conteudo_raw[:240] + "...") if len(conteudo_raw) > 240 else conteudo_raw
+        resultados.append({
+            "Título / Programa": item.get("title", ""),
+            "Escopo": escopo,
+            "Resumo": resumo_fmt,
+            "Link Oficial": item.get("url", ""),
+            "Relevância": round(item.get("score", 0) * 100, 1),
+        })
+
+    return pd.DataFrame(resultados), agora_br.strftime("%d/%m/%Y às %H:%M")
 
 # Padroniza o rótulo de exibição da categoria no formato institucional
 def formatar_categoria_exibicao(cat):
@@ -1333,6 +1385,7 @@ painel_selecionado = st.sidebar.radio(
         "Verticais Tecnológicas",
         "Segmentos de Mercado",
         "Dicionário de Inovação",
+        "Editais e Programas em Aberto",
     ],
     index=0
 )
@@ -2210,6 +2263,87 @@ elif painel_selecionado == "Dicionário de Inovação":
                     f'</div>',
                     unsafe_allow_html=True,
                 )
+
+# ====================================================
+# PAINEL 5: EDITAIS E PROGRAMAS EM ABERTO
+# ====================================================
+elif painel_selecionado == "Editais e Programas em Aberto":
+    st.title("🚀 Radar de Editais de Inovação e Startups")
+    st.markdown("Monitoramento dinâmico de chamadas públicas, aceleração e fomento em **São Paulo** e no **Brasil**.")
+
+    col_f_ed1, col_f_ed2, col_f_ed3 = st.columns([2, 2.5, 1.3], vertical_alignment="bottom")
+    with col_f_ed1:
+        escopo_selecionado = st.multiselect(
+            "Abrangência:",
+            options=["São Paulo", "Nacional"],
+            default=["São Paulo", "Nacional"],
+            key="escopo_editais_tavily",
+        )
+    with col_f_ed2:
+        palavra_chave = st.text_input(
+            "Setor ou palavra-chave (opcional):",
+            placeholder="Ex: IA, saúde, subvenção, agro",
+            key="palavra_chave_editais_tavily",
+        )
+    with col_f_ed3:
+        if st.button("🔄 Forçar atualização", use_container_width=True, key="btn_atualizar_tavily"):
+            buscar_editais_atualizados.clear()
+            st.rerun()
+
+    st.markdown("---")
+
+    if not escopo_selecionado:
+        st.warning("Selecione pelo menos uma abrangência para consultar as oportunidades.")
+    else:
+        dfs = []
+        ultima_atualizacao = ""
+        chave_ausente = False
+
+        with st.spinner("Consultando fontes oficiais e agregadores..."):
+            for escopo in escopo_selecionado:
+                try:
+                    df_temp, ultima_atualizacao = buscar_editais_atualizados(escopo, palavra_chave)
+                    if df_temp is None:
+                        chave_ausente = True
+                        break
+                    dfs.append(df_temp)
+                except Exception as e:
+                    st.error(f"Erro ao consultar oportunidades ({escopo}): {e}")
+
+        if chave_ausente:
+            st.warning("⚠️ Chave `TAVILY_API_KEY` não configurada. Adicione `TAVILY_API_KEY = \"sua_chave\"` em `.streamlit/secrets.toml` (ou nas variáveis de ambiente).")
+        else:
+            df_final = pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
+
+            if ultima_atualizacao:
+                st.caption(f"Última sincronização: **{ultima_atualizacao}** (cache válido por 24h)")
+
+            if df_final.empty:
+                st.info("Nenhum edital encontrado com os filtros atuais.")
+            else:
+                st.dataframe(
+                    df_final,
+                    column_config={
+                        "Link Oficial": st.column_config.LinkColumn(
+                            "Link Oficial",
+                            display_text="Acessar edital 🔗",
+                        ),
+                        "Relevância": st.column_config.ProgressColumn(
+                            "Aderência",
+                            format="%.0f%%",
+                            min_value=0,
+                            max_value=100,
+                        ),
+                    },
+                    hide_index=True,
+                    use_container_width=True,
+                )
+
+                st.subheader("Detalhes das Oportunidades")
+                for _, row in df_final.iterrows():
+                    with st.expander(f"[{row['Escopo']}] {row['Título / Programa']}"):
+                        st.write(row["Resumo"])
+                        st.markdown(f"[Abrir página oficial]({row['Link Oficial']})")
 
 # ----------------------------------------------------
 # RODAPÉ
