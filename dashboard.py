@@ -2180,13 +2180,6 @@ elif painel_selecionado == "Dicionário de Inovação":
 
         st.markdown("---")
 
-        dk1, dk2, dk3 = st.columns(3)
-        dk1.markdown(f'<div class="metric-card"><div class="metric-val">{len(verbetes_ativos)}</div><div class="metric-lbl">Verbetes no Dicionário</div></div>', unsafe_allow_html=True)
-        dk2.markdown(f'<div class="metric-card"><div class="metric-val">{len(verbetes_filtrados)}</div><div class="metric-lbl">Verbetes Exibidos</div></div>', unsafe_allow_html=True)
-        dk3.markdown(f'<div class="metric-card"><div class="metric-val">{len(letras_disponiveis)}</div><div class="metric-lbl">Letras Indexadas</div></div>', unsafe_allow_html=True)
-
-        st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
-
         if not verbetes_filtrados:
             st.info("Nenhum verbete encontrado para os critérios de busca selecionados.")
         else:
