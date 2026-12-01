@@ -7,7 +7,9 @@ import re
 import json
 import html
 import unicodedata
-from urllib.parse import quote
+from io import StringIO
+from urllib.parse import quote, urljoin
+from urllib.request import Request, urlopen
 from datetime import datetime, timezone, timedelta
 
 # Caminhos exatos no GitHub / Repositório
@@ -18,6 +20,10 @@ CAMINHO_CTI = "assets/CTI.png"
 CAMINHO_LOGO_HORIZONTAL = "assets/Logotipo Horizontal SPAI.png"
 CAMINHO_LOGO_SPAI_VERTICAL = "assets/SPAI_Vertical.png"
 CAMINHO_LOGO_JAPI = "assets/Logo_JAPI.png"
+
+# Fonte oficial exclusiva para Inscrições Abertas (SP e Nacionais)
+URL_EGIDE_SP = "https://www.egidepdi.com.br/panorama/painel/#uf=SP"
+URL_EGIDE_BASE = "https://www.egidepdi.com.br/panorama/painel/"
 
 # Fuso horário oficial de Brasília (UTC-3)
 FUSO_BRASILIA = timezone(timedelta(hours=-3))
@@ -96,6 +102,131 @@ def formatar_referencia_html(ref_txt):
         else:
             resultado.append(html.escape(parte))
     return "".join(resultado)
+
+# Filtragem exclusiva para São Paulo e Nacionais na tabela do Égide PD&I
+def filtrar_sp_e_nacionais(df_raw):
+    if df_raw is None or df_raw.empty:
+        return pd.DataFrame()
+
+    df_clean = df_raw.dropna(how="all").copy()
+    df_clean.columns = [str(c).strip() for c in df_clean.columns]
+
+    # Identifica coluna de UF / Abrangência / Estado / Escopo
+    col_uf = None
+    for c in df_clean.columns:
+        c_norm = normalizar_texto(c)
+        if any(k in c_norm for k in ["uf", "estado", "abrangencia", "escopo", "local", "regiao"]):
+            col_uf = c
+            break
+
+    if col_uf is not None:
+        def eh_sp_ou_nacional(val):
+            v_norm = normalizar_texto(val)
+            if not v_norm or v_norm in {"nan", "none", "-"}:
+                return True
+            if "nacional" in v_norm or "brasil" in v_norm or "todo o pais" in v_norm or "federal" in v_norm:
+                return True
+            if "sao paulo" in v_norm:
+                return True
+            tokens = re.findall(r"\b[a-z]{2}\b", v_norm)
+            if "sp" in tokens:
+                return True
+            # Se houver outras UFs explícitas sem SP/Nacional, exclui
+            outras_ufs = {
+                "ac", "al", "ap", "am", "ba", "ce", "df", "es", "go", "ma", "mt", "ms",
+                "mg", "pa", "pb", "pr", "pe", "pi", "rj", "rn", "rs", "ro", "rr", "sc", "se", "to"
+            }
+            if any(t in outras_ufs for t in tokens):
+                return False
+            return True
+
+        df_clean = df_clean[df_clean[col_uf].apply(eh_sp_ou_nacional)].copy()
+
+    return df_clean.reset_index(drop=True)
+
+# Coleta direta da tabela "Inscrições abertas para São Paulo e nacionais" no Égide PD&I
+@st.cache_data(ttl=1800, show_spinner=False)
+def carregar_editais_egide_sp():
+    req = Request(
+        URL_EGIDE_BASE,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+            ),
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "pt-BR,pt;q=0.9",
+        },
+    )
+    try:
+        with urlopen(req, timeout=20) as resp:
+            charset = resp.headers.get_content_charset() or "utf-8"
+            html_texto = resp.read().decode(charset, errors="replace")
+    except Exception as e:
+        return pd.DataFrame(), f"Não foi possível conectar ao portal Égide PD&I: {e}"
+
+    # 1. Tenta localizar tabelas HTML na página (priorizando a seção "Inscrições abertas para São Paulo e nacionais")
+    try:
+        bloco_alvo = html_texto
+        m_sec = re.search(
+            r"Inscri[cç][oõ]es\s+abertas\s+para\s+S[aã]o\s+Paulo\s+e\s+nacionais(.*?)(?:</section>|Inscri[cç][oõ]es\s+encerradas|Previstos|$)",
+            html_texto,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        if m_sec:
+            bloco_alvo = m_sec.group(1)
+
+        tabelas = pd.read_html(StringIO(bloco_alvo))
+        if not tabelas and bloco_alvo != html_texto:
+            tabelas = pd.read_html(StringIO(html_texto))
+
+        if tabelas:
+            # Extrai links <a> por linha da primeira tabela encontrada para preservar URLs dos editais
+            links_por_linha = []
+            m_tbl = re.search(r"<table[^>]*>(.*?)</table>", bloco_alvo, flags=re.IGNORECASE | re.DOTALL)
+            if m_tbl:
+                trs = re.findall(r"<tr[^>]*>(.*?)</tr>", m_tbl.group(1), flags=re.IGNORECASE | re.DOTALL)
+                for tr in trs[1:]:
+                    m_href = re.search(r'href=["\']([^"\']+)["\']', tr, flags=re.IGNORECASE)
+                    links_por_linha.append(urljoin(URL_EGIDE_BASE, m_href.group(1)) if m_href else "")
+
+            df_tbl = tabelas[0].copy()
+            if len(links_por_linha) == len(df_tbl) and any(links_por_linha):
+                df_tbl["Link"] = links_por_linha
+
+            df_filtrado = filtrar_sp_e_nacionais(df_tbl)
+            return df_filtrado, None
+    except Exception:
+        pass
+
+    # 2. Caso os dados venham embutidos em JSON/script no HTML (ex: __NEXT_DATA__ ou payload de painel)
+    try:
+        m_json = re.search(r'<script[^>]*id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', html_texto, flags=re.DOTALL)
+        if m_json:
+            payload = json.loads(m_json.group(1))
+            candidatos = []
+
+            def buscar_listas_editais(obj):
+                if isinstance(obj, list) and len(obj) > 0 and isinstance(obj[0], dict):
+                    chaves = {normalizar_texto(k) for k in obj[0].keys()}
+                    if any(k in chaves for k in ["titulo", "edital", "chamada", "fomentador", "agencia", "prazo", "encerramento"]):
+                        candidatos.append(obj)
+                elif isinstance(obj, dict):
+                    for v in obj.values():
+                        buscar_listas_editais(v)
+
+            buscar_listas_editais(payload)
+            if candidatos:
+                df_json = pd.DataFrame(candidatos[0])
+                df_filtrado = filtrar_sp_e_nacionais(df_json)
+                return df_filtrado, None
+    except Exception:
+        pass
+
+    return pd.DataFrame(), (
+        "O painel do Égide PD&I carrega a tabela dinamicamente via navegador (JavaScript). "
+        "Utilize o botão abaixo para acessar diretamente a tabela no portal ou importe o arquivo exportado."
+    )
 
 # Padroniza o rótulo de exibição da categoria no formato institucional
 def formatar_categoria_exibicao(cat):
@@ -869,7 +1000,7 @@ st.markdown("""
         line-height: 1.5;
     }
 
-    /* Cards de Verbetes (Dicionário de Inovação) */
+    /* Cards de Verbetes (Dicionário de Inovação) e Editais */
     .verbete-card {
         background-color: #ffffff;
         border: 1px solid #cbd5e1;
@@ -1328,7 +1459,13 @@ if os.path.exists(CAMINHO_LOGO_HORIZONTAL):
 
 painel_selecionado = st.sidebar.radio(
     "Navegação por Painel:",
-    ["Visão Geral", "Verticais Tecnológicas", "Segmentos de Mercado", "Dicionário de Inovação"],
+    [
+        "Visão Geral",
+        "Verticais Tecnológicas",
+        "Segmentos de Mercado",
+        "Dicionário de Inovação",
+        "Inscrições Abertas (SP)",
+    ],
     index=0
 )
 
@@ -2206,10 +2343,154 @@ elif painel_selecionado == "Dicionário de Inovação":
                     unsafe_allow_html=True,
                 )
 
+# ====================================================
+# PAINEL 5: INSCRIÇÕES ABERTAS (SP)
+# ====================================================
+elif painel_selecionado == "Inscrições Abertas (SP)":
+    st.title("Inscrições Abertas para São Paulo e Nacionais")
+    st.caption("Chamadas públicas, editais de fomento e oportunidades com inscrições abertas para o Estado de São Paulo e âmbito nacional")
+
+    st.markdown(f"""
+    <div class="concept-card">
+        <div class="concept-title">📢 Fonte Oficial dos Dados (Égide PD&I)</div>
+        <div class="concept-text">
+            As oportunidades exibidas nesta seção são obtidas exclusivamente a partir da tabela <b>"Inscrições abertas para São Paulo e nacionais"</b> 
+            do painel oficial <a href="{URL_EGIDE_SP}" target="_blank" rel="noopener noreferrer" style="color:#005f73; font-weight:700; text-decoration:underline;">Égide PD&I (egidepdi.com.br/panorama/painel/#uf=SP)</a>.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    c_top1, c_top2 = st.columns([5, 1.5], vertical_alignment="center")
+    with c_top1:
+        st.markdown(
+            f'<a href="{URL_EGIDE_SP}" target="_blank" rel="noopener noreferrer" class="drawer-btn-primary">'
+            f'🌐 Abrir Tabela Original no Égide PD&I (#uf=SP)</a>',
+            unsafe_allow_html=True,
+        )
+    with c_top2:
+        if st.button("🔄 Atualizar Dados", key="btn_atualizar_egide", use_container_width=True):
+            carregar_editais_egide_sp.clear()
+            st.rerun()
+
+    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+
+    with st.spinner("Consultando tabela 'Inscrições abertas para São Paulo e nacionais' no Égide PD&I..."):
+        df_editais, msg_aviso_egide = carregar_editais_egide_sp()
+
+    if df_editais is None or df_editais.empty:
+        if msg_aviso_egide:
+            st.warning(f"⚠️ {msg_aviso_egide}")
+        else:
+            st.info("ℹ️ Nenhuma inscrição aberta localizada no momento ou a tabela requer renderização via navegador.")
+
+        with st.expander("📥 Importar planilha exportada da tabela 'Inscrições abertas para São Paulo e nacionais' (.xlsx / .csv)"):
+            up_egide = st.file_uploader(
+                "Selecione o arquivo exportado do painel Égide PD&I",
+                type=["xlsx", "xls", "csv"],
+                key="up_egide_sp",
+            )
+            if up_egide is not None:
+                try:
+                    if up_egide.name.lower().endswith(".csv"):
+                        df_up_eg = pd.read_csv(up_egide)
+                    else:
+                        df_up_eg = pd.read_excel(up_egide)
+                    df_editais = filtrar_sp_e_nacionais(df_up_eg)
+                    st.success("Tabela carregada e filtrada para São Paulo e Nacionais!")
+                except Exception as e:
+                    st.error(f"Erro ao ler o arquivo enviado: {e}")
+
+    if df_editais is not None and not df_editais.empty:
+        st.markdown("---")
+
+        # Filtros dinâmicos baseados nas colunas retornadas pela tabela do Égide
+        cols_eg = list(df_editais.columns)
+        col_link_eg = next((c for c in cols_eg if normalizar_texto(c) in {"link", "url", "edital_url", "href"}), None)
+        cols_visiveis = [c for c in cols_eg if c != col_link_eg]
+
+        col_agencia = next(
+            (c for c in cols_visiveis if any(k in normalizar_texto(c) for k in ["agencia", "fomentador", "instituicao", "orgao", "entidade", "fonte"])),
+            None,
+        )
+        col_abrangencia = next(
+            (c for c in cols_visiveis if any(k in normalizar_texto(c) for k in ["uf", "estado", "abrangencia", "escopo"])),
+            None,
+        )
+
+        f_eg1, f_eg2, f_eg3 = st.columns([3, 1.5, 1.5], vertical_alignment="bottom")
+        with f_eg1:
+            busca_edital = st.text_input(
+                "Buscar oportunidade",
+                placeholder="🔎 Filtrar por título do edital, tema, agência ou palavra-chave...",
+                key="busca_edital_sp",
+            )
+
+        df_ed_filt = df_editais.copy()
+
+        with f_eg2:
+            if col_agencia:
+                opts_ag = ["Todas"] + sorted([a for a in df_ed_filt[col_agencia].dropna().astype(str).str.strip().unique() if a])
+                ag_sel = st.selectbox("Agência / Fomentador:", opts_ag, key="filtro_agencia_egide")
+                if ag_sel != "Todas":
+                    df_ed_filt = df_ed_filt[df_ed_filt[col_agencia].astype(str).str.strip() == ag_sel]
+            else:
+                st.empty()
+
+        with f_eg3:
+            if col_abrangencia:
+                opts_abr = ["Todas"] + sorted([u for u in df_ed_filt[col_abrangencia].dropna().astype(str).str.strip().unique() if u])
+                abr_sel = st.selectbox("Abrangência / UF:", opts_abr, key="filtro_abrangencia_egide")
+                if abr_sel != "Todas":
+                    df_ed_filt = df_ed_filt[df_ed_filt[col_abrangencia].astype(str).str.strip() == abr_sel]
+            else:
+                st.empty()
+
+        if busca_edital.strip():
+            termo_ed_norm = normalizar_texto(busca_edital)
+            mask_busca = df_ed_filt[cols_visiveis].apply(
+                lambda row: any(termo_ed_norm in normalizar_texto(val) for val in row),
+                axis=1,
+            )
+            df_ed_filt = df_ed_filt[mask_busca]
+
+        df_ed_filt = df_ed_filt.reset_index(drop=True)
+
+        # KPIs da seção
+        ek1, ek2, ek3 = st.columns(3)
+        qtd_abertas = len(df_ed_filt)
+        qtd_agencias = df_ed_filt[col_agencia].dropna().astype(str).str.strip().nunique() if col_agencia else 1
+        ek1.markdown(f'<div class="metric-card"><div class="metric-val">{qtd_abertas}</div><div class="metric-lbl">Chamadas Abertas (SP e Nacionais)</div></div>', unsafe_allow_html=True)
+        ek2.markdown(f'<div class="metric-card"><div class="metric-val">{qtd_agencias}</div><div class="metric-lbl">Instituições / Agências</div></div>', unsafe_allow_html=True)
+        ek3.markdown('<div class="metric-card"><div class="metric-val">SP / BR</div><div class="metric-lbl">Abrangência Elegível</div></div>', unsafe_allow_html=True)
+
+        st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
+
+        if df_ed_filt.empty:
+            st.info("Nenhuma chamada encontrada para os filtros aplicados.")
+        else:
+            st.subheader("📋 Tabela de Inscrições Abertas para São Paulo e Nacionais")
+
+            column_config = {}
+            if col_link_eg and col_link_eg in df_ed_filt.columns:
+                column_config[col_link_eg] = st.column_config.LinkColumn(
+                    "Acesso ao Edital",
+                    display_text="Abrir chamada ↗",
+                )
+
+            st.dataframe(
+                df_ed_filt,
+                use_container_width=True,
+                hide_index=True,
+                column_config=column_config if column_config else None,
+            )
+
 # ----------------------------------------------------
 # RODAPÉ
 # ----------------------------------------------------
 st.markdown("---")
 f1, f2 = st.columns([1, 1])
-f1.caption("Fontes: Mapeamento do Sistema Paulista de Ambientes de Inovação (SPAI).")
+if painel_selecionado == "Inscrições Abertas (SP)":
+    f1.caption("Fonte exclusiva: Égide PD&I — Tabela 'Inscrições abertas para São Paulo e nacionais' (egidepdi.com.br/panorama/painel/#uf=SP).")
+else:
+    f1.caption("Fontes: Mapeamento do Sistema Paulista de Ambientes de Inovação (SPAI).")
 f2.caption(f"Última verificação: {datetime.now(FUSO_BRASILIA).strftime('%d/%m/%Y %H:%M')}")
