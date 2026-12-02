@@ -1,8 +1,43 @@
 [
   {
+    "verbete": "ACELERADORAS",
+    "definicao": "“[...] entidades jurídicas (com ou sem fins lucrativos) dedicadas a apoiar o desenvolvimento inicial de novos negócios inovadores (startups), por meio de um processo estruturado, com tempo determinado, que inclui seleção, capacitação, mentorias, oportunidades de acesso a mercados, infraestrutura e serviços de apoio, além do aporte de capital financeiro inicial (próprio ou de sua rede de investidores), em troca de uma possível participação societária futura nos negócios acelerados”.",
+    "referencia": "Ver mais em: MILLER, Paul; BOUND, Kirsty. The Startup Factories: The rise of accelerator programmes to support new technology ventures. London: NESTA, 2011."
+  },
+  {
+    "verbete": "ACORDO DE PARCERIA PARA PESQUISA, DESENVOLVIMENTO E INOVAÇÃO",
+    "definicao": "“[...] instrumento jurídico celebrado por ICT com instituições públicas ou privadas para realização de atividades conjuntas de pesquisa científica e tecnológica e de desenvolvimento de tecnologia, produto, serviço ou processo, sem transferência de recursos financeiros públicos para o parceiro privado, observado o disposto no art. 9º da Lei nº 10.973, de 2004”.",
+    "referencia": "Originalmente em: BRASIL. Decreto nº 9.283, de 7 de fevereiro de 2018. Regulamenta a Lei nº 10.973, de 2 de dezembro de 2004, e altera o Decreto nº 6.759, de 5 de fevereiro de 2009. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9283.htm. Acesso em: 20 maio 2024."
+  },
+  {
+    "verbete": "AGÊNCIA DE FOMENTO",
+    "definicao": "“[...] órgão ou instituição de natureza pública ou privada que tenha entre os seus objetivos o financiamento de ações que visem a estimular e promover o desenvolvimento da ciência, da tecnologia e da inovação”.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 10.973, de 2 de dezembro de 2004, com redação dada pela Lei nº 13.243, de 11 de janeiro de 2016. Disponível em: https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2004/Lei/L10.973.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "AMBIENTE DE NEGÓCIOS",
+    "definicao": "Todos os elementos socioeconômicos, históricos, culturais, tecnológicos, legais, geográficos e institucionais que influenciam, direta e indiretamente, a decisão de investimento dos agentes econômicos e sua disposição a assumir riscos e incertezas do processo inovativo.",
+    "referencia": "Ver mais em: NORTH, Douglass C. Institutions, Institutional Change and Economic Performance. Cambridge: Cambridge University Press, 1990."
+  },
+  {
     "verbete": "APL (ARRANJO PRODUTIVO LOCAL)",
     "definicao": "Aglomeração territorial de agentes econômicos, políticos e sociais com foco em um conjunto específico de atividades econômicas e que apresentam vínculos de articulação, interação, cooperação e aprendizagem mesmo em estágio incipiente.",
     "referencia": "Ver mais em: CASSIOLATO, José Eduardo; LASTRES, Helena M. M. O foco em arranjos produtivos e inovativos locais de micro e pequenas empresas. Rio de Janeiro: RedeSist/IE-UFRJ, 2003."
+  },
+  {
+    "verbete": "APROPRIABILIDADE",
+    "definicao": "Refere-se à capacidade das empresas inovadoras em conseguir se apropriar dos retornos econômicos da inovação por elas geradas. Diversas são as formas de garantir apropriabilidade da inovação, sendo as mais contundentes as patentes e o segredo industrial. A impossibilidade de garantir total apropriabilidade, uma vez que o conhecimento sempre transborda no ambiente independentemente da estratégia de proteção, é a principal justificativa usada para afirmar que a inovação é uma falha de mercado.",
+    "referencia": "Ver mais em: TEECE, David J. Profiting from technological innovation: implications for integration, collaboration, licensing and public policy. Research Policy, v. 15, n. 6, p. 285-305, 1986."
+  },
+  {
+    "verbete": "ATIVIDADES INOVATIVAS",
+    "definicao": "“[...] incluem todas as atividades de desenvolvimento, financeiras e comerciais realizadas por uma empresa que visam resultar em uma inovação para a empresa [...]”.",
+    "referencia": "Originalmente em: OECD/Eurostat. Oslo Manual 2018: Guidelines for Collecting, Reporting and Using Data on Innovation. 4th ed. Paris/Eurostat: OECD Publishing, 2018. Disponível em: https://www.oecd-ilibrary.org/science-and-technology/oslo-manual-2018_9789264304604-en. Acesso em: 20 maio 2024."
+  },
+  {
+    "verbete": "BÔNUS TECNOLÓGICO",
+    "definicao": "“Subvenção a microempresas e a empresas de pequeno e médio porte, com base em dotações orçamentárias de órgãos e entidades da administração pública, destinada ao pagamento de compartilhamento e uso de infraestrutura de pesquisa e desenvolvimento tecnológicos, de contratação de serviços tecnológicos especializados, ou transferência de tecnologia, quando esta for meramente complementar àqueles serviços, nos termos de regulamento”.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 10.973, de 2 de dezembro de 2004, com redação dada pela Lei nº 13.243, de 11 de janeiro de 2016. Disponível em: https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2004/Lei/L10.973.htm. Acesso em: 1 dez. 2026."
   },
   {
     "verbete": "BOOTSTRAPPING",
@@ -10,9 +45,44 @@
     "referencia": "Ver mais em: BHIDÉ, Amar. Bootstrap Finance: The Art of Start-ups. Harvard Business Review, v. 70, n. 6, p. 109-117, 1992."
   },
   {
+    "verbete": "BRL (BUSINESS READINESS LEVEL)",
+    "definicao": "Escala de avaliação utilizada para medir o grau de maturidade comercial, mercadológica e de modelo de negócios de uma tecnologia, projeto ou startup, complementando os indicadores técnicos de prontidão tecnológica (TRL) e de manufatura (MRL).",
+    "referencia": "Ver mais em: KTH Innovation. KTH Innovation Readiness Level (BRL). Stockholm: KTH Royal Institute of Technology."
+  },
+  {
+    "verbete": "BUSCA, ROTINA E SELEÇÃO",
+    "definicao": "Trinômio fundamental para explicar o processo inovativo e a própria dinâmica microeconômica da inovação. A busca diz respeito aos esforços, formais e informais, de novas ideias, métodos, técnicas etc. que possam trazer vantagens competitivas à empresa. As mudanças introduzidas pela fase de busca são inseridas em rotinas, administrativas, de produção e/ou negócios. Finalmente, na fase de seleção, as mudanças inseridas nas rotinas e escolhidas por meio do processo de busca são postas à avaliação do mercado. A seleção garante que práticas de negócios adequadas se consolidem no mercado e práticas não adequadas desapareçam.",
+    "referencia": "Ver mais em: NELSON, Richard R.; WINTER, Sidney G. An Evolutionary Theory of Economic Change. Cambridge, MA: Harvard University Press, 1982."
+  },
+  {
+    "verbete": "CAPITAL DE OPORTUNIDADE",
+    "definicao": "Expressão usada pelo Decreto Estadual nº 60.286/2014 como equivalente a 'venture capital'. Ver VENTURE CAPITAL (CAPITAL EMPREENDEDOR).",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 4º, II). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "CAPITAL DE RISCO",
+    "definicao": "“[...] aportes de capital (investimentos) para aquisição de participações em empresas não listadas em bolsa de valores, ou seja, que ainda não tenham realizado oferta pública de ações. A participação nessas empresas pode se dar de forma direta ou por meio de fundos de investimento”. De acordo com a etapa de desenvolvimento da empresa, os tipos de investimento em CAPITAL DE RISCO podem ser: SEED CAPITAL (CAPITAL SEMENTE), VENTURE CAPITAL (CAPITAL EMPREENDEDOR) ou PRIVATE EQUITY.",
+    "referencia": "Originalmente em: BNDES. Glossário básico da indústria de capital de risco. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/conhecimento/noticias/noticia/capital-de-risco. Acesso em: 20 maio 2024."
+  },
+  {
+    "verbete": "CAPTURA REGULATÓRIA",
+    "definicao": "Refere-se a uma situação na qual agências reguladoras passam a atuar, predominantemente, em função dos interesses daqueles que deveriam regular e não da população em geral, gerando efeitos negativos no sistema econômico, como um menor esforço inovativo. Trata-se de hipótese cuja ocorrência e intensidade variam conforme o setor e o caso concreto.",
+    "referencia": "Ver mais em: STIGLER, George J. The Theory of Economic Regulation. The Bell Journal of Economics and Management Science, v. 2, n. 1, p. 3-21, 1971."
+  },
+  {
+    "verbete": "CATCHING-UP (APROXIMAÇÃO TECNOLÓGICA)",
+    "definicao": "“[...] processo pelo qual países com níveis tecnológicos relativamente baixos podem se beneficiar do conhecimento já disponível e, portanto, reduzir a lacuna de produtividade e renda em relação aos países líderes. Envolve um processo de transformação produtiva que abraça tanto a mudança tecnológica quanto a diversificação em novas atividades econômicas e setores [...]”.",
+    "referencia": "Ver mais em: LEE, Keun; MALERBA, Franco. Catch-up cycles and changes in industrial leadership: windows of opportunity and responses of firms and countries in the evolution of sectoral systems. Research Policy, v. 46, n. 2, p. 338-351, 2017."
+  },
+  {
     "verbete": "CCDs (CENTROS DE CIÊNCIA PARA O DESENVOLVIMENTO)",
     "definicao": "Programa da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP) voltado a apoiar pesquisas orientadas à solução de problemas concretos com relevância social ou econômica no Estado de São Paulo, articulando pesquisadores, órgãos públicos e empresas.",
     "referencia": "Originalmente em: FAPESP. Centros de Ciência para o Desenvolvimento (CCDs). Disponível em: https://fapesp.br/ccd/. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "CENTRO DE INOVAÇÃO TECNOLÓGICA",
+    "definicao": "“Empreendimento que concentra, integra e oferece um conjunto de mecanismos e serviços de suporte ao processo de inovação tecnológica das empresas, constituindo-se, também, em espaço de interação empresarial-acadêmica para o desenvolvimento de setores econômicos”.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 2º, III). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
   },
   {
     "verbete": "CEPID (CENTROS DE PESQUISA, INOVAÇÃO E DIFUSÃO)",
@@ -20,9 +90,94 @@
     "referencia": "Originalmente em: FAPESP. Centros de Pesquisa, Inovação e Difusão (CEPIDs). Disponível em: https://cepid.fapesp.br/. Acesso em: 2 dez. 2026."
   },
   {
+    "verbete": "CLUSTER DE INOVAÇÃO",
+    "definicao": "Concentrações geográficas de empresas interconectadas, fornecedores e instituições especializadas em determinado campo, que competem e cooperam em um território. Na literatura, os clusters são vistos como fonte de vantagem competitiva, inclusive em uma economia globalizada.",
+    "referencia": "Ver mais em: PORTER, Michael E. Location, competition, and economic development: local clusters in a global economy. Economic Development Quarterly, v. 14, n. 1, p. 15-34, 2000. DOI: 10.1177/089124240001400105."
+  },
+  {
+    "verbete": "COMPENSAÇÃO TECNOLÓGICA",
+    "definicao": "Obrigação contratual assumida em contratos internacionais de fornecimento, na qual o fornecedor se compromete em repassar ao comprador o know-how incorporado nos bens ou serviços vendidos ou a compensar de alguma outra maneira o comprador.",
+    "referencia": "Ver mais em: BRAUER, Jurgen; DUNNE, J. Paul (ed.). Arms Trade and Economic Development: Theory, Policy, and Cases in Arms Trade Offsets. London: Routledge, 2004."
+  },
+  {
+    "verbete": "COMPETITIVIDADE",
+    "definicao": "“A competitividade de uma empresa pode ser definida, em sentido amplo, como sua capacidade de desenvolver e sustentar vantagens competitivas que lhe permitam enfrentar a concorrência. Esta capacidade competitiva empresarial é condicionada por um amplo conjunto de fatores internos e externos à empresa”.",
+    "referencia": "Ver mais em: PORTER, Michael E. The Competitive Advantage of Nations. New York: Free Press, 1990."
+  },
+  {
+    "verbete": "COMPRAS PÚBLICAS PARA INOVAÇÃO",
+    "definicao": "Conjunto de instrumentos de Política Pública destinados a fomentar a inovação através do uso do Poder de Compra do Estado. Agem no sentido de garantir demanda e mercado consumidor para produtos e serviços inovadores. No Brasil, incluem a compra de INOVAÇÃO propriamente dita e a compra de serviços de P&D, prototipagem e escalonamento, respectivamente conhecidos na União Europeia como Public Procurement for Innovation (PPI) e Pre-commercial Procurement (PCP).",
+    "referencia": "Ver mais em: OECD. Public Procurement for Innovation: Good Practices and Strategies. Paris: OECD Publishing, 2017."
+  },
+  {
+    "verbete": "CONCITE (CONSELHO ESTADUAL DE CIÊNCIA E TECNOLOGIA)",
+    "definicao": "Órgão consultivo e deliberativo do Estado de São Paulo cujas diretrizes e políticas devem ser compatíveis com o credenciamento e a inclusão de parques tecnológicos no SPTec, conforme o Decreto Estadual nº 60.286/2014.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 8º, V). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "CONCURSOS PARA INOVAÇÃO",
+    "definicao": "Também chamados de prêmios para INOVAÇÃO, trata-se de “[...] competição pública, estruturada como licitação na modalidade concurso, destinada a premiar as mais adequadas invenções e inovações (tecnológicas ou não) segundo critérios específicos e transparentes e na qual a PROPRIEDADE INTELECTUAL (PI) pode ser previamente negociada”.",
+    "referencia": "Ver mais em: SCOTCHMER, Suzanne. Innovation and Incentives. Cambridge, MA: MIT Press, 2004."
+  },
+  {
+    "verbete": "CORPORATE VENTURE CAPITAL (CVC)",
+    "definicao": "Modalidade de investimento de risco na qual grandes empresas estabelecidas realizam aportes financeiros diretos ou por meio de fundos corporativos em startups externas, buscando retorno financeiro e alinhamento estratégico para acesso a novas tecnologias, talentos e mercados.",
+    "referencia": "Ver mais em: CHESBROUGH, Henry W. Making Sense of Corporate Venture Capital. Harvard Business Review, v. 80, n. 3, p. 90-99, 2002."
+  },
+  {
     "verbete": "COWORKING",
     "definicao": "Espaço de trabalho compartilhado que reúne profissionais, startups e empresas inovadoras, reduzindo custos fixos de infraestrutura e estimulando redes de colaboração, troca de experiências e conexões de negócios.",
     "referencia": "Ver mais em: SPINUZZI, Clay. Working Alone Together: Coworking as Emergent Collaborative Activity. Journal of Business and Technical Communication, v. 26, n. 4, p. 399-441, 2012."
+  },
+  {
+    "verbete": "CPS (CENTRO PAULA SOUZA)",
+    "definicao": "Autarquia do Governo do Estado de São Paulo vinculada à Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP), responsável pela administração das Escolas Técnicas Estaduais (Etecs) e Faculdades de Tecnologia (Fatecs), atuando na educação profissional, extensão tecnológica e fomento ao empreendedorismo inovador.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Centro Estadual de Educação Tecnológica Paula Souza (CPS). Institucional. Disponível em: https://www.cps.sp.gov.br/institucional/. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "CPSI (CONTRATO PÚBLICO DE SOLUÇÃO INOVADORA)",
+    "definicao": "Modalidade especial de contratação pública instituída pelo Marco Legal das Startups (LC nº 182/2021, arts. 12 a 15), baseada em seleção com teste remunerado de soluções inovadoras desenvolvidas por pessoas físicas ou jurídicas (isoladamente ou em consórcio). O contrato de testes tem teto de R$ 1.600.000,00 e vigência de até 12 meses (prorrogável por mais 12). Em razão do desempenho nos testes, a Administração Pública pode celebrar contrato posterior de fornecimento em escala comercial, sem nova licitação, com teto de até R$ 8.000.000,00 e vigência de até 24 meses (prorrogável por mais 24).",
+    "referencia": "Ver mais em: BRASIL. Lei Complementar nº 182, de 1º de junho de 2021 (arts. 12 a 15). Disponível em: https://planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "CROWDFUNDING",
+    "definicao": "“O CROWDFUNDING de investimento, também conhecido como “investimento coletivo”, ou “colaborativo”, ou, ainda, “participativo”, tem sido utilizado como instrumento de captação de recursos de um segmento bem específico de empresas nascentes, em especial as baseadas em tecnologia, ligadas à pesquisa e ao desenvolvimento de ideias inovadoras, as chamadas STARTUPS [...]. As empresas utilizam a internet para captar recursos dos investidores e emitem em troca contratos ou títulos que conferem a eles direito de crédito ou de participação no negócio, sob o qual o investidor não tem gestão, ou seja, a sua expectativa de retorno depende exclusivamente dos esforços do empreendedor.” Trata-se de investimento de alto risco e baixa liquidez, com possibilidade de perda total do capital aportado.",
+    "referencia": "Ver mais em: MOLLICK, Ethan. The dynamics of crowdfunding: an exploratory study. Journal of Business Venturing, v. 29, n. 1, p. 1-16, 2014."
+  },
+  {
+    "verbete": "CROWDING-IN",
+    "definicao": "Situação na qual o fomento público à INOVAÇÃO estimula mais investimento privado em INOVAÇÃO. É o oposto do efeito CROWDING-OUT, no qual há substituição do recurso privado que já seria investido por recursos públicos, agora disponíveis.",
+    "referencia": "Ver mais em: LERNER, Josh. When bureaucrats meet entrepreneurs: the design of effective \"public venture capital\" programmes. The Economic Journal, v. 112, n. 477, p. F73-F84, 2002."
+  },
+  {
+    "verbete": "CROWDING-OUT",
+    "definicao": "Situação na qual o fomento público à INOVAÇÃO substitui o investimento privado que já estava planejado para ser realizado na atividade inovativa. Ou seja, a intervenção pública não estaria cumprindo seu objetivo de incentivar uma mudança de comportamento em direção a uma maior propensão a investir recursos próprios das empresas em atividades inovativas.",
+    "referencia": "Ver mais em: LERNER, Josh. When bureaucrats meet entrepreneurs: the design of effective \"public venture capital\" programmes. The Economic Journal, v. 112, n. 477, p. F73-F84, 2002."
+  },
+  {
+    "verbete": "CROWDSOURCING",
+    "definicao": "Estratégia de INOVAÇÃO ABERTA que se apoia no uso das comunidades de prática externas à empresa inovadora com o objetivo de obter informações e gerar conhecimento a ser empregado em projeto específico.",
+    "referencia": "Ver mais em: HOWE, Jeff. The Rise of Crowdsourcing. Wired, v. 14, n. 6, 2006."
+  },
+  {
+    "verbete": "CULTIVAR",
+    "definicao": "“Variedade de planta, com características específicas resultantes de pesquisas em agronomia e biociências (genética, biotecnologia, botânica e ecologia), não simplesmente descoberta na natureza. Há, portanto, necessidade de intervenção humana na alteração da composição genética da planta para a obtenção de vegetal denominado cultivar”.",
+    "referencia": "Originalmente em: INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (INPI). Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 22 maio 2024."
+  },
+  {
+    "verbete": "DEEPTECH",
+    "definicao": "Empresas baseadas em soluções tecnológicas que decorrem da ciência e da engenharia de ponta, isto é, da parte do espaço de soluções fundada em avanços científicos e de engenharia. O conceito ainda não tem definição única na literatura, e seus limites em relação a outros termos, como high-tech e tecnologia baseada em conhecimento, são debatidos.",
+    "referencia": "Ver mais em: MURRAY, Fiona; FRØLUND, Lars. What is “Deep Tech” and what are deep tech ventures? MIT REAP, 2023. Disponível em: https://reap.mit.edu/assets/What_is_Deep_Tech_MIT_2023.pdf. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "DEMAND PULL",
+    "definicao": "Perspectiva da ciência econômica que afirma que a demanda motiva a mudança técnica e a introdução de novos produtos. Trata-se de uma abordagem teórica que coloca nas necessidades concretas dos agentes econômicos a responsabilidade pela direção do avanço tecnológico. Essa perspectiva é complementar à TECHNOLOGY PUSH, e a literatura reconhece a interação entre ambas.",
+    "referencia": "Ver mais em: GODIN, Benoît; LANE, Joseph P. Pushes and pulls: Hi (S) tory of the demand pull model of innovation. Science, Technology, & Human Values, v. 38, n. 5, p. 621-654, 2013."
+  },
+  {
+    "verbete": "DESENHO INDUSTRIAL",
+    "definicao": "“Trata-se do design aplicado a um produto, incluindo formas, estampas, interfaces e tudo que interfere na sua aparência. Não pode ser considerado para o caso de objetos produzidos artesanalmente”.",
+    "referencia": "Originalmente em: INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (INPI). Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 22 maio 2024."
   },
   {
     "verbete": "DESENVOLVE SP (AGÊNCIA DE DESENVOLVIMENTO PAULISTA)",
@@ -30,9 +185,94 @@
     "referencia": "Originalmente em: SÃO PAULO (Estado). Desenvolve SP – Agência de Desenvolvimento Paulista. Institucional. Disponível em: https://www.desenvolvesp.com.br/. Acesso em: 2 dez. 2026."
   },
   {
+    "verbete": "DESENVOLVIMENTO ECONÔMICO",
+    "definicao": "Trata-se de um processo de mudança qualitativa das condições de produção que ocorre através da constante introdução de INOVAÇÕES que, em última instância, promove uma DESTRUIÇÃO CRIADORA em diferentes esferas da atividade econômica e humana. Como resultado, alteram-se, positivamente, as condições de vida das sociedades. A avaliação de seus efeitos sobre a distribuição de renda e de oportunidades é objeto de debate.",
+    "referencia": "Ver mais em: SCHUMPETER, Joseph A. The Theory of Economic Development. Cambridge, MA: Harvard University Press, 1934."
+  },
+  {
+    "verbete": "DESENVOLVIMENTO EXPERIMENTAL",
+    "definicao": "“O desenvolvimento experimental consiste em trabalhos sistemáticos baseados nos conhecimentos existentes obtidos pela pesquisa e/ou pela experiência prática e na produção de conhecimento adicional a qual se dirige à produção de novos produtos ou processos, ou à melhoria substancial dos já existentes [...]”.",
+    "referencia": "Originalmente em: ORGANIZAÇÃO PARA A COOPERAÇÃO E DESENVOLVIMENTO ECONÔMICO. Manual de Frascati. 2015. Diretrizes para o levantamento e comunicação de dados e pesquisa e desenvolvimento experimental. OCDE. FI Group. 2019, pp.41. Disponível em: https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/indicadores/paginas/manuais-de-referencia/arquivos/OCDE_ManualFrascati_2015_PT_BR.pdf. Acesso em: 22 maio 2024."
+  },
+  {
+    "verbete": "DESTRUIÇÃO CRIADORA",
+    "definicao": "Conceito criado pelo economista austríaco Joseph A. Schumpeter no início do século XX, refere-se ao processo de destruição de setores econômicos e/ou práticas de negócio em razão da introdução de inovações radicais que culmina na criação de novos setores e práticas comerciais. Trata-se de uma força capaz de promover a melhora das condições de existência da sociedade (mudança estrutural) e a passagem para patamares de produção superiores. Seus efeitos distributivos, como perdas setoriais e regionais de emprego, são objeto de debate na literatura.",
+    "referencia": "Ver mais em: SCHUMPETER, Joseph A. Capitalism, Socialism and Democracy. New York: Harper & Brothers, 1942."
+  },
+  {
+    "verbete": "DIÁLOGOS COMPETITIVOS",
+    "definicao": "Modalidade de licitação prevista na Lei nº 14.133/2021 na qual a contratação de solução inovadora ou complexa ocorre mediante diálogo prévio com potenciais fornecedores previamente selecionados, com o intuito de desenvolver alternativas capazes de atender às necessidades da Administração Pública.",
+    "referencia": "Ver mais em: BRASIL. Lei nº 14.133, de 1º de abril de 2021, art. 32. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "DIREITO AUTORAL",
+    "definicao": "“Proteção legal aos autores de obras literárias, artísticas ou científicas. Inclui, ainda, a proteção aos direitos conexos, isto é, aos direitos de interpretação dos artistas, de produtores de fonogramas e das organizações de radiodifusão. A proteção do DIREITO AUTORAL engloba também a proteção aos programas de computador”.",
+    "referencia": "Originalmente em: INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (INPI). Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 22 maio 2024."
+  },
+  {
+    "verbete": "DISTRITO DE INOVAÇÃO",
+    "definicao": "Área urbana delimitada e planejada onde se concentram instituições âncora (universidades, centros de pesquisa, hospitais), empresas inovadoras, startups e espaços colaborativos, integrados à infraestrutura urbana e cultural para estimular a economia do conhecimento e o desenvolvimento regional.",
+    "referencia": "Ver mais em: KATZ, Bruce; WAGNER, Julie. The Rise of Innovation Districts: A New Geography of Innovation in America. Washington, DC: Brookings Institution, 2014."
+  },
+  {
+    "verbete": "DOMÍNIO PÚBLICO",
+    "definicao": "“É o conjunto de bens culturais, de tecnologia ou de informação, cujos direitos econômicos tiveram seus prazos de proteção encerrados, não sendo mais de exclusividade de nenhum indivíduo ou entidade. Bens integrantes do domínio público podem ser objeto, porém, de direitos morais (que são eternos), cabendo sempre àqueles que forem utilizá-los citar a autoria e a fonte”.",
+    "referencia": "Originalmente em: INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (INPI). Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 22 maio 2024."
+  },
+  {
     "verbete": "DUE DILIGENCE (DILIGÊNCIA PRÉVIA)",
     "definicao": "Processo sistemático de auditoria e verificação jurídica, contábil, financeira, tecnológica e de propriedade intelectual conduzido por investidores ou parceiros antes da celebração de aportes de capital, fusões, aquisições ou contratos de transferência de tecnologia.",
     "referencia": "Ver mais em: LAJOUX, Alexandra Reed; ELSON, Charles M. The Art of M&A Due Diligence. 2. ed. New York: McGraw-Hill, 2010."
+  },
+  {
+    "verbete": "ECONOMIA EVOLUCIONÁRIA",
+    "definicao": "Abordagem econômica heterodoxa que se espelha na teoria da evolução das espécies para dar vazão às ideias seminais de Joseph A. Schumpeter. As empresas introduzem constantemente inovações (equivalentes às mutações) que são selecionadas no mercado (meio ambiente) e cujo processo de seleção define quais rotinas (genes) serão passadas para novas gerações de empresas e quais deverão deixar de existir. A analogia biológica é uma metáfora, e seus limites são discutidos na própria literatura evolucionária.",
+    "referencia": "Ver mais em: DOSI, Giovanni; NELSON, Richard R. Technical change and industrial dynamics as evolutionary processes. In: HALL, Bronwyn H.; ROSENBERG, Nathan (ed.). Handbook of the Economics of Innovation, v. 1. Amsterdam: Elsevier, 2010."
+  },
+  {
+    "verbete": "ECOSSISTEMA DE INOVAÇÃO",
+    "definicao": "“[...] espaços que agregam infraestrutura e arranjos institucionais e culturais, que atraem empreendedores e recursos financeiros, constituem lugares que potencializam o desenvolvimento da sociedade do conhecimento e compreendem, entre outros, parques científicos e tecnológicos, cidades inteligentes, distritos de inovação e polos tecnológicos”.",
+    "referencia": "BRASIL. Presidência da República. Casa Civil. DECRETO 9.283, de 07 de fevereiro de 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9283.htm. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "EMPREENDEDOR",
+    "definicao": "“[...] pessoa dedicada a um empreendimento que envolve riscos e incertezas, quase sempre com vistas a obter grandes retornos financeiros. O empreendimento, via de regra, envolve o desenvolvimento de um produto ou serviço na tentativa de atender à alguma demanda ou necessidade de mercado”.",
+    "referencia": "Originalmente em: BNDES. Glossário básico da indústria de capital de risco. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/conhecimento/noticias/noticia/capital-de-risco. Acesso em: 20 maio 2024."
+  },
+  {
+    "verbete": "ENGENHARIA REVERSA",
+    "definicao": "Processo de obtenção de conhecimento tecnológico realizado a partir da análise detalhada e segmentada de componentes de um artefato já criado. Seu objetivo é acelerar o desenvolvimento tecnológico desvendando os segredos incorporados no artefato. Pode ser limitada por contratos, por patentes e pela proteção de segredo industrial, conforme o caso.",
+    "referencia": "Ver mais em: SAMUELSON, Pamela; SCOTCHMER, Suzanne. The Law and Economics of Reverse Engineering. Yale Law Journal, v. 111, n. 7, p. 1575-1663, 2002."
+  },
+  {
+    "verbete": "ENTIDADE GESTORA",
+    "definicao": "“Pessoa jurídica sem fins lucrativos encarregada da gestão do parque tecnológico, que será a gestora”. O Decreto Estadual nº 60.286/2014 emprega a mesma figura para incubadoras e Centros de Inovação Tecnológica (arts. 14, I, e 21, I) credenciados como membros plenos no SPAI.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 8º, I, a). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "EQUALIZAÇÃO DE TAXAS DE JUROS",
+    "definicao": "“[...] cobertura da diferença entre os encargos decorrentes dos custos de captação e operação e do risco de crédito [...] e os encargos compatíveis com o desenvolvimento de projetos de INOVAÇÃO tecnológica. Trata-se de um instrumento utilizado em benefício às empresas inovadoras, que permite o acesso a financiamentos com taxas de juros mais baixas, similares às do mercado internacional. O mecanismo [...] consiste em fazer com que o fundo mantenedor do benefício [...] arque com parte do custo do financiamento, resultando em uma taxa efetiva de juros competitiva e inferior à que seria adotada” [...].",
+    "referencia": "Originalmente em: FINANCIADORA DE ESTUDOS E PROJETOS (FINEP). Equalização. Disponível em: http://www.finep.gov.br/a-finep-externo/fontes-de-recurso/106-a-finep/fontes-de-recurso/fndct-fundo-nacional-de-desenvolvimento-cientifico-e-tecnologico/97-equalizacao. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "ESCALONAMENTO",
+    "definicao": "Refere-se ao processo de expansão da produção de um bem ou oferta de um serviço de forma a atender às demandas reais de um dado mercado. Em alguns casos pode ser uma tarefa com baixo RISCO TECNOLÓGICO, mas em outros, como em biotecnologia, tende a ser intensivo em incerteza.",
+    "referencia": "Ver mais em: MANKINS, John C. Technology Readiness Levels: A White Paper. Washington, DC: NASA, 1995."
+  },
+  {
+    "verbete": "ESTADO DA TÉCNICA",
+    "definicao": "“Conjunto de informações tornado acessível ao público antes da data de depósito do pedido de patente, por descrição escrita ou oral, por uso ou qualquer outro meio, no Brasil ou no exterior. As informações reveladas no período de graça e/ou na reivindicação de prioridade para fins de busca e exame não fazem parte do estado da técnica relacionado a um pedido de patente se realizadas conforme o estabelecido em normativas vigentes no INPI.”",
+    "referencia": "Originalmente em: INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (INPI). Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 22 maio 2024."
+  },
+  {
+    "verbete": "ESTADO EMPREENDEDOR",
+    "definicao": "Diz respeito ao papel central do Estado no processo de mudança técnica e resolução de problemas concretos da sociedade. Neste contexto, a visão tradicional de que somente o setor privado é capaz de impulsionar a INOVAÇÃO é questionada, uma vez que a análise empírica mostra que boa parte da base tecnológica na qual se apoiam as mais relevantes inovações privadas só foi desenvolvida em razão da tomada de risco e incerteza pelo Estado. A principal divulgadora do conceito é a economista ítalo-americana Mariana Mazzucato. Trata-se de tese com defensores e críticos na literatura.",
+    "referencia": "Ver mais em: MAZZUCATO, Mariana. The Entrepreneurial State: Debunking Public vs. Private Sector Myths. London: Anthem Press, 2013."
+  },
+  {
+    "verbete": "ETEC (ENCOMENDA TECNOLÓGICA)",
+    "definicao": "A ENCOMENDA TECNOLÓGICA (ETEC) é um tipo especial de contratação pública de serviços de pesquisa, desenvolvimento e inovação que ocorre por meio de dispensa de licitação a partir da identificação de um problema concreto. Deve ser empregada quando o desafio enfrentado pela organização pública não tem solução disponível no mercado e contém risco tecnológico. Sua utilização deve observar os requisitos legais e os mecanismos de controle aplicáveis às contratações públicas.",
+    "referencia": "Ver mais em: EDLER, Jakob; GEORGHIOU, Luke. Public procurement and innovation: resurrecting the demand side. Research Policy, v. 36, n. 7, p. 949-963, 2007."
   },
   {
     "verbete": "EXIT (DESINVESTIMENTO / SAÍDA)",
@@ -40,9 +280,79 @@
     "referencia": "Ver mais em: GOMPERS, Paul; LERNER, Josh. The Venture Capital Cycle. 2. ed. Cambridge, MA: MIT Press, 2004."
   },
   {
+    "verbete": "EXTENSÃO TECNOLÓGICA",
+    "definicao": "“Atividade que auxilia no desenvolvimento, no aperfeiçoamento e na difusão de soluções tecnológicas e na sua disponibilização à sociedade e ao mercado”.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 10.973, de 2 de dezembro de 2004, com redação dada pela Lei nº 13.243, de 11 de janeiro de 2016. Disponível em: https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2004/Lei/L10.973.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "FALHA DE GOVERNO",
+    "definicao": "Refere-se a uma situação na qual a intervenção do Estado na economia gera resultados inferiores frente ao que seria obtido por meio das livres forças de mercado. Ou seja, a intervenção pública aloca os recursos da sociedade de maneira relativamente ineficiente. No contexto do fomento à INOVAÇÃO, uma clássica FALHA DE GOVERNO ocorre quando uma política pública de crédito para projetos de INOVAÇÃO fornece recursos subsidiados que, sem o apoio público, já seriam investidos de qualquer forma pelas empresas beneficiárias, causando efeitos de CROWDING-OUT. FALHAS DE GOVERNO e FALHAS DE MERCADO são conceitos complementares: ambos descrevem alocações ineficientes de recursos, por causas distintas.",
+    "referencia": "Ver mais em: WOLF, Charles. Markets or Governments: Choosing Between Imperfect Alternatives. Cambridge, MA: MIT Press, 1988."
+  },
+  {
+    "verbete": "FALHA DE MERCADO",
+    "definicao": "Refere-se a uma situação na qual as livres forças do mercado não são capazes de gerar o melhor resultado em termos de bem-estar social. Por isso, segundo a teoria econômica convencional, pode-se justificar a intervenção estatal, desde que sua eficácia também seja avaliada, já que falhas de governo também existem. O investimento privado em atividades inovativas é uma das FALHAS DE MERCADO mais conhecidas da literatura. Nela, as empresas investem menos do que o socialmente necessário em razão da impossibilidade de se apropriar da totalidade do conhecimento gerado no processo, que sempre transborda no ambiente.",
+    "referencia": "Ver mais em: ARROW, Kenneth J. Economic welfare and the allocation of resources for invention. In: The Rate and Direction of Inventive Activity. Princeton: Princeton University Press, 1962."
+  },
+  {
+    "verbete": "FAPESP (FUNDAÇÃO DE AMPARO À PESQUISA DO ESTADO DE SÃO PAULO)",
+    "definicao": "Fundação pública estadual vinculada à Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP), destinada ao fomento da pesquisa científica, tecnológica e da inovação no Estado de São Paulo por meio de bolsas, auxílios à pesquisa e programas de cooperação entre universidades, institutos de pesquisa e empresas.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Lei nº 5.918, de 18 de outubro de 1960. Disponível em: https://fapesp.br/. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "FAPs (FUNDAÇÕES DE AMPARO À PESQUISA)",
+    "definicao": "Entidades estaduais, geridas com recursos públicos dos estados que representam. Destinam-se ao fomento da pesquisa científica e do desenvolvimento experimental em uma determinada unidade da federação.",
+    "referencia": "Ver mais em: CONFAP – Conselho Nacional das Fundações Estaduais de Amparo à Pesquisa. Fundações de Amparo à Pesquisa (FAPs). Disponível em: https://confap.org.br/pt/faps. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "FINANCIAMENTO NÃO REEMBOLSÁVEL",
+    "definicao": "“O financiamento não reembolsável é concedido a instituições científicas e tecnológicas nacionais, públicas ou privadas, sem fins lucrativos, para a execução de projetos de desenvolvimento científico e tecnológico, de infraestrutura de pesquisa, bem como de capacitação de recursos humanos. Os projetos podem ser realizados por instituições isoladamente, em grupos, ou em cooperação com empresas”. Os recursos obtidos não são devolvidos. A SUBVENÇÃO ECONÔMICA a projetos de INOVAÇÃO, concedida exclusivamente a empresas brasileiras, públicas ou privadas, é também uma forma de operacionalização de recursos de FINANCIAMENTO NÃO REEMBOLSÁVEL.",
+    "referencia": "Originalmente em: FINEP – Financiadora de Estudos e Projetos. Financiamento não reembolsável. Disponível em: http://finep.gov.br/apoio-e-financiamento-externa/programas-e-linhas/sibratec/121-apoio-e-financiamento/tipos-de-apoio/financiamento-nao-reembolsavel/43-financiamento-nao-reembolsavel. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "FINANCIAMENTO REEMBOLSÁVEL",
+    "definicao": "Modalidade de apoio da Finep a empresas, com recursos do FNDCT, para projetos e planos estratégicos de inovação. Os recursos são devolvidos pela empresa, com prazos e taxas compatíveis com o apoio à inovação. A operação pode ser direta, com análise pela própria Finep, ou descentralizada, com análise por agentes financeiros credenciados.",
+    "referencia": "Originalmente em: FINEP – Financiadora de Estudos e Projetos; MCTI. Plano Anual de Investimento Reembolsável 2025 e Relatório sobre Recursos Reembolsáveis do FNDCT (2º semestre de 2022). Disponível em: https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/fndct/paginas/planejamento/Plano_Anual_de_Investimento_Reemb_2025.pdf. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "FIP (FUNDO DE INVESTIMENTO EM PARTICIPAÇÕES)",
+    "definicao": "“O Fundo de Investimento em Participações (FIP) é uma comunhão de recursos destinados à aplicação em companhias abertas, fechadas ou sociedades limitadas, em fase de desenvolvimento. Cabe ao administrador constituir o fundo e realizar o processo de captação de recursos junto aos investidores através da venda de cotas”.",
+    "referencia": "Originalmente em: BRASIL. Ministério da Economia. Tipos de investimentos: Fundos de Investimento em Participações (FIP). Disponível em: https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/fips. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "FNDCT (FUNDO NACIONAL DE DESENVOLVIMENTO CIENTÍFICO E TECNOLÓGICO)",
+    "definicao": "“Principal fonte de recursos para CT&I no país, o Fundo Nacional de Desenvolvimento Científico e Tecnológico - FNDCT foi criado em 1969, por meio do Decreto-Lei nº 719, como um instrumento financeiro de integração da ciência e tecnologia com a política de desenvolvimento nacional, tendo por base a experiência do Fundo de Apoio à Tecnologia - FUNTEC, constituído em 1964 e gerido pelo Banco Nacional de Desenvolvimento Econômico - BNDES. A Financiadora de Estudos e Projetos - FINEP, empresa pública criada em 24 de julho de 1967 pelo Decreto nº 61.056, é a Secretaria Executiva do FNDCT desde 15 de março de 1971. O FNDCT foi criado com o objetivo de apoiar financeiramente programas e projetos prioritários de desenvolvimento científico e tecnológico nacionais, tendo como fonte de receita os incentivos fiscais, empréstimos de instituições financeiras, contribuições e doações de entidades públicas e privadas”.",
+    "referencia": "Originalmente em: BRASIL. Ministério da Ciência, Tecnologia e Inovação. Fundo Nacional de Desenvolvimento Científico e Tecnológico (FNDCT). Disponível em: https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/fndct. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "FOMENTO À INOVAÇÃO",
+    "definicao": "Conjunto de estratégias, políticas e instrumentos financeiros ou não financeiros, originários do setor público, terceiro setor ou da iniciativa privada, que têm por objetivo estimular atividades de desenvolvimento, introdução, difusão e adoção de INOVAÇÕES num contexto socioeconômico específico. Os resultados subjacentes às atividades de FOMENTO À INOVAÇÃO podem abarcar a melhoria da competitividade das empresas, a geração de riqueza e superação dos desafios socioeconômicos e ambientais, o aumento da produtividade e o impulso ao desenvolvimento econômico e social do país.",
+    "referencia": "Ver mais em: OECD. The OECD Innovation Strategy: Getting a Head Start on Tomorrow. Paris: OECD Publishing, 2010."
+  },
+  {
+    "verbete": "FORESIGHT",
+    "definicao": "“[...] forma estruturada e sistemática de usar ideias sobre o futuro para antecipar oportunidades e desafios e se preparar melhor para a mudança. O FORESIGHT utiliza uma variedade de metodologias, como a varredura do horizonte para mudanças emergentes, análise de megatendências e desenvolvimento de múltiplos cenários, para revelar e discutir ideias úteis sobre o futuro”.",
+    "referencia": "Originalmente em: OECD. What is Foresight? Organisation for Economic Co-operation and Development. Disponível em: https://www.oecd.org/strategic-foresight/whatisforesight/. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "FRACASSO OU INSUCESSO",
+    "definicao": "Em FOMENTO À INOVAÇÃO, o fracasso não é o oposto de sucesso. Trata-se de um resultado esperado uma vez que o processo inovativo é incerto. Tentativa e erro são partes essenciais da gestão da INOVAÇÃO. Por isso, FRACASSO significa o não atingimento das metas inicialmente planejadas, mas que pode gerar aprendizado relevante ou mesmo levar a descobertas não inicialmente almejadas. Em gestão de recursos públicos, essa aceitação deve vir acompanhada de critérios claros de seleção, limites de exposição e avaliação dos resultados.",
+    "referencia": "Ver mais em: VAN DER PANNE, Gerben; VAN BEERS, Cees; KLEINKNECHT, Alfred. Success and failure of innovation: a literature review. International journal of innovation Management, v. 7, n. 03, p. 309-338, 2003."
+  },
+  {
     "verbete": "FTO (FREEDOM TO OPERATE / LIBERDADE DE OPERAÇÃO)",
     "definicao": "Análise técnica e jurídica destinada a verificar se a fabricação, o uso ou a comercialização de um produto ou processo inovador infringe direitos de propriedade intelectual de terceiros (como patentes vigentes) em determinado país ou mercado.",
     "referencia": "Ver mais em: WORLD INTELLECTUAL PROPERTY ORGANIZATION (WIPO). Exchanging Value: Negotiating Technology Licensing Agreements. Geneva: WIPO, 2005."
+  },
+  {
+    "verbete": "FUNDAÇÃO DE APOIO",
+    "definicao": "“Fundação criada com a finalidade de dar apoio a projetos de pesquisa, ensino e extensão, projetos de desenvolvimento institucional, científico, tecnológico e projetos de estímulo à INOVAÇÃO de interesse das ICTs, registrada e credenciada no Ministério da Educação e no Ministério da Ciência, Tecnologia e Inovação, nos termos da Lei nº 8.958, de 20 de dezembro de 1994, e das demais legislações pertinentes nas esferas estadual, distrital e municipal”.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 10.973, de 2 de dezembro de 2004, com redação dada pela Lei nº 13.243, de 11 de janeiro de 2016. Disponível em: https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2004/Lei/L10.973.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "HACKATHONS",
+    "definicao": "“HACKATHON significa maratona de programação. O termo resulta de uma combinação das palavras inglesas “hack” (programar de forma excepcional) e “marathon” (maratona). Sendo assim, o HACKATHON surgiu como um evento que reúne programadores, designers e outros profissionais ligados ao desenvolvimento de software para uma maratona de programação, cujo objetivo é desenvolver um software ou solução tecnológica que atenda a um fim específico”.",
+    "referencia": "Ver mais em: NOLTE, Alexander et al. You hacked and now what? Exploring outcomes of a corporate hackathon. Proceedings of the ACM on Human-Computer Interaction, v. 2, n. CSCW, art. 129, p. 1-23, 2018."
   },
   {
     "verbete": "HÉLICE QUÁDRUPLA E QUÍNTUPLA",
@@ -50,9 +360,124 @@
     "referencia": "Ver mais em: CARAYANNIS, Elias G.; CAMPBELL, David F. J. Triple Helix, Quadruple Helix and Quintuple Helix and how do knowledge, innovation and the environment relate to each other? International Journal of Social Ecology and Sustainable Development, v. 1, n. 1, p. 41-69, 2010."
   },
   {
+    "verbete": "HÉLICE TRIPLA",
+    "definicao": "Estrutura analítica que explora as interações dinâmicas e positivas entre universidade, indústria e governo para a criação, introdução e difusão de INOVAÇÃO. A racionalidade subjacente é a de que, com um adequado esforço de tradução, a INOVAÇÃO seria mais bem fomentada a partir da conexão constante destas três institucionalidades. Críticos apontam que o modelo dá pouco peso a outros atores, como a sociedade civil e os usuários (abordados nas extensões de Hélice Quádrupla e Quíntupla).",
+    "referencia": "Ver mais em: ETZKOWITZ, Henry; LEYDESDORFF, Loet. The dynamics of innovation: from National Systems and \"Mode 2\" to a Triple Helix of university-industry-government relations. Research Policy, v. 29, n. 2, p. 109-123, 2000."
+  },
+  {
+    "verbete": "HUBS DE INOVAÇÃO",
+    "definicao": "“[...] São ambientes baseados na filosofia da INOVAÇÃO ABERTA, ou seja, que buscam, por meio da colaboração, gerar oportunidades de parcerias bem-sucedidas para o desenvolvimento de soluções inovadoras. Os HUBS DE INOVAÇÃO integram e estimulam a interação entre diversos atores de um ECOSSISTEMA DE INOVAÇÃO como STARTUPS, empresas, instituições de ensino e pesquisa, além de investidores. Todos em um ambiente que favorece o networking e as conexões para gerar negócios inovadores. No entanto, esses ambientes não se limitam a espaços físicos. Eles também podem ser formatados em plataformas virtuais, conectando instituições, independentemente da localização física”.",
+    "referencia": "Ver mais em: ISENBERG, Daniel J. How to start an entrepreneurial revolution. Harvard Business Review, v. 88, n. 6, 2010."
+  },
+  {
+    "verbete": "HYPE",
+    "definicao": "Furor temporário e espontâneo que se cria em comunidades de práticas específicas e/ou na sociedade em geral sobre determinada tecnologia ou rota tecnológica, furor este que logo desaparece. Por isso, é diferente da tendência. O ciclo de hype é um modelo descritivo, com validação empírica limitada.",
+    "referencia": "Ver mais em: GARTNER. Gartner Hype Cycle. Disponível em: https://www.gartner.com/en/research/methodologies/gartner-hype-cycle. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "ICT (INSTITUIÇÃO CIENTÍFICA, TECNOLÓGICA E DE INOVAÇÃO)",
+    "definicao": "“[...] órgão ou entidade da administração pública direta ou indireta ou pessoa jurídica de direito privado sem fins lucrativos legalmente constituída sob as leis brasileiras, com sede e foro no País, que inclua em sua missão institucional ou em seu objetivo social ou estatutário a pesquisa básica ou aplicada de caráter científico ou tecnológico ou o desenvolvimento de novos produtos, serviços ou processos”.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 10.973, de 2 de dezembro de 2004, com redação dada pela Lei nº 13.243, de 11 de janeiro de 2016. Disponível em: https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2004/Lei/L10.973.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "ICTESP (INSTITUIÇÕES CIENTÍFICAS E TECNOLÓGICAS DO ESTADO DE SÃO PAULO)",
+    "definicao": "Designação adotada pelo Decreto Estadual nº 60.286/2014 para as instituições científicas e tecnológicas paulistas nas quais se instalam os Núcleos de Inovação Tecnológica (NITs). Ver também INSTITUIÇÃO CIENTÍFICA, TECNOLÓGICA E DE INOVAÇÃO (ICT).",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 25, I, a). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "IDEAÇÃO",
+    "definicao": "“Ideação é o processo criativo de gerar, desenvolver e comunicar novas ideias, que poderão se tornar novos negócios, novos produtos, novos métodos ou soluções para problemas existentes.”",
+    "referencia": "Ver mais em: BROWN, Tim. Design Thinking. Harvard Business Review, v. 86, n. 6, 2008."
+  },
+  {
+    "verbete": "IGI (ÍNDICE GLOBAL DE INOVAÇÃO)",
+    "definicao": "“O ÍNDICE GLOBAL DE INOVAÇÃO mede o desempenho dos ecossistemas de inovação de mais de 130 economias e identifica as tendências globais mais recentes em matéria de inovação”.",
+    "referencia": "Originalmente em: WIPO – World Intellectual Property Organization. Global Innovation Index. Disponível em: https://www.wipo.int/global_innovation_index/en/. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "INCERTEZA",
+    "definicao": "Em economia da INOVAÇÃO, condição na qual os resultados e impactos da pesquisa, desenvolvimento e INOVAÇÃO não podem ser previstos e antecipados. A legislação brasileira a denomina como “RISCO TECNOLÓGICO”, muito embora o RISCO tenha outra definição formal.",
+    "referencia": "Ver mais em: KNIGHT, Frank H. Risk, Uncertainty, and Profit. Boston: Houghton Mifflin, 1921."
+  },
+  {
+    "verbete": "INCUBADORA DE EMPRESAS DE BASE TECNOLÓGICA",
+    "definicao": "“Empreendimento que, por tempo limitado, oferece espaço físico para instalação de empresas e empreendimentos nascentes voltados ao desenvolvimento de produtos e processos intensivos em conhecimento, disponibiliza suporte gerencial e tecnológico, assim como outros serviços correlatos de valor agregado, com vista ao seu crescimento e consolidação”.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 2º, II). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "INDICAÇÃO GEOGRÁFICA",
+    "definicao": "“É o nome dado ao tipo de proteção, no âmbito da propriedade industrial, que se refere a produtos que são originários de uma determinada área geográfica (país, cidade, região ou localidade de seu território) e se tornaram conhecidos por possuírem qualidades ou reputação relacionadas à sua forma de extração, produção, fabricação ou características atribuídas ao meio geográfico. Também se refere à prestação de determinados serviços”.",
+    "referencia": "Originalmente em: INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (INPI). Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 22 maio 2024."
+  },
+  {
     "verbete": "INOVA PAULA SOUZA (AGÊNCIA DE INOVAÇÃO DO CENTRO PAULA SOUZA)",
     "definicao": "Núcleo de Inovação Tecnológica (NIT) e agência de empreendedorismo vinculada ao Centro Paula Souza (CPS/SCTI-SP), responsável pela gestão da propriedade intelectual, transferência de tecnologia, incubação de empresas e fomento à cultura empreendedora nas Etecs e Fatecs.",
     "referencia": "Originalmente em: SÃO PAULO (Estado). Centro Paula Souza. Agência Inova Paula Souza. Disponível em: https://inova.cps.sp.gov.br/. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "INOVA SIMPLES",
+    "definicao": "Regime especial simplificado instituído pela Lei Complementar nº 167/2019 e aprimorado pelo Marco Legal das Startups (LC nº 182/2021), que concede rito sumário para abertura e fechamento de empresas e tratamento diferenciado às iniciativas empresariais de caráter incremental ou disruptivo que se autodeclarem como startups.",
+    "referencia": "Originalmente em: BRASIL. Lei Complementar nº 167, de 24 de abril de 2019, art. 65-A. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp167.htm. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "INOVAÇÃO",
+    "definicao": "Segundo a OCDE, trata-se de “[...] um produto ou processo novo ou aprimorado (ou uma combinação destes) que difere significativamente dos produtos ou processos anteriores da UNIDADE INOVADORA e que foi disponibilizado para potenciais usuários (produto) ou colocado em uso pela UNIDADE INOVADORA (processo)”. Segundo a legislação brasileira, trata-se de “[...] introdução de novidade ou aperfeiçoamento no ambiente produtivo e social que resulte em novos produtos, serviços ou processos ou que compreenda a agregação de novas funcionalidades ou características a produto, serviço ou processo já existente que possa resultar em melhorias e em efetivo ganho de qualidade ou desempenho [...]”.",
+    "referencia": "Originalmente em: ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT. Oslo Manual 2018: guidelines for collecting, reporting and using data on innovation. 4. ed. Paris: OECD; Eurostat, 2018, pp.55. Originalmente em: BRASIL. Lei de Inovação Tecnológica (Lei n.º 10.973/2004). Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.973.htm. Acesso em: 22 maio 2024."
+  },
+  {
+    "verbete": "INOVAÇÃO ABERTA (OPEN INNOVATION)",
+    "definicao": "Refere-se aos “[...] afluxos de conhecimento com propósito específico para dentro e para fora, a fim de acelerar a inovação interna e expandir os mercados para uso externo da INOVAÇÃO, respectivamente. A INOVAÇÃO ABERTA é um paradigma que pressupõe que as empresas podem e devem usar ideias externas, assim como ideias internas, e caminhos internos e externos para o mercado, à medida que buscam avançar sua tecnologia […]”.",
+    "referencia": "Ver mais em: CHESBROUGH, Henry. Open Innovation: The New Imperative for Creating and Profiting from Technology. Boston: Harvard Business School Press, 2003."
+  },
+  {
+    "verbete": "INOVAÇÃO ADJACENTE",
+    "definicao": "Tipo de inovação que é realizada em áreas adjacentes às core competences da empresa inovadora. Em geral são mais incrementais do que radicais e procuram se apoiar em esforços já realizados pela empresa.",
+    "referencia": "Ver mais em: TUSHMAN, Michael L.; O’REILLY, Charles A. Ambidextrous organizations: managing evolutionary and revolutionary change. California Management Review, v. 38, n. 4, p. 8-30, 1996."
+  },
+  {
+    "verbete": "INOVAÇÃO DE PROCESSO",
+    "definicao": "“[...] trata-se de um processo de negócio novo ou aprimorado para uma ou mais funções da empresa, que difere significativamente dos processos de negócio anteriores da empresa e que foi colocado em uso pela própria empresa [...]”.",
+    "referencia": "Originalmente em: ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT. Oslo Manual 2018: guidelines for collecting, reporting and using data on innovation. 4. ed. Paris: OECD; Eurostat, 2018, pp.21."
+  },
+  {
+    "verbete": "INOVAÇÃO DE PRODUTO",
+    "definicao": "“[...] bem ou serviço novo ou aprimorado que difere significativamente dos bens ou serviços anteriores da empresa e que foi introduzido no mercado [...]”.",
+    "referencia": "Originalmente em: ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT. Oslo Manual 2018: guidelines for collecting, reporting and using data on innovation. 4. ed. Paris: OECD; Eurostat, 2018, pp.21."
+  },
+  {
+    "verbete": "INOVAÇÃO EM GOVERNO",
+    "definicao": "Aplicação de novidades na rotina administrativa, nos processos de gestão e/ou prestação de novo serviço com vistas a melhorar a eficiência da atuação do Estado ou melhor atender aos princípios da Administração Pública, gerando valor para a população. A INOVAÇÃO EM GOVERNO é qualitativamente distinta da INOVAÇÃO em empresas privadas com fins lucrativos. Nas empresas, a INOVAÇÃO é uma resposta à competição; no governo, uma estratégia para melhor servir ao cidadão.",
+    "referencia": "Ver mais em: BORINS, Sandford. The Persistence of Innovation in Government. Washington, DC: Brookings Institution Press, 2014."
+  },
+  {
+    "verbete": "INOVAÇÃO INCREMENTAL",
+    "definicao": "Diz respeito à introdução no mercado ou no ambiente socioeconômico de melhorias pontuais em produtos, serviços ou processos já existentes, mas que garantem vantagem competitiva à empresa inovadora. Podem reduzir custos, melhorar a eficiência ou mesmo aumentar a participação de mercado. Diferente das INOVAÇÕES RADICAIS, não criam mercados e não são capazes de transformar a dinâmica dos mesmos. A maior parte das inovações, mesmo em setores tecnologicamente dinâmicos, é do tipo incremental.",
+    "referencia": "Ver mais em: HENDERSON, Rebecca M.; CLARK, Kim B. Architectural innovation: the reconfiguration of existing product technologies and the failure of established firms. Administrative Science Quarterly, v. 35, n. 1, p. 9-30, 1990."
+  },
+  {
+    "verbete": "INOVAÇÃO RADICAL",
+    "definicao": "Refere-se à introdução de produtos, serviços ou processos completamente novos para o mundo que acabam por transformar a dinâmica dos mercados. Podem promover um processo de mudança de paradigma produtivo ou mesmo socioeconômico. São responsáveis por criar elevado poder temporário de monopólio e, quase sempre, têm origem em desenvolvimentos tecnológicos de fronteira.",
+    "referencia": "Ver mais em: HENDERSON, Rebecca M.; CLARK, Kim B. Architectural innovation: the reconfiguration of existing product technologies and the failure of established firms. Administrative Science Quarterly, v. 35, n. 1, p. 9-30, 1990."
+  },
+  {
+    "verbete": "INTENSIDADE TECNOLÓGICA",
+    "definicao": "Trata-se de classificação proposta pela Organização para a Cooperação e Desenvolvimento Econômico (OCDE) que segmenta diferentes setores da economia em função de seus gastos em pesquisa e desenvolvimento (P&D) como proporção do valor bruto da produção. São, ao todo, cinco categorias: (i) alta tecnologia; (ii) média-alta tecnologia; (iii) média tecnologia; (iv) média-baixa tecnologia; e (v) baixa tecnologia.",
+    "referencia": "Ver mais em: GALINDO-RUEDA, Fernando; VERGER, Fabien. OECD taxonomy of economic activities based on R&D intensity. 2016. Disponível em: https://www.oecd-ilibrary.org/content/paper/5jlv73sqqp8r-en. Acesso em: 22 maio 2024."
+  },
+  {
+    "verbete": "INVENÇÃO",
+    "definicao": "Criação de um artefato, processo ou método inédito. Trata-se de trazer algo novo à existência, independentemente de emprego concreto. Para fins de PATENTE, a invenção também precisa ter aplicação industrial.",
+    "referencia": "Ver mais em: WORLD INTELLECTUAL PROPERTY ORGANIZATION (WIPO). WIPO Intellectual Property Handbook: Policy, Law and Use. 2. ed. Geneva: WIPO, 2008."
+  },
+  {
+    "verbete": "INVENTOR",
+    "definicao": "“Pessoa que teve a ideia inicial da invenção e/ou participou da execução e do desenvolvimento de um bem passível de proteção pela Lei de Propriedade Industrial. O inventor ou criador é sempre uma pessoa física”.",
+    "referencia": "Originalmente em: INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (INPI). Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 22 maio 2024."
+  },
+  {
+    "verbete": "INVESTIDOR ANJO",
+    "definicao": "“[...] aquele que investe em empresas nascentes e inovadoras, ainda embrionárias ou mesmo em fase de ideação, que precisam de fundos para investimento principalmente em marketing e desenvolvimento de produto”. Segundo a legislação brasileira (LC nº 182/2021), é o “[...] investidor que não é considerado sócio nem tem qualquer direito à gerência ou a voto na administração da empresa, não responde por qualquer obrigação da empresa e é remunerado por seus aportes”.",
+    "referencia": "Originalmente em: BRASIL. Lei complementar nº 182, de 1 de junho de 2021. Marco legal das startups: empreendedorismo inovador. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm. Acesso em: 22 maio 2024."
   },
   {
     "verbete": "INVESTSP (AGÊNCIA PAULISTA DE PROMOÇÃO DE INVESTIMENTOS E COMPETITIVIDADE)",
@@ -60,9 +485,39 @@
     "referencia": "Originalmente em: SÃO PAULO (Estado). InvestSP – Agência Paulista de Promoção de Investimentos e Competitividade. Institucional. Disponível em: https://www.investe.sp.gov.br/. Acesso em: 2 dez. 2026."
   },
   {
+    "verbete": "IPT (INSTITUTO DE PESQUISAS TECNOLÓGICAS)",
+    "definicao": "Instituto público de pesquisa vinculado à Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP), dedicado à realização de pesquisa aplicada, desenvolvimento tecnológico, ensaios laboratoriais e soluções de engenharia para o setor produtivo e políticas públicas no Estado de São Paulo.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Instituto de Pesquisas Tecnológicas (IPT). Institucional. Disponível em: https://www.ipt.br/. Acesso em: 2 dez. 2026."
+  },
+  {
     "verbete": "IRL (INTEGRATION READINESS LEVEL)",
     "definicao": "Nível de Prontidão de Integração: escala complementar ao TRL que avalia a maturidade das interfaces e da compatibilidade técnica entre diferentes tecnologias ou subsistemas para que operem de forma integrada em um sistema maior.",
     "referencia": "Ver mais em: SAUSER, Brian et al. From TRL to SRL: The Concept of Systems Readiness Levels. Conference on Systems Engineering Research, Los Angeles, 2006."
+  },
+  {
+    "verbete": "ISENÇÃO FISCAL",
+    "definicao": "Instrumento de política pública destinado a conceder redução de impostos em setores econômicos específicos como contrapartida a investimentos privados em pesquisa, desenvolvimento e INOVAÇÃO. Seu custo fiscal e sua efetividade devem ser avaliados, pois a renúncia pode apenas substituir investimentos que já ocorreriam (efeito de CROWDING-OUT).",
+    "referencia": "Ver mais em: OECD. Tax incentives for research and development: trends and challenges. OECD Science, Technology and Industry Policy Papers. Paris: OECD Publishing, 2016."
+  },
+  {
+    "verbete": "KNOW-HOW",
+    "definicao": "Conjunto de conhecimentos práticos sobre determinada tecnologia, método, ferramentas, procedimentos etc. que pode conferir vantagem competitiva a seu detentor.",
+    "referencia": "Ver mais em: GARUD, Raghu. Know-how, know-why, and know-what. Advances in Strategic Management, v. 14, p. 81-101, 1997."
+  },
+  {
+    "verbete": "LEI DE INFORMÁTICA",
+    "definicao": "“A Lei de Informática (Lei nº 8.248/1991 e Decreto nº 5.906/2006) é uma política pública voltada para o setor de tecnologia da informação e comunicação (TIC) - áreas de hardware e automação - que investe em pesquisa, desenvolvimento e inovação tecnológica (PD&I). Os incentivos são a redução ou a isenção do Imposto sobre Produtos Industrializados (IPI) em determinados produtos habilitados/incentivados pela lei”.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 8.248, de 23 de outubro de 1991. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/l8248.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "LEI DO BEM",
+    "definicao": "“[...] é considerada o principal instrumento de estímulo às atividades de PD&I nas empresas brasileiras. Isso porque oferece a estas, em seu Capítulo III, a possibilidade de uso de alguns incentivos fiscais, abarcando todos os setores da economia e regiões do país. Contribui, assim, efetivamente para a inovação, o desenvolvimento da capacidade técnico-produtiva das empresas e o aumento do valor agregado da produção de bens e serviços”.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 11.196, de 21 de novembro de 2005 (arts. 17 a 26). Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11196.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "LICENCIAMENTO",
+    "definicao": "“Tipo de comercialização de bem de Propriedade Intelectual que envolve as modalidades cessão, licença voluntária e oferta de licença. No caso de patentes há também a LICENÇA COMPULSÓRIA”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
   },
   {
     "verbete": "LIVING LAB (LABORATÓRIO VIVO)",
@@ -70,9 +525,59 @@
     "referencia": "Ver mais em: ENoLL – European Network of Living Labs. What are Living Labs? Disponível em: https://enoll.org/. Acesso em: 2 dez. 2026."
   },
   {
+    "verbete": "LOCK-IN TECNOLÓGICO",
+    "definicao": "Aprisionamento em determinadas tecnologias e/ou trajetórias tecnológicas em razão da existência de custos de mudança para outras tecnologias e/ou trajetórias, que acaba provocando certa inércia.",
+    "referencia": "Ver mais em: ARTHUR, W. Brian. Competing technologies, increasing returns, and lock-in by historical events. The Economic Journal, v. 99, n. 394, p. 116-131, 1989."
+  },
+  {
     "verbete": "MAKER SPACE (FAB LAB)",
     "definicao": "Oficina colaborativa equipada com ferramentas de fabricação digital e prototipagem rápida (como impressoras 3D, cortadoras a laser e eletrônica), aberta a empreendedores, estudantes e pesquisadores para experimentação e desenvolvimento de protótipos.",
     "referencia": "Ver mais em: GERSHENFELD, Neil. Fab: The Coming Revolution on Your Desktop. New York: Basic Books, 2005."
+  },
+  {
+    "verbete": "MANUAL DE FRASCATI",
+    "definicao": "Guia, elaborado pela OCDE, que estabelece padrões internacionais para coleta e tratamento de dados sobre pesquisa e desenvolvimento.",
+    "referencia": "Ver mais em: ORGANIZAÇÃO PARA A COOPERAÇÃO E DESENVOLVIMENTO ECONÔMICO. Manual de Frascati. 2015. Diretrizes para o levantamento e comunicação de dados e pesquisa e desenvolvimento experimental. OCDE. FI Group. 2019."
+  },
+  {
+    "verbete": "MANUAL DE OSLO",
+    "definicao": "Guia, elaborado pela OCDE em parceria com o Escritório Estatístico das Comunidades Europeias (Eurostat), para coleta e tratamento de dados sobre INOVAÇÃO.",
+    "referencia": "Ver mais em: ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT. Oslo Manual 2018: guidelines for collecting, reporting and using data on innovation. 4. ed. Paris: OECD; Eurostat, 2018."
+  },
+  {
+    "verbete": "MARCA",
+    "definicao": "“Sinal distintivo aplicado a produto ou serviço”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "MARGEM DE PREFERÊNCIA",
+    "definicao": "Adicional de até 10% no preço de aquisição que pode ser dado a bens manufaturados e serviços nacionais que atendam a normas técnicas brasileiras, frente a similares estrangeiros, em processos de licitação, nos termos da Lei nº 14.133/2021.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 14.133, de 1º de abril de 2021, art. 26. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "MARGEM DE PREFERÊNCIA ADICIONAL",
+    "definicao": "Adicional de até 20% no preço de aquisição que pode ser estendido a bens manufaturados e serviços nacionais resultantes de desenvolvimento e inovação tecnológica realizados no País, nos termos da Lei nº 14.133/2021.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 14.133, de 1º de abril de 2021, art. 26, § 1º. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "MEMBRO ASSOCIADO (SPAI)",
+    "definicao": "Categoria de credenciamento no Sistema Paulista de Ambientes de Inovação (SPAI), instituída pelo Decreto Estadual nº 68.636/2024, voltada a ambientes de inovação geridos por pessoas jurídicas de direito privado com fins lucrativos, integrando-os à rede estadual de cooperação e inteligência de dados.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 68.636, de 20 de junho de 2024. Altera o Decreto nº 60.286, de 25 de março de 2014. Disponível em: https://www.al.sp.gov.br/norma/209606. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "MEMBRO PLENO (SPAI)",
+    "definicao": "Categoria de credenciamento no Sistema Paulista de Ambientes de Inovação (SPAI), regulamentada pelo Decreto Estadual nº 60.286/2014 e atualizada pelo Decreto nº 68.636/2024, destinada a ambientes de inovação geridos por entidades públicas ou privadas sem fins lucrativos, habilitados a receber recursos do Governo do Estado por meio de convênios e termos de fomento.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (com alterações do Decreto nº 68.636/2024). Disponível em: https://www.inovacao.sp.gov.br/sec_tecnologia_inovacao/programas/spai. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "MODELO LINEAR DE INOVAÇÃO",
+    "definicao": "Paradigma de gestão e FOMENTO À INOVAÇÃO baseado na progressão sequencial de etapas estanques, no qual a INOVAÇÃO se inicia com a descoberta científica básica, avança pela pesquisa aplicada e pelo desenvolvimento experimental e culmina na introdução de um novo produto ou processo no mercado. Foi um modelo muito influente ao longo do século XX, mas cuja capacidade explicativa é questionada diante da complexificação das cadeias de valor no século XXI, as quais dependem fortemente de interação sistêmica.",
+    "referencia": "Ver mais em: KLINE, Stephen J. Innovation is not a linear process. Research Management, v. 28, n. 4, p. 36-45, 1985."
+  },
+  {
+    "verbete": "MRL (MANUFACTURING READINESS LEVEL)",
+    "definicao": "Nível de Prontidão de Manufatura: “[...] medida usada para avaliar a maturidade de uma determinada tecnologia, componente ou sistema sob a perspectiva da manufatura. O propósito dos MRL é fornecer aos tomadores de decisão em todos os níveis um entendimento comum sobre a maturidade relativa e os riscos associados às tecnologias de manufatura, produtos e processos em consideração. Existem dez MRLs, sendo o MRL 1 o menos maduro e o MRL 10 o mais maduro.”",
+    "referencia": "Originalmente em: DAU – Defense Acquisition University. Manufacturing Readiness Level. Disponível em: https://www.dau.edu/glossary/manufacturing-readiness-level. Acesso em: 23 maio 2024."
   },
   {
     "verbete": "MÚTUO CONVERSÍVEL",
@@ -80,9 +585,114 @@
     "referencia": "Originalmente em: BRASIL. Lei Complementar nº 182, de 1º de junho de 2021, art. 5º. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm. Acesso em: 2 dez. 2026."
   },
   {
+    "verbete": "MVP (MINIMUM VIABLE PRODUCT)",
+    "definicao": "Trata-se da versão mais simples possível de um produto que consegue atender uma demanda específica e validar hipóteses de negócio a partir do uso do menor montante de esforços e de recursos investidos.",
+    "referencia": "Ver mais em: RIES, Eric. The Lean Startup. New York: Crown Business, 2011."
+  },
+  {
+    "verbete": "NIT (NÚCLEO DE INOVAÇÃO TECNOLÓGICA)",
+    "definicao": "“Órgão técnico integrante de instituições científicas e tecnológicas do Estado de São Paulo com a finalidade de gerir sua política de inovação”.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 2º, IV). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "NOVIDADE",
+    "definicao": "“Um dos requisitos para a obtenção de uma patente ou de um desenho industrial. Em comparação com o ESTADO DA TÉCNICA relacionado ao pedido de patente, a INVENÇÃO ou o modelo de utilidade devem ser únicos e inéditos no âmbito mundial”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "ONDAS DE KONDRATIEV",
+    "definicao": "Refere-se à observação empírica realizada pelo economista Nikolai Kondratiev de que a economia mundial possui ciclos de longo prazo, de aproximadamente 50 anos, que alternam períodos de crescimento econômico e vibrante atividade com períodos de estagnação e declínio das atividades comerciais. A INOVAÇÃO tecnológica estaria por trás desse comportamento e impediria que o progresso capitalista fosse linear e contínuo. Trata-se de hipótese empírica debatida na literatura, sem consenso quanto à sua existência e às suas causas.",
+    "referencia": "Ver mais em: FREEMAN, Chris; LOUÇÃ, Francisco. As Time Goes By: From the Industrial Revolutions to the Information Revolution. Oxford: Oxford University Press, 2001."
+  },
+  {
+    "verbete": "OPÇÃO DE COMPRA",
+    "definicao": "Previsão legal expressa no Decreto Federal n° 9.283/2018 que permite a aquisição em escala comercial de bens ou serviços resultantes de ENCOMENDA TECNOLÓGICA (ETEC) através de dispensa de LICITAÇÃO e com o mesmo fornecedor da ENCOMENDA TECNOLÓGICA (ETEC). Sua utilização deve observar os requisitos legais e os mecanismos de controle aplicáveis às contratações públicas.",
+    "referencia": "Ver mais em: BRASIL. Presidência da República. Casa Civil. DECRETO 9.283, de 07 de fevereiro de 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9283.htm. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "P&D (PESQUISA E DESENVOLVIMENTO)",
+    "definicao": "“[...] trabalho criativo desenvolvido de forma sistemática, aumentando o campo dos conhecimentos, incluindo o conhecimento do homem, da cultura e da sociedade e a utilização desses conhecimentos com o intuito de criar novas aplicações. (...) O termo P&D engloba três tipos de atividade: PESQUISA BÁSICA OU FUNDAMENTAL, PESQUISA APLICADA e DESENVOLVIMENTO EXPERIMENTAL.”",
+    "referencia": "Originalmente em: ORGANIZAÇÃO PARA A COOPERAÇÃO E DESENVOLVIMENTO ECONÔMICO. Manual de Frascati. 2015. Diretrizes para o levantamento e comunicação de dados e pesquisa e desenvolvimento experimental. OCDE. FI Group. 2019, pp.41."
+  },
+  {
+    "verbete": "P&D ANEEL",
+    "definicao": "Investimentos obrigatórios em projetos de PD&I, regulados pela Agência Nacional de Energia Elétrica, que empresas que exploram concessões públicas no setor de energia devem realizar como contrapartida da concessão pública.",
+    "referencia": "Ver mais em: AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA (ANEEL). Programa de Pesquisa, Desenvolvimento e Inovação da ANEEL. Disponível em: https://www.gov.br/aneel/pt-br/assuntos/programa-de-pesquisa-desenvolvimento-e-inovacao. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "P&D ANP",
+    "definicao": "Investimentos obrigatórios em projetos de PD&I, regulados pela Agência Nacional do Petróleo, Gás Natural e Biocombustíveis, que empresas que exploram concessões públicas em petróleo e gás natural devem realizar como contrapartida da concessão pública.",
+    "referencia": "Ver mais em: AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Investimentos em PD&I. Disponível em: https://www.gov.br/anp/pt-br/assuntos/pesquisa-desenvolvimento-e-inovacao/investimentos-em-pd-i. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "PARADIGMA TECNOLÓGICO",
+    "definicao": "Padrão dominante de solução de problemas tecnológicos selecionados a partir de possibilidades tecnológicas selecionadas.",
+    "referencia": "Ver mais em: DOSI, Giovanni. Technological paradigms and technological trajectories: a suggested interpretation of the determinants and directions of technical change. Research Policy, v. 11, n. 3, p. 147-162, 1982."
+  },
+  {
+    "verbete": "PARQUE TECNOLÓGICO",
+    "definicao": "“Complexos de desenvolvimento econômico e tecnológico com as seguintes características: a) visam fomentar economias baseadas no conhecimento por meio da integração da pesquisa científica e tecnológica, negócios/empresas e organizações governamentais em um local físico e do suporte às inter-relações entre estes grupos; b) além de prover espaço para negócios baseados em conhecimento, podem: 1. abrigar centros para pesquisa científica, desenvolvimento tecnológico, inovação e incubação, treinamento e prospecção; 2. servir de infraestrutura para feiras, exposições e desenvolvimento mercadológico; e c) são formalmente ligados a centros de excelência tecnológica, universidades e/ou centros de pesquisa”.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 2º, I). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
     "verbete": "PATENT LANDSCAPE (MAPEAMENTO DE PATENTES)",
     "definicao": "Estudo sistemático de inteligência tecnológica baseado na análise de documentos de patentes depositadas no Brasil e no exterior, empregado para mapear o estado da técnica, identificar tendências, atores líderes e oportunidades de P&D.",
     "referencia": "Ver mais em: WORLD INTELLECTUAL PROPERTY ORGANIZATION (WIPO). Guidelines for Preparing Patent Landscape Reports. Geneva: WIPO, 2015."
+  },
+  {
+    "verbete": "PATENTE",
+    "definicao": "“A patente é um título de propriedade temporário, oficial, concedido pelo Estado, por força de lei, ao seu titular ou seus sucessores (pessoa física ou pessoa jurídica), que passam a possuir os direitos exclusivos sobre o bem, seja de um produto, de um processo de fabricação ou aperfeiçoamento de produtos e processos já existentes, objetos de sua patente. Terceiros podem explorar a patente somente com permissão do titular (mediante uma licença)”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "PATENTE DE INVENÇÃO",
+    "definicao": "“Reconhecimento dos direitos de exclusividade de uso ou exploração econômica de produto e/ou atividade industrial de uma patente cuja natureza é invenção”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "PATENTE DE MODELO DE UTILIDADE",
+    "definicao": "“Natureza de uma criação a ser patenteada. Criação de objeto tridimensional suscetível de aplicação industrial resultante da capacidade intelectual de seu autor que envolva ato inventivo. Nova forma ou disposição introduzida em objeto de uso prático, ou em parte deste, resultando em aperfeiçoamento e melhoria funcional no seu uso ou em sua fabricação. As criações que não são consideradas modelo de utilidade estão especificadas no artigo 10 da Lei 9279/96 de Propriedade Industrial (LPI)”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "PATH DEPENDENCE",
+    "definicao": "Observação empírica de que as escolhas e os padrões históricos determinam as possibilidades e direção dos futuros desenvolvimentos tecnológicos, mesmo que as condições passadas não sejam mais relevantes ou mesmo válidas.",
+    "referencia": "Ver mais em: DAVID, Paul A. Clio and the Economics of QWERTY. The American Economic Review, v. 75, n. 2, p. 332-337, 1985."
+  },
+  {
+    "verbete": "PDP (PARCERIAS PARA O DESENVOLVIMENTO PRODUTIVO)",
+    "definicao": "Parcerias entre instituições públicas e empresas privadas que visam ampliar o acesso a medicamentos e produtos para saúde considerados estratégicos para o Sistema Único de Saúde (SUS) e fortalecer o Complexo Econômico-Industrial do País. Também incluem o desenvolvimento e a transferência de novas tecnologias.",
+    "referencia": "Originalmente em: BRASIL. Ministério da Saúde. Parcerias para o Desenvolvimento Produtivo. Disponível em: https://www.gov.br/saude/pt-br/composicao/sectics/pdp. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "PEDIDO DE PATENTE",
+    "definicao": "Documento apresentado ao INPI para requerer a concessão de patente. Nele, o depositante deve descrever em detalhes a tecnologia desenvolvida. Após no máximo 18 meses, o documento é publicado e fica disponível em bases de dados.",
+    "referencia": "Originalmente em: INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (INPI). Radar Tecnológico nº 2: Tecnologias para doenças hipertensivas. Rio de Janeiro: INPI, 2014."
+  },
+  {
+    "verbete": "PESQUISA APLICADA",
+    "definicao": "Assim como a PESQUISA BÁSICA OU FUNDAMENTAL, “[...] a PESQUISA APLICADA também consiste em trabalhos originais realizados com o objetivo de adquirir novos conhecimentos; no entanto, dirige-se fundamentalmente para um objetivo ou fim prático específico”.",
+    "referencia": "Originalmente em: ORGANIZAÇÃO PARA A COOPERAÇÃO E DESENVOLVIMENTO ECONÔMICO. Manual de Frascati. 2015. Diretrizes para o levantamento e comunicação de dados e pesquisa e desenvolvimento experimental. OCDE. FI Group. 2019, pp.41."
+  },
+  {
+    "verbete": "PESQUISA BÁSICA OU FUNDAMENTAL",
+    "definicao": "“[...] consiste em trabalhos experimentais ou teóricos iniciados principalmente para obter novos conhecimentos sobre os fundamentos dos fenômenos e fatos observáveis, não tendo em vista qualquer aplicação ou utilização em particular”.",
+    "referencia": "Originalmente em: ORGANIZAÇÃO PARA A COOPERAÇÃO E DESENVOLVIMENTO ECONÔMICO. Manual de Frascati. 2015. Diretrizes para o levantamento e comunicação de dados e pesquisa e desenvolvimento experimental. OCDE. FI Group. 2019, pp.41."
+  },
+  {
+    "verbete": "PI (PROPRIEDADE INTELECTUAL)",
+    "definicao": "“Soma de todos os direitos inerentes à atividade intelectual nos domínios industrial, científico, literário e artístico. Dessa forma, PROPRIEDADE INTELECTUAL é gênero onde a PROPRIEDADE INDUSTRIAL e os Direitos de Autor (vide DIREITO AUTORAL) são seus dois tipos”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "PINTEC",
+    "definicao": "A Pesquisa de Inovação (PINTEC) é a pesquisa oficial sobre inovação no Brasil, conduzida pelo Instituto Brasileiro de Geografia e Estatística (IBGE). Alinhada às diretrizes estatísticas internacionais (Manual de Oslo), apresenta indicadores de esforço e resultado do processo inovativo nas empresas brasileiras para diferentes segmentos da economia.",
+    "referencia": "Ver mais em: INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). Pesquisa de Inovação. Disponível em: https://www.ibge.gov.br/estatisticas/multidominio/ciencia-tecnologia-e-inovacao/9141-pesquisa-de-inovacao.html. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "PIPE (PESQUISA INOVATIVA EM PEQUENAS EMPRESAS)",
+    "definicao": "Programa da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP) que financia, por meio de recursos não reembolsáveis (subvenção), a execução de pesquisa científica e tecnológica em micro, pequenas e médias empresas sediadas no Estado de São Paulo para o desenvolvimento de inovações de alto impacto.",
+    "referencia": "Originalmente em: FAPESP. Programa Pesquisa Inovativa em Pequenas Empresas (PIPE). Disponível em: https://fapesp.br/pipe/. Acesso em: 2 dez. 2026."
   },
   {
     "verbete": "PITE (PARCERIA PARA INOVAÇÃO TECNOLÓGICA)",
@@ -95,8 +705,243 @@
     "referencia": "Ver mais em: RIES, Eric. The Lean Startup. New York: Crown Business, 2011."
   },
   {
+    "verbete": "PLÁGIO",
+    "definicao": "“Ato de assinar ou apresentar uma obra intelectual de qualquer natureza (texto, música, fotografia, obra pictórica, obra audiovisual etc.) contendo partes de uma obra que pertença à outra pessoa, sem colocar os créditos para o autor original (direito moral). No ato de plágio, o plagiador se apropria indevidamente da obra intelectual de outra pessoa, assumindo a autoria da mesma”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "PMI (PROCEDIMENTO DE MANIFESTAÇÃO DE INTERESSE)",
+    "definicao": "“[...] procedimento administrativo de colaboração entre a administração pública e a iniciativa privada, útil para que poder público e particulares dialoguem com o objetivo de que estes últimos colaborem, seja na definição de políticas públicas cujas diretrizes já tenham sido definidas pelo Estado, seja no desenvolvimento de soluções inovadoras para problemas de interesse público”.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 14.133, de 1º de abril de 2021, art. 81. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "POLÍTICAS DE INOVAÇÃO PELO LADO DA DEMANDA",
+    "definicao": "São intervenções públicas que fomentam a INOVAÇÃO através da criação e/ou estímulos a mercados consumidores específicos. Isto é, procuram garantir mercado consumidor para INOVAÇÕES existentes ou potenciais INOVAÇÕES. Seus exemplos mais comuns são as COMPRAS PÚBLICAS PARA INOVAÇÃO, que usam o poder de compra do Estado, e a regulação, que pode influenciar os mercados privados.",
+    "referencia": "Ver mais em: EDLER, Jakob; GEORGHIOU, Luke. Public procurement and innovation: resurrecting the demand side. Research Policy, v. 36, n. 7, p. 949-963, 2007."
+  },
+  {
+    "verbete": "POLÍTICAS DE INOVAÇÃO PELO LADO DA OFERTA",
+    "definicao": "É o tipo de intervenção mais comum e procura fomentar a INOVAÇÃO através da disponibilização de recursos financeiros e não financeiros, no sentido de que os agentes inovadores ofertem, eles mesmos, as INOVAÇÕES que julgam mais relevantes. O investimento direto em P&D, o crédito com EQUALIZAÇÃO DE TAXAS DE JUROS e a SUBVENÇÃO ECONÔMICA são os exemplos mais conhecidos deste tipo de política.",
+    "referencia": "Ver mais em: EDLER, Jakob; FAGERBERG, Jan. Innovation policy: what, why, and how. Oxford Review of Economic Policy, v. 33, n. 1, p. 2-23, 2017."
+  },
+  {
+    "verbete": "POLÍTICAS EXPLÍCITAS",
+    "definicao": "Estratégias formalmente e claramente articuladas com o objetivo explícito de promover o FOMENTO À INOVAÇÃO como, por exemplo, a SUBVENÇÃO ECONÔMICA, o crédito com EQUALIZAÇÃO DE TAXAS DE JUROS ou as bolsas de pesquisa.",
+    "referencia": "Ver mais em: EDLER, Jakob; FAGERBERG, Jan. Innovation policy: what, why, and how. Oxford Review of Economic Policy, v. 33, n. 1, p. 2-23, 2017."
+  },
+  {
+    "verbete": "POLÍTICAS IMPLÍCITAS",
+    "definicao": "Intervenções públicas que, mesmo que não tenham por objetivo explícito fomentar a INOVAÇÃO, alteram os estímulos à INOVAÇÃO privada. Não são formalizadas na legislação como políticas de INOVAÇÃO, mas são fundamentais para seu sucesso ou fracasso, pois criam um ambiente mais ou menos propício à tomada de risco e incerteza pelos agentes privados. São exemplos destas intervenções a política monetária, cambial, educacional ou tributária.",
+    "referencia": "Ver mais em: EDLER, Jakob; FAGERBERG, Jan. Innovation policy: what, why, and how. Oxford Review of Economic Policy, v. 33, n. 1, p. 2-23, 2017."
+  },
+  {
+    "verbete": "POLÍTICAS ORIENTADAS A MISSÕES",
+    "definicao": "Intervenções estratégicas e sistêmicas do setor público planejadas e executadas a partir da necessidade de resolver problemas/desafios concretos e complexos da sociedade, por meio do estímulo a INOVAÇÕES normalmente associadas a conhecimento de fronteira. Toda a lógica de intervenção está subordinada ao seu impacto potencial, superando a segmentação tradicional por silos departamentais.",
+    "referencia": "Ver mais em: MAZZUCATO, Mariana. Mission-oriented research & innovation in the European Union: a problem-solving approach to fuel innovation-led growth. Brussels: European Commission, 2018."
+  },
+  {
+    "verbete": "PRIVATE EQUITY",
+    "definicao": "“Investimentos em empresas de grande porte, maduras e consolidadas, em operação há algum tempo e com faturamento significativo. Os fundos que operam nessa modalidade investem, geralmente, por meio de aquisições e fusões das empresas”.",
+    "referencia": "Originalmente em: BNDES. Glossário básico da indústria de capital de risco. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/conhecimento/noticias/noticia/capital-de-risco. Acesso em: 20 maio 2024."
+  },
+  {
+    "verbete": "PROPRIEDADE INDUSTRIAL",
+    "definicao": "“Instituto jurídico criado para proteger as marcas, as indicações geográficas, os desenhos industriais e as PATENTES (INVENÇÕES ou modelos de utilidade)”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "PROSPEÇÃO TECNOLÓGICA",
+    "definicao": "“[...] planejamento sistemático para mapeamento de desenvolvimentos científicos e tecnológicos futuros, capazes de influenciar de forma significativa uma indústria, a economia ou a sociedade”.",
+    "referencia": "Ver mais em: GEORGHIOU, Luke et al. (ed.). The Handbook of Technology Foresight: Concepts and Practice. Cheltenham: Edward Elgar, 2008."
+  },
+  {
+    "verbete": "PROTÓTIPO",
+    "definicao": "Primeira representação concreta de um produto, serviço ou sistema, preferencialmente funcional, que tem o objetivo de validar hipóteses, comunicar possibilidades e explorar alternativas.",
+    "referencia": "Ver mais em: ULRICH, Karl T.; EPPINGER, Steven D. Product Design and Development. New York: McGraw-Hill."
+  },
+  {
+    "verbete": "PROVA DE CONCEITO (PoC - PROOF OF CONCEPT)",
+    "definicao": "Demonstração prática, em escala reduzida ou ambiente controlado, realizada para comprovar a viabilidade técnica e funcional de uma ideia, tecnologia ou solução inovadora antes do desenvolvimento de um protótipo completo ou da contratação em escala.",
+    "referencia": "Ver mais em: BRASIL. Tribunal de Contas da União (TCU). Guia de Contratações de Soluções Inovadoras. Brasília: TCU."
+  },
+  {
+    "verbete": "REDE API (REDE DOS AMBIENTES PAULISTAS DE INOVAÇÃO)",
+    "definicao": "Articulação institucional que reúne parques tecnológicos, incubadoras, centros de inovação e hubs do Estado de São Paulo para promover a cooperação técnica, o compartilhamento de boas práticas e a integração de dados junto ao SPAI e à SCTI-SP.",
+    "referencia": "Originalmente em: REDE API – Rede dos Ambientes Paulistas de Inovação. Institucional. Disponível em: https://redeapi.com.br/. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "REGISTRO DE SOFTWARE",
+    "definicao": "Processo formal no qual um programa de computador é oficialmente registrado junto ao Instituto Nacional da Propriedade Industrial (INPI).",
+    "referencia": "Ver mais em: INPI – Instituto Nacional da Propriedade Industrial. Programas de Computador. Disponível em: https://www.gov.br/inpi/pt-br/servicos/perguntas-frequentes/programas-de-computador. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "RISCO",
+    "definicao": "Probabilidade de ocorrência de determinado evento não desejado e que, por isso, precisa ser tratado no planejamento de um projeto de pesquisa, desenvolvimento e INOVAÇÃO. Diferencia-se da INCERTEZA: o risco pode ser estimado em termos de probabilidade, enquanto a incerteza, não.",
+    "referencia": "Ver mais em: KNIGHT, Frank H. Risk, Uncertainty, and Profit. Boston: Houghton Mifflin, 1921."
+  },
+  {
+    "verbete": "RISCO TECNOLÓGICO",
+    "definicao": "Segundo a legislação brasileira, refere-se à “[...] possibilidade de insucesso no desenvolvimento de solução, decorrente de processo em que o resultado é incerto em função do conhecimento técnico-científico insuficiente à época em que se decide pela realização da ação”.",
+    "referencia": "Originalmente em: BRASIL. Presidência da República. Casa Civil. DECRETO 9.283, de 07 de fevereiro de 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9283.htm. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "ROADMAP DE PRODUTO",
+    "definicao": "“[...] ferramenta de comunicação visual que alinha uma organização com uma estratégia de produtos. Dependendo da empresa, os roadmaps incluem recursos futuros e considerações técnicas, além de demonstrar a evolução do produto ao longo do tempo.”",
+    "referencia": "Ver mais em: PHAAL, Robert; FARRUKH, Clare J. P.; PROBERT, David R. Technology roadmapping: a planning framework for evolution and revolution. Technological Forecasting and Social Change, v. 71, n. 1-2, p. 5-26, 2004."
+  },
+  {
+    "verbete": "ROTAS TECNOLÓGICAS",
+    "definicao": "Trajetórias técnico-científicas, econômicas e sociais que uma dada tecnologia segue e que moldam seu paradigma produtivo, definindo assim suas possibilidades e seus limites de atuação.",
+    "referencia": "Ver mais em: DOSI, Giovanni. Technological paradigms and technological trajectories: a suggested interpretation of the determinants and directions of technical change. Research Policy, v. 11, n. 3, p. 147-162, 1982."
+  },
+  {
+    "verbete": "ROYALTIES",
+    "definicao": "“Pagamento do direito de exploração comercial de uma Propriedade Intelectual ou recurso natural”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "RPCITec (REDE PAULISTA DE CENTROS DE INOVAÇÃO TECNOLÓGICA)",
+    "definicao": "Instrumento articulador do conjunto dos Centros de Inovação Tecnológica credenciados no Estado de São Paulo, integrante do SPAI, cujos objetivos são definidos no art. 19 do Decreto Estadual nº 60.286/2014.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 19). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "RPITec (REDE PAULISTA DE INCUBADORAS DE EMPRESAS DE BASE TECNOLÓGICA)",
+    "definicao": "Instrumento articulador do conjunto das incubadoras que abrigam predominantemente empresas nascentes intensivas em conhecimento tecnológico, estabelecidas no Estado e credenciadas pela Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP), cujos objetivos são definidos no art. 13 do Decreto Estadual nº 60.286/2014.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 13). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "RPNIT (REDE PAULISTA DE NÚCLEOS DE INOVAÇÃO TECNOLÓGICA)",
+    "definicao": "Instrumento articulador dos Núcleos de Inovação Tecnológica (NITs) instituídos nas Instituições Científicas e Tecnológicas do Estado de São Paulo (ICTESP), integrante do SPAI, cujos objetivos são definidos no art. 25 do Decreto Estadual nº 60.286/2014.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 25). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "SANDBOX REGULATÓRIO",
+    "definicao": "“[...] conjunto de condições especiais simplificadas para que as pessoas jurídicas participantes possam receber autorização temporária dos órgãos ou das entidades com competência de regulamentação setorial para desenvolver modelos de negócios inovadores e testar técnicas e tecnologias experimentais, mediante o cumprimento de critérios e de limites previamente estabelecidos pelo órgão ou entidade reguladora e por meio de procedimento facilitado”.",
+    "referencia": "Originalmente em: BRASIL. Lei complementar nº 182, de 1 de junho de 2021. Marco legal das startups: empreendedorismo inovador. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "SCTI (SECRETARIA DE CIÊNCIA, TECNOLOGIA E INOVAÇÃO DO ESTADO DE SÃO PAULO)",
+    "definicao": "Órgão da administração pública direta do Governo do Estado de São Paulo, restabelecido em janeiro de 2023, responsável por formular, implantar e coordenar as políticas estaduais de ciência, tecnologia, inovação, ensino superior e educação profissional e tecnológica, bem como gerir o Sistema Paulista de Ambientes de Inovação (SPAI).",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP). Institucional. Disponível em: https://www.inovacao.sp.gov.br/. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "SEED CAPITAL (CAPITAL SEMENTE)",
+    "definicao": "“[...] investimento voltado para empresas de pequeno porte, inclusive pré-operacionais, em geral, com perfil inovador e tecnológico. Neste estágio, normalmente, a empresa já tem um produto definido e conta com alguns clientes, ainda que em caráter experimental. Muitas empresas nesse estágio estão atreladas a aceleradoras, incubadoras ou parques tecnológicos”.",
+    "referencia": "Originalmente em: BNDES. Glossário básico da indústria de capital de risco. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/conhecimento/noticias/noticia/capital-de-risco. Acesso em: 20 maio 2024."
+  },
+  {
+    "verbete": "SEGREDO INDUSTRIAL",
+    "definicao": "“Aquilo que, por não ser conhecido pelos competidores em geral, dá a seu titular uma vantagem competitiva ou econômica, que se traduz em valor econômico. É a modalidade de proteção que permite que pessoas físicas ou jurídicas tenham a possibilidade de preservar a natureza confidencial dessa vantagem e evitar que as informações a elas associadas, legalmente sob seu controle, sejam divulgadas, adquiridas ou usadas por terceiros não autorizados, sem seu consentimento”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "SISTEMA NACIONAL DE INOVAÇÃO",
+    "definicao": "“Construção institucional, produto de uma ação planejada e consciente ou de um somatório de decisões não-planejadas e desarticuladas, que impulsiona o progresso tecnológico em economias capitalistas complexas. Através da construção desse sistema de INOVAÇÃO viabiliza-se a realização de fluxos de informação necessária ao processo de INOVAÇÃO tecnológica [...]. Esses arranjos institucionais envolvem as empresas, redes de interação entre empresas, agências governamentais, universidades, institutos de pesquisa, laboratórios de empresas, atividades de cientistas e engenheiros [...] que se articulam com o sistema educacional, com o setor industrial e empresarial, e também com as instituições financeiras, completando o circuito dos agentes que são responsáveis pela geração, implementação e difusão das INOVAÇÕES [...]”.",
+    "referencia": "Ver mais em: FREEMAN, Christopher. Technology Policy and Economic Performance: Lessons from Japan. London: Pinter, 1987."
+  },
+  {
+    "verbete": "SP.AI (PLATAFORMA DE INTELIGÊNCIA DE DADOS DE AMBIENTES DE INOVAÇÃO)",
+    "definicao": "Plataforma oficial de inteligência de dados mantida pela Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP) no âmbito do SPAI, que reúne indicadores dinâmicos, mapeamentos anuais e informações estruturadas sobre os ambientes de inovação credenciados no Estado de São Paulo.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP). Sistema Paulista de Ambientes de Inovação (SPAI). Disponível em: https://www.inovacao.sp.gov.br/sec_tecnologia_inovacao/programas/spai. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "SPAI (SISTEMA PAULISTA DE AMBIENTES DE INOVAÇÃO)",
+    "definicao": "Política pública coordenada pela Secretaria de Ciência, Tecnologia e Inovação do Estado de São Paulo (SCTI-SP), instituída pelo Decreto Estadual nº 60.286/2014 (e atualizada pelo Decreto nº 68.636/2024), que integra o Sistema Paulista de Parques Tecnológicos (SPTec), a Rede Paulista de Incubadoras de Empresas de Base Tecnológica (RPITec), a Rede Paulista de Centros de Inovação Tecnológica (RPCITec) e a Rede Paulista de Núcleos de Inovação Tecnológica (RPNIT), abrangendo membros plenos e associados.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (com alterações do Decreto nº 68.636, de 20 de junho de 2024). Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "SPILLOVER TECNOLÓGICO",
+    "definicao": "“Refere-se aos benefícios tecnológicos não intencionais para as empresas que provêm dos esforços de pesquisa e desenvolvimento de outras empresas, sem que os custos sejam compartilhados. Espera-se que o SPILLOVER TECNOLÓGICO seja particularmente forte de empresas líderes provenientes de economias avançadas para empresas em economias emergentes.”",
+    "referencia": "Ver mais em: GRILICHES, Zvi. The search for R&D spillovers. The Scandinavian Journal of Economics, v. 94, p. S29-S47, 1992."
+  },
+  {
+    "verbete": "SPIN-OFF",
+    "definicao": "“[...] empresa que nasce a partir de um grupo de pesquisa de uma empresa, universidade ou centro de pesquisa público ou privado para explorar um novo produto ou serviço de alta tecnologia”.",
+    "referencia": "Originalmente em: BNDES. Glossário básico da indústria de capital de risco. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/conhecimento/noticias/noticia/capital-de-risco. Acesso em: 20 maio 2024."
+  },
+  {
+    "verbete": "SPTec (SISTEMA PAULISTA DE PARQUES TECNOLÓGICOS)",
+    "definicao": "“O Sistema Paulista de Parques Tecnológicos - SPTec tem os seguintes objetivos: I – estimular, no âmbito estadual, o surgimento, o desenvolvimento, a competitividade e o aumento da produtividade de empresas cujas atividades estejam fundadas no conhecimento, na tecnologia e na inovação; [...]”.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Decreto nº 60.286, de 25 de março de 2014 (art. 4º). Institui e regulamenta o Sistema Paulista de Ambientes de Inovação – SPAI e dá providências correlatas. Disponível em: https://www.al.sp.gov.br/repositorio/legislacao/decreto/2014/decreto-60286-25.03.2014.html. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "STARTUP",
+    "definicao": "“[...] organização empresarial ou societária, nascente ou em operação recente, cuja atuação caracteriza-se pela INOVAÇÃO aplicada a modelo de negócios ou a produtos ou serviços ofertados”. Para fins de enquadramento no Marco Legal das Startups (LC nº 182/2021), exige-se receita bruta de até R$ 16.000.000,00 no ano-calendário anterior, até 10 anos de inscrição no CNPJ e declaração de modelo inovador no ato constitutivo ou enquadramento no regime Inova Simples.",
+    "referencia": "Originalmente em: BRASIL. Lei complementar nº 182, de 1 de junho de 2021. Marco legal das startups: empreendedorismo inovador. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "SUBVENÇÃO ECONÔMICA",
+    "definicao": "Instrumento de fomento que consiste na transferência de recursos financeiros não reembolsáveis diretamente a empresas públicas ou privadas para custeio de projetos de pesquisa, desenvolvimento tecnológico e inovação, com compartilhamento de riscos tecnológicos.",
+    "referencia": "Originalmente em: BRASIL. Lei nº 10.973, de 2 de dezembro de 2004, art. 19. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.973.htm. Acesso em: 1 dez. 2026."
+  },
+  {
+    "verbete": "TAXA DE INOVAÇÃO",
+    "definicao": "Indicador de resultado do esforço inovativo de uma empresa, setor, região ou país. É obtida pela divisão do número de empresas que afirmaram ter introduzido uma novidade em produto e/ou processo pelo número total de empresas numa dada economia ou setor. É coletada no Brasil pelo IBGE através da PINTEC.",
+    "referencia": "Ver mais em: OECD; EUROSTAT. Oslo Manual 2018: Guidelines for Collecting, Reporting and Using Data on Innovation. 4. ed. Paris: OECD Publishing, 2018."
+  },
+  {
+    "verbete": "TECH",
+    "definicao": "No contexto da socioeconomia das STARTUPS, o sufixo/prefixo \"tech\" tem sido empregado para designar empresas de base tecnológica que desenvolvem soluções inovadoras em verticais específicas, como fintechs (finanças), edtechs (educação), healthtechs (saúde), biotechs (biotecnologia), agtechs (agronegócio), govtechs (setor público), greentechs (sustentabilidade) e legaltechs (direito).",
+    "referencia": "Ver mais em: STARTUP GENOME. Global Startup Ecosystem Report 2023. [S.l.]: Startup Genome, 2023."
+  },
+  {
+    "verbete": "TECHNOLOGY FORESIGHT",
+    "definicao": "“[...] nova forma de executar e interpretar estudos do futuro, que utiliza muitas ferramentas usuais da PROSPECÇÃO TECNOLÓGICA, mas as coloca a favor da criação de coordenação e compromisso de diferentes atores chaves para viabilizar INOVAÇÕES”.",
+    "referencia": "Originalmente em: CANONGIA, Claudia et al. Foresight, inteligência competitiva e gestão do conhecimento: instrumentos para a gestão da inovação. Gestão & Produção, v. 11, p. 231-238, 2004."
+  },
+  {
+    "verbete": "TECHNOLOGY PUSH",
+    "definicao": "Perspectiva da ciência econômica que afirma que as descobertas científicas e oportunidades tecnológicas são o principal motivador da mudança técnica e da introdução de novos produtos. Essa abordagem é complementar à DEMAND PULL, e a literatura reconhece a interação entre ambas as forças.",
+    "referencia": "Ver mais em: HERSTATT, Cornelius; LETTL, Christopher. Management of \"technology push\" development projects. International Journal of Technology Management, v. 27, n. 2-3, p. 155-175, 2004."
+  },
+  {
+    "verbete": "TECNOLOGIA",
+    "definicao": "Termo amplo que abrange o conjunto de técnicas, ferramentas, métodos e processos destinados à aplicação concreta na solução de problemas técnicos, produtivos ou sociais.",
+    "referencia": "Ver mais em: ARTHUR, W. Brian. The Nature of Technology: What It Is and How It Evolves. New York: Free Press, 2009."
+  },
+  {
+    "verbete": "TOPOGRAFIA DE CIRCUITO INTEGRADO",
+    "definicao": "“[...] é uma série de imagens relacionadas, construídas ou codificadas sob qualquer meio ou forma que representa a configuração tridimensional das camadas que compõem um circuito integrado, e na qual cada imagem representa, no todo ou em parte, a disposição geométrica ou os arranjos da superfície do circuito integrado em qualquer estágio de sua concepção ou manufatura”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "TRANSFERÊNCIA DE TECNOLOGIA",
+    "definicao": "“Dispositivo previsto na Lei da Propriedade Industrial que permite a passagem de tecnologia entre pessoas físicas e jurídicas ou entre pessoas jurídicas, com o objetivo de aquisição de novos conhecimentos aplicáveis à melhoria de produtos, processos ou serviços. No Brasil, para que apresentem efeitos econômicos perante terceiros, os contratos que impliquem transferência de tecnologia devem ser avaliados e averbados pelo INPI, nas modalidades de exploração de patente, uso de marca, fornecimento de tecnologia, prestação de serviços de assistência técnica e científica e franquia”.",
+    "referencia": "Originalmente em: INPI – Instituto Nacional da Propriedade Industrial. Glossário. Disponível em: https://www.gov.br/inpi/pt-br/plataforma-integrada-de-atendimento/glossario. Acesso em: 23 maio 2024."
+  },
+  {
+    "verbete": "TRL (TECHNOLOGY READINESS LEVEL)",
+    "definicao": "“Os Níveis de Prontidão Tecnológica são um tipo de sistema de medição usado para avaliar o nível de maturidade de uma determinada tecnologia. Cada projeto tecnológico é avaliado contra os parâmetros de cada nível tecnológico e, em seguida, é atribuída uma classificação TRL baseada no progresso dos projetos. Existem nove níveis de prontidão tecnológica. O TRL 1 é o mais baixo e o TRL 9 é o mais alto”.",
+    "referencia": "Originalmente em: NATIONAL AERONAUTICS AND SPACE ADMINISTRATION (NASA). Technology Readiness Levels. Disponível em: https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/. Acesso em: 24 maio 2024."
+  },
+  {
+    "verbete": "UNIDADE INOVADORA",
+    "definicao": "Segundo a OCDE, trata-se do “[...] agente responsável pelas INOVAÇÕES. Se refere a qualquer unidade institucional em qualquer setor [...]”.",
+    "referencia": "Originalmente em: ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT. Oslo Manual 2018: guidelines for collecting, reporting and using data on innovation. 4. ed. Paris: OECD; Eurostat, 2018, pp.55."
+  },
+  {
+    "verbete": "UNIVESP (FUNDAÇÃO UNIVERSIDADE VIRTUAL DO ESTADO DE SÃO PAULO)",
+    "definicao": "Instituição pública de ensino superior vinculada à Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP), voltada à educação a distância e ao desenvolvimento de metodologias e tecnologias educacionais inovadoras no Estado de São Paulo.",
+    "referencia": "Originalmente em: SÃO PAULO (Estado). Lei nº 14.836, de 20 de julho de 2012. Disponível em: https://univesp.br/. Acesso em: 2 dez. 2026."
+  },
+  {
+    "verbete": "VALE DA MORTE (VALLEY OF DEATH)",
+    "definicao": "Expressão utilizada na economia da inovação para designar a lacuna crítica de financiamento e suporte entre a fase de pesquisa científica/prototipagem (geralmente apoiada por recursos públicos) e a fase de comercialização em escala (onde atua o capital privado), período marcado por elevado risco tecnológico e mercadológico.",
+    "referencia": "Ver mais em: AUERSWALD, Philip E.; BRANSCOMB, Lewis M. Valleys of Death and Darwinian Seas: Financing the Invention to Innovation Transition in the United States. The Journal of Technology Transfer, v. 28, p. 227-239, 2003."
+  },
+  {
     "verbete": "VALUATION",
     "definicao": "Processo técnico de mensuração e estimativa do valor econômico de uma empresa ou startup, utilizado como parâmetro em negociações de aporte de capital, fusões, aquisições e definição de participação societária.",
     "referencia": "Ver mais em: DAMODARAN, Aswath. Investment Valuation: Tools and Techniques for Determining the Value of Any Asset. 3. ed. Hoboken: Wiley, 2012."
+  },
+  {
+    "verbete": "VENTURE BUILDER",
+    "definicao": "“[...] instituições com foco na construção e desenvolvimento de ideias e negócios escaláveis [...]. São organizações que criam, validam e aceleram diversas STARTUPS simultaneamente [...]. Também conhecidas como “fábricas de STARTUPS” ou “estúdios de STARTUPS”, as VENTURE BUILDERS constroem infraestruturas compartilhadas que permitem que várias ideias sejam colocadas em prática ao mesmo tempo, desde a etapa de ideação até a sua consolidação como solução comercializável e escalável [...]. Atuarão como holding companies, com participação societária nos seus projetos que se demonstrarem mais promissores e terão envolvimento ativo nas suas operações diárias, até obterem retorno através da venda da STARTUP para empresas de grande porte ou mesmo uma Oferta Pública Inicial.”",
+    "referencia": "Ver mais em: GOMPERS, Paul; LERNER, Josh. The venture capital revolution. Journal of Economic Perspectives, v. 15, n. 2, p. 145-168, 2001."
+  },
+  {
+    "verbete": "VENTURE CAPITAL (CAPITAL EMPREENDEDOR)",
+    "definicao": "“[...] investimento relacionado a micro, pequenas e médias empresas (MPME) novas, já operacionais e com grande potencial de crescimento estimado. São investimentos destinados a expandir a atuação da empresa e acelerar seu crescimento”.",
+    "referencia": "Originalmente em: BNDES. Glossário básico da indústria de capital de risco. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/conhecimento/noticias/noticia/capital-de-risco. Acesso em: 20 maio 2024."
   }
 ]
