@@ -1677,13 +1677,13 @@ for bloco_sec in ESTRUTURA_MENU_SIDEBAR:
 # Botão de Destaque para Formulário de Feedbacks e Sugestões (abaixo de Apoio e Oportunidades)
 st.sidebar.markdown(
     f'<a href="{html.escape(URL_FORMS_FEEDBACK, quote=True)}" target="_blank" rel="noopener noreferrer" class="sidebar-feedback-cta">'
-    f'<div class="sidebar-feedback-cta-left">'
+    f'<span class="sidebar-feedback-cta-left">'
     f'<span class="sidebar-feedback-cta-icon">💬</span>'
-    f'<div>'
+    f'<span style="display:flex; flex-direction:column;">'
     f'<span class="sidebar-feedback-cta-title">Enviar Feedback ou Sugestão</span>'
     f'<span class="sidebar-feedback-cta-sub">Reporte ajustes, correções ou melhorias</span>'
-    f'</div>'
-    f'</div>'
+    f'</span>'
+    f'</span>'
     f'<span class="sidebar-feedback-cta-arrow">↗</span>'
     f'</a>',
     unsafe_allow_html=True,
