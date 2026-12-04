@@ -20,6 +20,9 @@ CAMINHO_LOGO_HORIZONTAL = "assets/Logotipo Horizontal SPAI.png"
 CAMINHO_LOGO_SPAI_VERTICAL = "assets/SPAI_Vertical.png"
 CAMINHO_LOGO_JAPI = "assets/Logo_JAPI.png"
 
+# Link oficial do formulário de Feedbacks e Sugestões
+URL_FORMS_FEEDBACK = "https://forms.cloud.microsoft/r/wVDkX84cXy"
+
 # Fuso horário oficial de Brasília (UTC-3)
 FUSO_BRASILIA = timezone(timedelta(hours=-3))
 
@@ -526,6 +529,63 @@ st.markdown("""
     }
     section[data-testid="stSidebar"] div[data-testid="stButton"]:has(p code) button[kind="primary"] p code {
         color: #94d2bd !important;
+    }
+
+    /* Botão Destacado de Feedback / Sugestões na Barra Lateral */
+    .sidebar-feedback-cta {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin-top: 10px !important;
+        padding: 11px 13px !important;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+        border: 1px solid #b45309 !important;
+        border-radius: 10px !important;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28) !important;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
+        box-sizing: border-box !important;
+    }
+    .sidebar-feedback-cta:hover {
+        transform: translateY(-1px) !important;
+        box-shadow: 0 6px 16px rgba(217, 119, 6, 0.38) !important;
+        filter: brightness(1.04) !important;
+        color: #ffffff !important;
+    }
+    .sidebar-feedback-cta-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-align: left;
+    }
+    .sidebar-feedback-cta-icon {
+        font-size: 18px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+    .sidebar-feedback-cta-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.2;
+        display: block;
+    }
+    .sidebar-feedback-cta-sub {
+        font-size: 11px;
+        font-weight: 600;
+        color: #fef3c7;
+        line-height: 1.25;
+        margin-top: 2px;
+        display: block;
+    }
+    .sidebar-feedback-cta-arrow {
+        font-size: 14px;
+        font-weight: 800;
+        color: #ffffff;
+        flex-shrink: 0;
     }
 
     /* Card de Destaque Executivo Principal - Total de Membros */
@@ -1567,7 +1627,7 @@ for _, r in df_spai.iterrows():
     }
 
 # ----------------------------------------------------
-# BARRA LATERAL - NAVEGAÇÃO HIERÁRQUICA ALINHADA
+# BARRA LATERAL - NAVEGAÇÃO HIERÁRQUICA ALINHADA + FEEDBACK
 # ----------------------------------------------------
 
 if os.path.exists(CAMINHO_CTI):
@@ -1613,6 +1673,21 @@ for bloco_sec in ESTRUTURA_MENU_SIDEBAR:
         ):
             st.session_state["painel_ativo_spai"] = painel_id
             st.rerun()
+
+# Botão de Destaque para Formulário de Feedbacks e Sugestões (abaixo de Apoio e Oportunidades)
+st.sidebar.markdown(
+    f'<a href="{html.escape(URL_FORMS_FEEDBACK, quote=True)}" target="_blank" rel="noopener noreferrer" class="sidebar-feedback-cta">'
+    f'<div class="sidebar-feedback-cta-left">'
+    f'<span class="sidebar-feedback-cta-icon">💬</span>'
+    f'<div>'
+    f'<span class="sidebar-feedback-cta-title">Enviar Feedback ou Sugestão</span>'
+    f'<span class="sidebar-feedback-cta-sub">Reporte ajustes, correções ou melhorias</span>'
+    f'</div>'
+    f'</div>'
+    f'<span class="sidebar-feedback-cta-arrow">↗</span>'
+    f'</a>',
+    unsafe_allow_html=True,
+)
 
 painel_selecionado = st.session_state["painel_ativo_spai"]
 
