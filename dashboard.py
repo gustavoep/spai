@@ -960,38 +960,41 @@ st.markdown("""
         color: #ffffff !important;
     }
 
-    /* Lista Interativa Compacta de Ambientes (excluindo sidebar) */
-    section.main div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stVerticalBlock"] {
-        gap: 6px !important;
+    /* ====================================================
+       LISTA INTERATIVA COMPACTA DE AMBIENTES (VISÃO GERAL)
+       ==================================================== */
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stVerticalBlock"] {
+        gap: 7px !important;
     }
-    section.main div[data-testid="stButton"] button:has(p code) {
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p code) {
         width: 100% !important;
         display: flex !important;
         align-items: center !important;
-        justify-content: flex-start !important;
+        justify-content: space-between !important;
         text-align: left !important;
         background-color: #ffffff !important;
         border: 1px solid #cbd5e1 !important;
-        border-left: 4px solid #0a9396 !important;
-        border-radius: 8px !important;
-        padding: 8px 12px 8px 14px !important;
-        min-height: 42px !important;
+        border-left: 4px solid #005f73 !important;
+        border-radius: 9px !important;
+        padding: 9px 12px 9px 14px !important;
+        min-height: 46px !important;
         height: auto !important;
         cursor: pointer !important;
-        transition: all 0.14s ease !important;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+        transition: all 0.16s ease !important;
     }
-    section.main div[data-testid="stButton"] button:has(p code) > div,
-    section.main div[data-testid="stButton"] button:has(p code) div[data-testid="stMarkdownContainer"] {
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p code) > div,
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p code) div[data-testid="stMarkdownContainer"] {
         width: 100% !important;
         flex: 1 1 100% !important;
         display: flex !important;
         align-items: center !important;
-        justify-content: flex-start !important;
+        justify-content: space-between !important;
         text-align: left !important;
         margin: 0 !important;
         padding: 0 !important;
     }
-    section.main div[data-testid="stButton"] button:has(p code) p {
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p code) p {
         width: 100% !important;
         flex: 1 1 100% !important;
         display: flex !important;
@@ -1006,7 +1009,7 @@ st.markdown("""
         padding: 0 !important;
         text-align: left !important;
     }
-    section.main div[data-testid="stButton"] button:has(p code) p code {
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p code) p code {
         flex-shrink: 0 !important;
         margin-left: auto !important;
         display: inline-flex !important;
@@ -1016,27 +1019,47 @@ st.markdown("""
         color: #005f73 !important;
         border: 1px solid #94d2bd !important;
         border-radius: 999px !important;
-        padding: 3px 11px !important;
-        font-family: inherit !important;
+        padding: 4px 12px !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
         font-size: 11px !important;
-        font-weight: 800 !important;
+        font-weight: 700 !important;
         letter-spacing: 0.2px !important;
         white-space: nowrap !important;
-        transition: all 0.15s ease !important;
+        line-height: 1.1 !important;
+        box-shadow: 0 1px 2px rgba(0, 95, 115, 0.08) !important;
+        transition: all 0.16s ease !important;
     }
-    section.main div[data-testid="stButton"] button:has(p code):hover {
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p code):hover {
         background-color: #f0fdfa !important;
-        border-color: #005f73 !important;
-        box-shadow: 0 2px 8px rgba(0, 95, 115, 0.14) !important;
+        border-color: #0a9396 !important;
+        border-left-color: #0a9396 !important;
+        box-shadow: 0 3px 10px rgba(0, 95, 115, 0.14) !important;
+        transform: translateY(-1px) !important;
     }
-    section.main div[data-testid="stButton"] button:has(p code):hover p {
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p code):hover p {
         color: #005f73 !important;
     }
-    section.main div[data-testid="stButton"] button:has(p code):hover p code {
-        background-color: #005f73 !important;
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p code):hover p code {
+        background: linear-gradient(90deg, #005f73 0%, #0a9396 100%) !important;
         color: #ffffff !important;
         border-color: #005f73 !important;
-        transform: translateX(2px) !important;
+        box-shadow: 0 2px 6px rgba(0, 95, 115, 0.25) !important;
+    }
+    /* Estado ativo quando a ficha daquele ambiente está aberta no drawer */
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button[kind="primary"]:has(p code) {
+        background-color: #f0fdfa !important;
+        border: 1.5px solid #005f73 !important;
+        border-left: 5px solid #e85d04 !important;
+        box-shadow: 0 3px 10px rgba(0, 95, 115, 0.16) !important;
+    }
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button[kind="primary"]:has(p code) p {
+        color: #005f73 !important;
+        font-weight: 700 !important;
+    }
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button[kind="primary"]:has(p code) p code {
+        background: linear-gradient(90deg, #005f73 0%, #0a9396 100%) !important;
+        color: #ffffff !important;
+        border-color: #005f73 !important;
     }
 
     /* Painel Lateral Sobreposto (Drawer) */
@@ -2330,6 +2353,7 @@ if painel_selecionado == "Visão Geral":
             unsafe_allow_html=True,
         )
 
+        nome_selecionado_lista = drawer_ativo["nome"] if drawer_ativo else ""
         with st.container(height=440, border=True):
             if df_filt.empty:
                 st.info("Nenhum ambiente corresponde à busca atual.")
@@ -2338,8 +2362,14 @@ if painel_selecionado == "Visão Geral":
                     nome_item = str(row_item[col_nome_orig]).strip().replace("`", "")
                     mun_item = str(row_item.iloc[3]).strip().replace("`", "") if df_filt.shape[1] > 3 else ""
                     rotulo_botao = f"{nome_item} · {mun_item} `Ver ficha ➔`" if mun_item else f"{nome_item} `Ver ficha ➔`"
+                    esta_ativo_lista = (nome_item == nome_selecionado_lista)
 
-                    if st.button(rotulo_botao, key=f"env_btn_{idx_row}_{nome_item}", use_container_width=True):
+                    if st.button(
+                        rotulo_botao,
+                        key=f"env_btn_{idx_row}_{nome_item}",
+                        type="primary" if esta_ativo_lista else "secondary",
+                        use_container_width=True,
+                    ):
                         st.session_state["ambiente_drawer_selecionado"] = montar_dados_ambiente(
                             row_item,
                             col_id_orig,
@@ -2411,8 +2441,9 @@ if painel_selecionado == "Visão Geral":
                 }}
 
                 function vincularHoverLista() {{
-                    const botoes = doc.querySelectorAll('section.main div[data-testid="stButton"] button');
+                    const botoes = doc.querySelectorAll('div[data-testid="stAppViewContainer"] div[data-testid="stButton"] button');
                     botoes.forEach(btn => {{
+                        if (btn.closest('section[data-testid="stSidebar"]')) return;
                         if (!btn.querySelector('p code')) return;
                         if (btn.dataset.hoverBound === '1') return;
                         btn.dataset.hoverBound = '1';
