@@ -853,7 +853,7 @@ st.markdown("""
         position: absolute;
         left: 0;
         top: calc(100% + 8px);
-        width: 410px;
+        width: 440px;
         max-width: 88vw;
         background-color: #0f172a;
         color: #f8fafc;
@@ -886,6 +886,22 @@ st.markdown("""
     .help-tip-popover strong {
         color: #94d2bd;
         font-weight: 700;
+    }
+    .help-tip-sublist {
+        margin: 4px 0 10px 0;
+        padding: 7px 10px;
+        background-color: rgba(148, 210, 189, 0.08);
+        border-left: 2.5px solid #94d2bd;
+        border-radius: 0 6px 6px 0;
+        font-size: 11.5px;
+        color: #e2e8f0;
+        line-height: 1.48;
+    }
+    .help-tip-sublist-item {
+        margin-bottom: 5px;
+    }
+    .help-tip-sublist-item:last-child {
+        margin-bottom: 0;
     }
     .help-tip-wrap:hover .help-tip-popover,
     .help-tip-wrap:focus-within .help-tip-popover {
@@ -2145,6 +2161,10 @@ if painel_selecionado == "Visão Geral":
             '<div class="help-tip-popover" role="tooltip">'
             '<p><strong>Membros plenos</strong> são ambientes de inovação geridos por organizações sem fins lucrativos ou públicas. '
             'Eles podem receber recursos do Governo do Estado por meio de convênios e termos de fomento.</p>'
+            '<div class="help-tip-sublist">'
+            '<div class="help-tip-sublist-item"><strong>1. Credenciamento:</strong> O procedimento para credenciamento é de fluxo contínuo e pode ser solicitado a qualquer momento pelo e-mail spai@scti.sp.gov.br. É possível agendar uma reunião para alinhamento e revisão de documentos.</div>'
+            '<div class="help-tip-sublist-item"><strong>2. Documentação:</strong> As regras e a lista de documentos necessários constam na regulamentação do Programa.</div>'
+            '</div>'
             '<p><strong>Membros associados</strong> são ambientes de inovação geridos por organizações privadas com fins lucrativos. '
             'Embora não possam receber recursos orçamentários, eles podem participar em editais de financiamento e programas de capacitação.</p>'
             '</div>'
