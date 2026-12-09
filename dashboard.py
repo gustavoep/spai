@@ -977,7 +977,7 @@ st.markdown("""
     }
 
     /* ====================================================
-       LISTA INTERATIVA COMPACTA DE AMBIENTES (VISÃO GERAL)
+       LISTA INTERATIVA COMPACTA DE AMBIENTES (TODAS AS ABAS)
        ==================================================== */
     div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stVerticalBlock"] {
         gap: 7px !important;
@@ -1279,28 +1279,41 @@ st.markdown("""
         color: #0f172a;
     }
 
-    /* Grade de Cards de Distribuição (Verticais Tecnológicas e Segmentos de Mercado) */
-    .dist-grid-top {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        margin-bottom: 16px;
-    }
+    /* ====================================================
+       CARDS CLICÁVEIS DE DISTRIBUIÇÃO (VERTICAIS E SEGMENTOS)
+       ==================================================== */
     .dist-card-top {
         background: linear-gradient(90deg, #005f73 0%, #0a9396 100%);
         color: #ffffff;
         border-radius: 14px;
-        padding: 22px 26px;
+        padding: 20px 24px 16px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 4px 14px rgba(0, 95, 115, 0.22);
+        border: 2px solid transparent;
+        min-height: 142px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .dist-card-top:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px rgba(0, 95, 115, 0.30);
+    }
+    .dist-card-top.is-selected {
+        border: 2.5px solid #f59e0b;
+        box-shadow: 0 6px 22px rgba(245, 158, 11, 0.35);
+    }
+    .dist-card-top-main {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        box-shadow: 0 4px 14px rgba(0, 95, 115, 0.22);
     }
     .dist-card-top-left {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 15px;
     }
     .dist-card-top-icon {
         flex-shrink: 0;
@@ -1309,7 +1322,7 @@ st.markdown("""
         justify-content: center;
     }
     .dist-card-top-title {
-        font-size: 17px;
+        font-size: 16.5px;
         font-weight: 700;
         color: #ffffff;
         line-height: 1.3;
@@ -1319,7 +1332,7 @@ st.markdown("""
         flex-shrink: 0;
     }
     .dist-card-top-pct {
-        font-size: 34px;
+        font-size: 32px;
         font-weight: 800;
         color: #ffffff;
         line-height: 1;
@@ -1331,22 +1344,43 @@ st.markdown("""
         color: #94d2bd;
         margin-top: 5px;
     }
-
-    .dist-grid-sub {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
+    .dist-card-top-cta {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        font-size: 11px;
+        font-weight: 700;
+        color: #e6f4f1;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        padding-top: 7px;
     }
+    .dist-card-top.is-selected .dist-card-top-cta {
+        color: #fde68a;
+    }
+
     .dist-card-sub {
         background-color: #ffffff;
-        border: 1px solid #cbd5e1;
+        border: 1.5px solid #cbd5e1;
         border-radius: 14px;
-        padding: 18px 20px;
+        padding: 16px 18px 13px 18px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        min-height: 136px;
+        min-height: 158px;
         box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .dist-card-sub:hover {
+        border-color: #0a9396;
+        background-color: #f0fdfa;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(0, 95, 115, 0.12);
+    }
+    .dist-card-sub.is-selected {
+        background-color: #f0fdfa;
+        border: 2px solid #005f73;
+        border-top: 4px solid #e85d04;
+        box-shadow: 0 5px 16px rgba(0, 95, 115, 0.18);
     }
     .dist-card-sub-hdr {
         display: flex;
@@ -1355,10 +1389,14 @@ st.markdown("""
         gap: 10px;
     }
     .dist-card-sub-title {
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 600;
         color: #0f172a;
         line-height: 1.35;
+    }
+    .dist-card-sub.is-selected .dist-card-sub-title {
+        color: #005f73;
+        font-weight: 700;
     }
     .dist-card-sub-icon {
         flex-shrink: 0;
@@ -1367,14 +1405,14 @@ st.markdown("""
         justify-content: center;
     }
     .dist-card-sub-ftr {
-        margin-top: 16px;
+        margin-top: 12px;
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 8px;
     }
     .dist-card-sub-pct {
-        font-size: 28px;
+        font-size: 26px;
         font-weight: 800;
         color: #005f73;
         line-height: 1;
@@ -1384,13 +1422,53 @@ st.markdown("""
         font-weight: 600;
         color: #475569;
     }
-
-    @media (max-width: 992px) {
-        .dist-grid-top { grid-template-columns: 1fr; }
-        .dist-grid-sub { grid-template-columns: repeat(2, 1fr); }
+    .dist-card-sub-cta {
+        margin-top: 8px;
+        padding-top: 6px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 11px;
+        font-weight: 700;
+        color: #005f73;
+        text-align: right;
     }
-    @media (max-width: 576px) {
-        .dist-grid-sub { grid-template-columns: 1fr; }
+    .dist-card-sub.is-selected .dist-card-sub-cta {
+        color: #c2410c;
+    }
+
+    /* Botão gatilho discreto logo abaixo do card para abrir/fechar ambientes */
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:not(:has(p code)) {
+        border-radius: 8px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        min-height: 33px !important;
+        padding: 4px 10px !important;
+    }
+
+    /* Painel de Lista de Ambientes Atuantes na Vertical/Segmento */
+    .fato-lista-banner {
+        background: linear-gradient(135deg, #f0fdfa 0%, #e6f4f1 100%);
+        border: 1px solid #94d2bd;
+        border-left: 5px solid #005f73;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .fato-lista-banner-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: #005f73;
+        line-height: 1.3;
+    }
+    .fato-lista-banner-sub {
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+        margin-top: 2px;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -1571,7 +1649,7 @@ def calcular_enquadramento_mapa(df_pontos, filtro_regional_ativo=False):
     return centro, zoom
 
 # Renderiza o Painel Lateral Sobreposto (Drawer) com detalhes, resolução textual, endereço, site e contato
-def renderizar_drawer_detalhes(dados):
+def renderizar_drawer_detalhes(dados, state_key="ambiente_drawer_selecionado"):
     endereco_esc = html.escape(dados["endereco"]) if dados["endereco"] else f"{html.escape(dados['municipio'])} — RA de {html.escape(dados['regiao'])}, SP"
     regiao_esc = html.escape(dados["regiao"])
     nome_esc = html.escape(dados["nome"])
@@ -1618,8 +1696,8 @@ def renderizar_drawer_detalhes(dados):
     with c_hdr:
         st.markdown("<div style='font-size:12px; font-weight:800; color:#005f73; text-transform:uppercase; letter-spacing:0.6px; padding-top:4px;'>🏛️ Ficha do Ambiente</div>", unsafe_allow_html=True)
     with c_close:
-        if st.button("✕", key="fechar_drawer_btn", help="Fechar painel de detalhes", use_container_width=True):
-            st.session_state["ambiente_drawer_selecionado"] = None
+        if st.button("✕", key=f"fechar_drawer_btn_{state_key}", help="Fechar painel de detalhes", use_container_width=True):
+            st.session_state[state_key] = None
             st.rerun()
 
     html_drawer = (
@@ -1663,6 +1741,30 @@ for _, r in df_spai.iterrows():
         "Regiao": str(r[col_spai_reg]).strip() if col_spai_reg and pd.notna(r[col_spai_reg]) else "",
         "Municipio": str(r[col_spai_mun]).strip() if col_spai_mun and pd.notna(r[col_spai_mun]) else "",
         "Tipo": str(r[col_spai_tipo]).strip().title() if col_spai_tipo and pd.notna(r[col_spai_tipo]) else ""
+    }
+
+# Constrói os dados completos da ficha de um ambiente pelo nome (usado nas abas de Verticais e Segmentos)
+def obter_dados_completos_por_nome(nome_ambiente):
+    key = normalizar_texto(nome_ambiente)
+    matches = df_spai[df_spai[col_spai_nome].astype(str).apply(normalizar_texto) == key]
+    if not matches.empty:
+        return montar_dados_ambiente(matches.iloc[0], col_spai_id, col_spai_nome, df_spai.shape[1])
+
+    info = MAPA_SPAI_DADOS.get(key, {})
+    v_env, s_env = buscar_detalhes_ambiente(nome_ambiente)
+    return {
+        "nome": str(nome_ambiente).strip(),
+        "id": info.get("ID", 0),
+        "categoria": info.get("Categoria", "Ambiente de Inovação"),
+        "regiao": info.get("Regiao", "Não informada"),
+        "municipio": info.get("Municipio", "São Paulo"),
+        "tipo": info.get("Tipo", "Membro SPAI"),
+        "endereco": "",
+        "site": "",
+        "contato": "",
+        "resolucao_txt": "",
+        "verticais": v_env,
+        "segmentos": s_env,
     }
 
 # ----------------------------------------------------
@@ -1750,7 +1852,7 @@ st.sidebar.markdown("**Colaboradores:**")
 if os.path.exists(CAMINHO_LOGO_JAPI):
     st.sidebar.image(CAMINHO_LOGO_JAPI, width='stretch')
 
-# Função para renderização de painel fato com Grade de Cards
+# Função para renderização de painel fato com Grade de Cards Clicáveis + Lista de Ambientes
 def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceitual):
     st.title(f"{item_plural}")
     st.caption(f"Mapeamento e distribuição de {item_plural.lower()} nos ambientes de inovação de São Paulo")
@@ -1861,7 +1963,15 @@ def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceit
 
         st.markdown("---")
 
+        key_card_sel = f"card_ativo_{titulo_item}"
+        key_drawer_fato = f"drawer_fato_{titulo_item}"
+        if key_card_sel not in st.session_state:
+            st.session_state[key_card_sel] = None
+        if key_drawer_fato not in st.session_state:
+            st.session_state[key_drawer_fato] = None
+
         st.subheader(f"📊 Distribuição por {titulo_item}")
+        st.caption(f"Clique em um card de {titulo_item.lower()} para visualizar a lista de ambientes que atuam na área.")
 
         df_dist = df_filt_f.groupby(col_atuacao)[col_nome].nunique().reset_index()
         df_dist.columns = [titulo_item, "Quantidade de Ambientes"]
@@ -1869,6 +1979,7 @@ def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceit
 
         if not df_dist.empty:
             total_ocorrencias = df_dist["Quantidade de Ambientes"].sum()
+            categorias_top9 = set(df_dist.iloc[:9][titulo_item].astype(str).str.strip().tolist())
 
             if len(df_dist) > 10:
                 top9 = df_dist.iloc[:9].copy()
@@ -1880,55 +1991,197 @@ def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceit
 
             df_cards["Percentual"] = (df_cards["Quantidade de Ambientes"] / max(total_ocorrencias, 1)) * 100
 
+            card_ativo_atual = st.session_state.get(key_card_sel)
+            nomes_validos_cards = df_cards[titulo_item].astype(str).str.strip().tolist()
+            if card_ativo_atual and card_ativo_atual not in nomes_validos_cards:
+                st.session_state[key_card_sel] = None
+                st.session_state[key_drawer_fato] = None
+                card_ativo_atual = None
+
             top2_df = df_cards.iloc[:2]
             restante_df = df_cards.iloc[2:10]
 
-            html_cards = '<div class="dist-grid-top">'
-            for _, row in top2_df.iterrows():
+            cols_top = st.columns(2)
+            for idx_t, (_, row) in enumerate(top2_df.iterrows()):
                 nome_cat = str(row[titulo_item]).strip()
+                nome_cat_esc = html.escape(nome_cat)
                 qtd_cat = int(row["Quantidade de Ambientes"])
                 pct_str = formatar_percentual_ptbr(row["Percentual"])
                 icone = obter_icone_svg(nome_cat, cor="#ffffff", tamanho=34)
                 lbl_amb = "ambiente" if qtd_cat == 1 else "ambientes"
+                selecionado = (card_ativo_atual == nome_cat)
+                cls_sel = " is-selected" if selecionado else ""
+                cta_txt = "Listando ambientes ▾" if selecionado else "Clique para ver ambientes ➔"
 
-                html_cards += (
-                    f'<div class="dist-card-top">'
-                    f'<div class="dist-card-top-left">'
-                    f'<div class="dist-card-top-icon">{icone}</div>'
-                    f'<div class="dist-card-top-title">{nome_cat}</div>'
-                    f'</div>'
-                    f'<div class="dist-card-top-right">'
-                    f'<div class="dist-card-top-pct">{pct_str}</div>'
-                    f'<div class="dist-card-top-sub">{qtd_cat} {lbl_amb}</div>'
-                    f'</div>'
-                    f'</div>'
-                )
-            html_cards += '</div>'
+                with cols_top[idx_t]:
+                    st.markdown(
+                        f'<div class="dist-card-top{cls_sel}">'
+                        f'<div class="dist-card-top-main">'
+                        f'<div class="dist-card-top-left">'
+                        f'<div class="dist-card-top-icon">{icone}</div>'
+                        f'<div class="dist-card-top-title">{nome_cat_esc}</div>'
+                        f'</div>'
+                        f'<div class="dist-card-top-right">'
+                        f'<div class="dist-card-top-pct">{pct_str}</div>'
+                        f'<div class="dist-card-top-sub">{qtd_cat} {lbl_amb}</div>'
+                        f'</div>'
+                        f'</div>'
+                        f'<div class="dist-card-top-cta">{cta_txt}</div>'
+                        f'</div>',
+                        unsafe_allow_html=True,
+                    )
+                    if st.button(
+                        f"{'✕ Fechar lista' if selecionado else '📂 Abrir ambientes'} · {nome_cat}",
+                        key=f"btn_card_top_{titulo_item}_{idx_t}_{nome_cat}",
+                        type="primary" if selecionado else "secondary",
+                        use_container_width=True,
+                    ):
+                        if selecionado:
+                            st.session_state[key_card_sel] = None
+                            st.session_state[key_drawer_fato] = None
+                        else:
+                            st.session_state[key_card_sel] = nome_cat
+                            st.session_state[key_drawer_fato] = None
+                        st.rerun()
 
             if not restante_df.empty:
-                html_cards += '<div class="dist-grid-sub">'
-                for _, row in restante_df.iterrows():
-                    nome_cat = str(row[titulo_item]).strip()
-                    qtd_cat = int(row["Quantidade de Ambientes"])
-                    pct_str = formatar_percentual_ptbr(row["Percentual"])
-                    icone = obter_icone_svg(nome_cat, cor="#005f73", tamanho=24)
-                    lbl_amb = "ambiente" if qtd_cat == 1 else "ambientes"
+                st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+                restante_rows = list(restante_df.iterrows())
+                for start_idx in range(0, len(restante_rows), 4):
+                    lote = restante_rows[start_idx:start_idx + 4]
+                    cols_sub = st.columns(4)
+                    for col_idx, (idx_r, row) in enumerate(lote):
+                        nome_cat = str(row[titulo_item]).strip()
+                        nome_cat_esc = html.escape(nome_cat)
+                        qtd_cat = int(row["Quantidade de Ambientes"])
+                        pct_str = formatar_percentual_ptbr(row["Percentual"])
+                        icone = obter_icone_svg(nome_cat, cor="#005f73", tamanho=24)
+                        lbl_amb = "ambiente" if qtd_cat == 1 else "ambientes"
+                        selecionado = (card_ativo_atual == nome_cat)
+                        cls_sel = " is-selected" if selecionado else ""
+                        cta_txt = "Listando ambientes ▾" if selecionado else "Ver ambientes ➔"
 
-                    html_cards += (
-                        f'<div class="dist-card-sub">'
-                        f'<div class="dist-card-sub-hdr">'
-                        f'<div class="dist-card-sub-title">{nome_cat}</div>'
-                        f'<div class="dist-card-sub-icon">{icone}</div>'
+                        with cols_sub[col_idx]:
+                            st.markdown(
+                                f'<div class="dist-card-sub{cls_sel}">'
+                                f'<div>'
+                                f'<div class="dist-card-sub-hdr">'
+                                f'<div class="dist-card-sub-title">{nome_cat_esc}</div>'
+                                f'<div class="dist-card-sub-icon">{icone}</div>'
+                                f'</div>'
+                                f'</div>'
+                                f'<div>'
+                                f'<div class="dist-card-sub-ftr">'
+                                f'<div class="dist-card-sub-pct">{pct_str}</div>'
+                                f'<div class="dist-card-sub-qtd">{qtd_cat} {lbl_amb}</div>'
+                                f'</div>'
+                                f'<div class="dist-card-sub-cta">{cta_txt}</div>'
+                                f'</div>'
+                                f'</div>',
+                                unsafe_allow_html=True,
+                            )
+                            if st.button(
+                                f"{'✕ Fechar' if selecionado else '📂 Ambientes'} ({qtd_cat})",
+                                key=f"btn_card_sub_{titulo_item}_{idx_r}_{nome_cat}",
+                                type="primary" if selecionado else "secondary",
+                                use_container_width=True,
+                            ):
+                                if selecionado:
+                                    st.session_state[key_card_sel] = None
+                                    st.session_state[key_drawer_fato] = None
+                                else:
+                                    st.session_state[key_card_sel] = nome_cat
+                                    st.session_state[key_drawer_fato] = None
+                                st.rerun()
+
+            # ----------------------------------------------------
+            # LISTA INTERATIVA DE AMBIENTES DO CARD CLICADO
+            # ----------------------------------------------------
+            card_selecionado = st.session_state.get(key_card_sel)
+            if card_selecionado:
+                st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
+
+                if card_selecionado == "Outros" and len(df_dist) > 10:
+                    df_amb_sel = df_filt_f[~df_filt_f[col_atuacao].astype(str).str.strip().isin(categorias_top9)].copy()
+                else:
+                    df_amb_sel = df_filt_f[df_filt_f[col_atuacao].astype(str).str.strip() == card_selecionado].copy()
+
+                df_amb_unicos = (
+                    df_amb_sel[[col_nome, "SPAI_Categoria", "SPAI_Regiao", "SPAI_Municipio", "SPAI_Tipo"]]
+                    .drop_duplicates(subset=[col_nome])
+                    .sort_values(by=col_nome)
+                    .reset_index(drop=True)
+                )
+
+                b_col1, b_col2 = st.columns([5.5, 1.2], vertical_alignment="center")
+                with b_col1:
+                    st.markdown(
+                        f'<div class="fato-lista-banner">'
+                        f'<div>'
+                        f'<div class="fato-lista-banner-title">🏛️ Ambientes com atuação em: {html.escape(card_selecionado)}</div>'
+                        f'<div class="fato-lista-banner-sub">{len(df_amb_unicos)} {"ambiente encontrado" if len(df_amb_unicos) == 1 else "ambientes encontrados"} · Clique em um ambiente para abrir sua ficha completa</div>'
                         f'</div>'
-                        f'<div class="dist-card-sub-ftr">'
-                        f'<div class="dist-card-sub-pct">{pct_str}</div>'
-                        f'<div class="dist-card-sub-qtd">{qtd_cat} {lbl_amb}</div>'
-                        f'</div>'
-                        f'</div>'
+                        f'</div>',
+                        unsafe_allow_html=True,
                     )
-                html_cards += '</div>'
+                with b_col2:
+                    if st.button("✕ Fechar lista", key=f"fechar_lista_fato_{titulo_item}", use_container_width=True):
+                        st.session_state[key_card_sel] = None
+                        st.session_state[key_drawer_fato] = None
+                        st.rerun()
 
-            st.markdown(html_cards, unsafe_allow_html=True)
+                drawer_fato_ativo = st.session_state.get(key_drawer_fato)
+                if drawer_fato_ativo is not None:
+                    col_lista_f, col_drawer_f = st.columns([5.5, 4.5], vertical_alignment="top")
+                else:
+                    col_lista_f = st.container()
+                    col_drawer_f = None
+
+                with col_lista_f:
+                    busca_lista_fato = st.text_input(
+                        label="Filtrar ambientes desta lista",
+                        placeholder=f"🔎 Filtrar ambientes de {card_selecionado} por nome ou município...",
+                        key=f"busca_lista_{titulo_item}_{card_selecionado}",
+                        label_visibility="collapsed",
+                    )
+
+                    df_lista_exibir = df_amb_unicos.copy()
+                    if busca_lista_fato.strip():
+                        t_b = normalizar_texto(busca_lista_fato)
+                        df_lista_exibir = df_lista_exibir[
+                            df_lista_exibir.apply(
+                                lambda r: t_b in normalizar_texto(f"{r[col_nome]} {r['SPAI_Municipio']} {r['SPAI_Categoria']}"),
+                                axis=1,
+                            )
+                        ].reset_index(drop=True)
+
+                    nome_ativo_fato = drawer_fato_ativo["nome"] if drawer_fato_ativo else ""
+                    altura_container = min(440, max(160, len(df_lista_exibir) * 58 + 30))
+
+                    with st.container(height=altura_container, border=True):
+                        if df_lista_exibir.empty:
+                            st.info("Nenhum ambiente encontrado para o filtro digitado.")
+                        else:
+                            for idx_a, row_a in df_lista_exibir.iterrows():
+                                nome_a = str(row_a[col_nome]).strip().replace("`", "")
+                                mun_a = str(row_a["SPAI_Municipio"]).strip().replace("`", "")
+                                cat_a = str(row_a["SPAI_Categoria"]).strip().replace("`", "")
+                                sub_info = " · ".join([p for p in [mun_a, cat_a] if p])
+                                rotulo_btn_a = f"{nome_a} · {sub_info} `Ver ficha ➔`" if sub_info else f"{nome_a} `Ver ficha ➔`"
+                                esta_ativo_a = (nome_a == nome_ativo_fato)
+
+                                if st.button(
+                                    rotulo_btn_a,
+                                    key=f"fato_env_btn_{titulo_item}_{card_selecionado}_{idx_a}_{nome_a}",
+                                    type="primary" if esta_ativo_a else "secondary",
+                                    use_container_width=True,
+                                ):
+                                    st.session_state[key_drawer_fato] = obter_dados_completos_por_nome(nome_a)
+                                    st.rerun()
+
+                if col_drawer_f is not None and st.session_state.get(key_drawer_fato) is not None:
+                    with col_drawer_f:
+                        renderizar_drawer_detalhes(st.session_state[key_drawer_fato], state_key=key_drawer_fato)
 
 
 # ====================================================
@@ -2417,7 +2670,7 @@ if painel_selecionado == "Visão Geral":
 
     if col_drawer is not None and st.session_state.get("ambiente_drawer_selecionado") is not None:
         with col_drawer:
-            renderizar_drawer_detalhes(st.session_state["ambiente_drawer_selecionado"])
+            renderizar_drawer_detalhes(st.session_state["ambiente_drawer_selecionado"], state_key="ambiente_drawer_selecionado")
 
     # ----------------------------------------------------
     # 3. HOVER SINCRONIZADO LISTA -> DESTAQUE NO PINO DO MAPA
