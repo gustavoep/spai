@@ -1280,20 +1280,20 @@ st.markdown("""
     }
 
     /* ====================================================
-       CARDS CLICÁVEIS DE DISTRIBUIÇÃO (VERTICAIS E SEGMENTOS)
+       CARDS DE DISTRIBUIÇÃO (VERTICAIS E SEGMENTOS)
        ==================================================== */
     .dist-card-top {
         background: linear-gradient(90deg, #005f73 0%, #0a9396 100%);
         color: #ffffff;
         border-radius: 14px;
-        padding: 20px 24px 16px 24px;
+        padding: 20px 24px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 12px;
+        justify-content: center;
+        gap: 10px;
         box-shadow: 0 4px 14px rgba(0, 95, 115, 0.22);
         border: 2px solid transparent;
-        min-height: 142px;
+        min-height: 118px;
         transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
     .dist-card-top:hover {
@@ -1350,23 +1350,20 @@ st.markdown("""
         justify-content: flex-end;
         font-size: 11px;
         font-weight: 700;
-        color: #e6f4f1;
+        color: #fde68a;
         border-top: 1px solid rgba(255, 255, 255, 0.18);
         padding-top: 7px;
-    }
-    .dist-card-top.is-selected .dist-card-top-cta {
-        color: #fde68a;
     }
 
     .dist-card-sub {
         background-color: #ffffff;
         border: 1.5px solid #cbd5e1;
         border-radius: 14px;
-        padding: 16px 18px 13px 18px;
+        padding: 16px 18px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        min-height: 158px;
+        min-height: 132px;
         box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
         transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
@@ -1428,11 +1425,8 @@ st.markdown("""
         border-top: 1px solid #e2e8f0;
         font-size: 11px;
         font-weight: 700;
-        color: #005f73;
-        text-align: right;
-    }
-    .dist-card-sub.is-selected .dist-card-sub-cta {
         color: #c2410c;
+        text-align: right;
     }
 
     /* Botão gatilho discreto logo abaixo do card para abrir/fechar ambientes */
@@ -1852,7 +1846,7 @@ st.sidebar.markdown("**Colaboradores:**")
 if os.path.exists(CAMINHO_LOGO_JAPI):
     st.sidebar.image(CAMINHO_LOGO_JAPI, width='stretch')
 
-# Função para renderização de painel fato com Grade de Cards Clicáveis + Lista de Ambientes
+# Função para renderização de painel fato com Grade de Cards + Lista de Ambientes
 def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceitual):
     st.title(f"{item_plural}")
     st.caption(f"Mapeamento e distribuição de {item_plural.lower()} nos ambientes de inovação de São Paulo")
@@ -1971,7 +1965,7 @@ def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceit
             st.session_state[key_drawer_fato] = None
 
         st.subheader(f"📊 Distribuição por {titulo_item}")
-        st.caption(f"Clique em um card de {titulo_item.lower()} para visualizar a lista de ambientes que atuam na área.")
+        st.caption(f"Selecione o botão abaixo de um card de {titulo_item.lower()} para visualizar a lista de ambientes que atuam na área.")
 
         df_dist = df_filt_f.groupby(col_atuacao)[col_nome].nunique().reset_index()
         df_dist.columns = [titulo_item, "Quantidade de Ambientes"]
@@ -2011,7 +2005,7 @@ def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceit
                 lbl_amb = "ambiente" if qtd_cat == 1 else "ambientes"
                 selecionado = (card_ativo_atual == nome_cat)
                 cls_sel = " is-selected" if selecionado else ""
-                cta_txt = "Listando ambientes ▾" if selecionado else "Clique para ver ambientes ➔"
+                cta_block = '<div class="dist-card-top-cta">Listando ambientes ▾</div>' if selecionado else ""
 
                 with cols_top[idx_t]:
                     st.markdown(
@@ -2026,7 +2020,7 @@ def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceit
                         f'<div class="dist-card-top-sub">{qtd_cat} {lbl_amb}</div>'
                         f'</div>'
                         f'</div>'
-                        f'<div class="dist-card-top-cta">{cta_txt}</div>'
+                        f'{cta_block}'
                         f'</div>',
                         unsafe_allow_html=True,
                     )
@@ -2059,7 +2053,7 @@ def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceit
                         lbl_amb = "ambiente" if qtd_cat == 1 else "ambientes"
                         selecionado = (card_ativo_atual == nome_cat)
                         cls_sel = " is-selected" if selecionado else ""
-                        cta_txt = "Listando ambientes ▾" if selecionado else "Ver ambientes ➔"
+                        cta_block = '<div class="dist-card-sub-cta">Listando ambientes ▾</div>' if selecionado else ""
 
                         with cols_sub[col_idx]:
                             st.markdown(
@@ -2075,7 +2069,7 @@ def renderizar_painel_fato(df_fato, titulo_item, item_plural, explicacao_conceit
                                 f'<div class="dist-card-sub-pct">{pct_str}</div>'
                                 f'<div class="dist-card-sub-qtd">{qtd_cat} {lbl_amb}</div>'
                                 f'</div>'
-                                f'<div class="dist-card-sub-cta">{cta_txt}</div>'
+                                f'{cta_block}'
                                 f'</div>'
                                 f'</div>',
                                 unsafe_allow_html=True,
