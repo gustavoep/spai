@@ -508,59 +508,32 @@ COORDENADAS_AMBIENTES_CAMPINAS = [
 
 # Coordenadas geográficas individuais (Google Maps) dos ambientes de inovação do município de São Paulo
 COORDENADAS_AMBIENTES_SAO_PAULO = [
-    # CIETEC - Centro de Inovação, Empreendedorismo e Tecnologia (Av. Prof. Lineu Prestes, 2242 - Cidade Universitária / Butantã)
     (["cietec", "ipen"], (-23.56685, -46.73765)),
-    # Parque Tecnológico Jaguaré / IPT (Av. Prof. Almeida Prado, 532 - Butantã / Jaguaré)
     (["parque tecnologico jague", "parque tecnologico jaguare", "ipt", "pesquisas tecnologicas"], (-23.55675, -46.73625)),
-    # Distrito de Inovação de São Paulo / InovaUSP (Av. Prof. Lúcio Martins Rodrigues, 370 - Cidade Universitária)
     (["inovausp", "inova usp", "distrito de inovacao"], (-23.55825, -46.72795)),
-    # InovaHC - Núcleo de Inovação Tecnológica do Hospital das Clínicas FMUSP (Rua Dr. Ovídio Pires de Campos, 225 - Cerqueira César)
     (["inovahc", "inova hc", "hospital das clinicas"], (-23.55795, -46.66985)),
-    # Eretz.bio - Incubadora e Hub do Hospital Israelita Albert Einstein (Av. Albert Einstein, 627 - Morumbi / Vila Mariana)
     (["eretz", "einstein"], (-23.59985, -46.71535)),
-    # Cubo Itaú (Alameda Vicente Pinzon, 54 - Vila Olímpia)
     (["cubo itau", "cubo"], (-23.59615, -46.68695)),
-    # Hub de Inovação Paulo Cunha / Insper (Rua Quatá, 300 - Vila Olímpia)
     (["insper", "paulo cunha"], (-23.59855, -46.67655)),
-    # Centro de Inovação FGV / FGVin (Av. 9 de Julho, 2029 - Bela Vista)
     (["fgv", "fundacao getulio vargas"], (-23.55865, -46.65245)),
-    # Incubadora Mackenzie / MackGraphe (Rua da Consolação, 930 - Higienópolis)
     (["mackenzie", "mackgraphe"], (-23.54765, -46.65185)),
-    # Inovabra Habitat - Bradesco (Av. Angélica, 2529 - Consolação / Bela Vista)
     (["inovabra", "habitat"], (-23.55535, -46.66225)),
-    # State Innovation Center (Av. Manuel Bandeira, 360 - Vila Leopoldina)
     (["state innovation", "state"], (-23.52735, -46.73515)),
-    # Distritos / Hub WeWork / Google for Startups Campus (Rua Coronel Oscar Porto, 70 - Paraíso)
     (["google for startups", "campus sao paulo"], (-23.57185, -46.64625)),
-    # Wayra Brasil / Vivo (Av. Eng. Luís Carlos Berrini, 1376 - Cidade Monções)
     (["wayra"], (-23.60645, -46.69685)),
-    # Oxigênio Aceleradora / Porto Seguro (Rua Guaianases, 1238 - Campos Elíseos)
     (["oxigenio"], (-23.53265, -46.64655)),
-    # Artemisia (Rua Lisboa, 78 - Pinheiros)
     (["artemisia"], (-23.56215, -46.67635)),
-    # Quintessa (Rua Fidalga, 27 - Vila Madalena / Pinheiros)
     (["quintessa"], (-23.55825, -46.68945)),
-    # Plug and Play Brazil (Av. Brigadeiro Faria Lima, 3477 - Itaim Bibi)
     (["plug and play"], (-23.58565, -46.68215)),
-    # Ace Cortex / ACE Startups (Av. Brigadeiro Faria Lima, 201 - Pinheiros)
     (["ace startups", "ace cortex"], (-23.56645, -46.69395)),
-    # Darwin Startups (Av. Paulista, 1374 - Bela Vista)
     (["darwin"], (-23.56285, -46.65455)),
-    # Baita / Liga Ventures (Av. Paulista, 171 - Bela Vista)
     (["liga ventures"], (-23.56985, -46.64585)),
-    # Distrito (Av. Rebouças, 1585 - Pinheiros)
     (["distrito"], (-23.56395, -46.67385)),
-    # BioHub / Instituto Butantan (Av. Vital Brasil, 1500 - Butantã)
     (["butantan", "biohub"], (-23.56755, -46.71865)),
-    # SENAI-SP / Hub de Inovação SENAI (Av. Paulista, 1313 - Bela Vista)
     (["senai"], (-23.56365, -46.65425)),
-    # Sebrae for Startups / Sebrae-SP (Rua Vergueiro, 1117 - Paraíso)
     (["sebrae"], (-23.56785, -46.63965)),
-    # Parque Tecnológico de São Paulo - Zona Leste / Fatec-ETEC Itaquera (Av. Miguel Ignácio Curi, 360 - Itaquera)
     (["zona leste", "itaquera", "parque tecnologico de sao paulo"], (-23.54185, -46.47125)),
-    # Adesampa / Agência São Paulo de Desenvolvimento / Teia (Rua Líbero Badaró, 425 - Centro)
     (["adesampa", "teia"], (-23.54685, -46.63655)),
-    # Esalq / USP (caso conste com cidade São Paulo na planilha)
     (["esalq"], (-22.70785, -47.63055)),
 ]
 
@@ -707,6 +680,105 @@ st.markdown("""
     }
     section[data-testid="stSidebar"] div[data-testid="stButton"]:has(p code) button[kind="primary"] p code {
         color: #94d2bd !important;
+    }
+
+    /* ====================================================
+       PLACA DE SINALIZAÇÃO "ATENÇÃO · EM CONSTRUÇÃO" NO BOTÃO DA SIDEBAR
+       ==================================================== */
+    section[data-testid="stSidebar"] div[data-testid="stButton"] button:has(p strong) p {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stButton"] button:has(p strong) p strong {
+        flex-shrink: 0 !important;
+        display: inline-flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background-color: #fde047 !important;
+        color: #0f172a !important;
+        border: 1.5px solid #111827 !important;
+        outline: 1.5px solid #fde047 !important;
+        border-radius: 4px !important;
+        padding: 2px 5px !important;
+        font-size: 7.2px !important;
+        font-weight: 900 !important;
+        line-height: 1.1 !important;
+        letter-spacing: 0.2px !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+        white-space: nowrap !important;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stButton"] button:has(p strong) p strong::before {
+        content: "ATENÇÃO" !important;
+        display: block !important;
+        width: 100% !important;
+        background-color: #111827 !important;
+        color: #fde047 !important;
+        font-size: 6.5px !important;
+        font-weight: 900 !important;
+        letter-spacing: 0.45px !important;
+        padding: 1px 4px !important;
+        margin-bottom: 1.5px !important;
+        border-radius: 2px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Banner/Placa completa na página de Editais e Programas em Aberto */
+    .placa-construcao-wrap {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background-color: #fefce8;
+        border: 1.5px solid #facc15;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 2px 8px rgba(202, 138, 4, 0.12);
+    }
+    .placa-construcao-sinal {
+        flex-shrink: 0;
+        width: 118px;
+        background-color: #fde047;
+        border: 2px solid #111827;
+        outline: 2.5px solid #fde047;
+        border-radius: 6px;
+        padding: 4px;
+        text-align: center;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+    .placa-construcao-sinal-top {
+        background-color: #111827;
+        color: #fde047;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.8px;
+        padding: 2px 4px;
+        border-radius: 3px;
+        margin-bottom: 4px;
+        line-height: 1.1;
+    }
+    .placa-construcao-sinal-bot {
+        color: #111827;
+        font-size: 9.5px;
+        font-weight: 900;
+        line-height: 1.15;
+        letter-spacing: 0.2px;
+        text-transform: uppercase;
+    }
+    .placa-construcao-texto-titulo {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #713f12;
+        margin-bottom: 3px;
+    }
+    .placa-construcao-texto-desc {
+        font-size: 12.8px;
+        color: #854d0e;
+        line-height: 1.45;
     }
 
     /* Botão Destacado de Feedback / Sugestões na Barra Lateral */
@@ -1678,7 +1750,6 @@ def carregar_base_geral():
     cidade_col = df[col_cidades].astype(str).str.strip() if col_cidades is not None else pd.Series([""] * len(df))
     df["CIDADE_CLEAN"] = cidade_col
 
-    # Verifica se a própria planilha já possui colunas explícitas de Latitude / Longitude
     col_lat_sheet = next((c for c in df.columns if normalizar_texto(c) in {"lat", "latitude"}), None)
     col_lon_sheet = next((c for c in df.columns if normalizar_texto(c) in {"lon", "lng", "long", "longitude"}), None)
 
@@ -1986,7 +2057,7 @@ ESTRUTURA_MENU_SIDEBAR = [
         "secao": "Apoio e Oportunidades",
         "itens": [
             {"id": "Dicionário de Inovação", "rotulo": "Dicionário de Inovação", "subitem": False},
-            {"id": "Editais e Programas em Aberto", "rotulo": "Editais e Programas em Aberto", "subitem": False},
+            {"id": "Editais e Programas em Aberto", "rotulo": "Editais e Programas em Aberto **EM CONSTRUÇÃO**", "subitem": False},
         ],
     },
 ]
@@ -3072,6 +3143,23 @@ elif painel_selecionado == "Editais e Programas em Aberto":
     st.title("🚀 Radar de Editais e Programas em Aberto")
     hoje_fmt = datetime.now(FUSO_BRASILIA).strftime("%d/%m/%Y")
     st.caption(f"Chamadas públicas com inscrições abertas vigentes na data da consulta ({hoje_fmt})")
+
+    st.markdown(
+        '<div class="placa-construcao-wrap">'
+        '<div class="placa-construcao-sinal">'
+        '<div class="placa-construcao-sinal-top">ATENÇÃO</div>'
+        '<div class="placa-construcao-sinal-bot">ÁREA EM<br>CONSTRUÇÃO</div>'
+        '</div>'
+        '<div>'
+        '<div class="placa-construcao-texto-titulo">Módulo em Desenvolvimento e Homologação</div>'
+        '<div class="placa-construcao-texto-desc">'
+        'O Radar automatizado de Editais e Programas em Aberto está passando por ajustes de integração e validação de fontes oficiais. '
+        'Algumas chamadas podem estar incompletas ou em atualização.'
+        '</div>'
+        '</div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
     col_f_ed1, col_f_ed2, col_f_ed3 = st.columns([2, 2.5, 1.3], vertical_alignment="bottom")
     with col_f_ed1:
