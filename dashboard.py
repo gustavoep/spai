@@ -488,38 +488,80 @@ COORDENADAS_SP_NORM = {
 }
 
 # Coordenadas geográficas individuais (Google Maps) dos ambientes de inovação de Campinas
-# Evita sobreposição no Polo II de Alta Tecnologia / Barão Geraldo / Rod. Dom Pedro I / Techno Park
 COORDENADAS_AMBIENTES_CAMPINAS = [
-    # Parque Científico e Tecnológico da Unicamp (Av. Alan Turing, 776 - Cidade Universitária)
     (["parque cientifico e tecnologico da unicamp", "parque tecnologico da unicamp", "parque da unicamp", "inova unicamp"], (-22.81396, -47.05949)),
-    # Incubadora de Empresas de Base Tecnológica da Unicamp - Incamp (Prédio Núcleo - Av. Alan Turing, 776)
     (["incamp", "incubadora de empresas de base tecnologica da unicamp"], (-22.81438, -47.05912)),
-    # Parque Tecnológico CPqD (Rod. Campinas-Mogi Mirim, km 118,5 - Polo II de Alta Tecnologia)
     (["cpqd"], (-22.81185, -47.04390)),
-    # Parque Tecnológico CTI-Tec / CTI Renato Archer (Rod. Dom Pedro I, km 143,6 - Amarais)
     (["cti", "renato archer", "cti-tec"], (-22.84535, -47.07895)),
-    # Techno Park Campinas (Av. John Dalton, 301 - Via Anhanguera km 104)
     (["techno park", "technopark"], (-22.85324, -47.15034)),
-    # Mescla / CIT Mescla / Incubadora Mescla - PUC-Campinas (Rod. Dom Pedro I, km 136 - Parque das Universidades)
     (["mescla", "puc-campinas", "puc campinas", "pucc"], (-22.83395, -47.04685)),
-    # Incubadora de Campinas - IMA (Informática de Municípios Associados - Rua Bernardo Sayão, 38 / Vila Industrial)
     (["ima", "informatica de municipios"], (-22.91265, -47.06825)),
-    # Instituto Eldorado (Av. Alan Turing, 275 - Cidade Universitária / Barão Geraldo)
     (["eldorado"], (-22.81545, -47.06095)),
-    # Venturus Centro de Inovação Tecnológica (Rua Giuseppe Máximo Scolfaro, 251 - Polo II de Alta Tecnologia)
     (["venturus"], (-22.80580, -47.05120)),
-    # CNPEM - Centro Nacional de Pesquisa em Energia e Materiais (Rua Giuseppe Máximo Scolfaro, 10.000 - Polo II)
     (["cnpem", "sirius", "lnls"], (-22.80462, -47.05297)),
-    # CIATEC / Polo II de Alta Tecnologia de Campinas (Rua Giuseppe Máximo Scolfaro - Polo II)
     (["ciatec", "polo ii"], (-22.81750, -47.05055)),
-    # Embrapa Agricultura Digital (Av. Dr. André Tosello, 209 - Cidade Universitária)
     (["embrapa"], (-22.81480, -47.06635)),
-    # Instituto Agronômico de Campinas - IAC (Av. Barão de Itapura, 1481 - Guanabara)
     (["instituto agronomico", "iac"], (-22.89390, -47.06310)),
-    # ITAL - Instituto de Tecnologia de Alimentos (Av. Brasil, 2880 - Jardim Chapadão)
     (["ital", "tecnologia de alimentos"], (-22.88865, -47.08125)),
-    # Campinas Tech / Hub / Aceleradoras no Centro / Cambuí
     (["campinas tech", "cambui"], (-22.89890, -47.05280)),
+]
+
+# Coordenadas geográficas individuais (Google Maps) dos ambientes de inovação do município de São Paulo
+COORDENADAS_AMBIENTES_SAO_PAULO = [
+    # CIETEC - Centro de Inovação, Empreendedorismo e Tecnologia (Av. Prof. Lineu Prestes, 2242 - Cidade Universitária / Butantã)
+    (["cietec", "ipen"], (-23.56685, -46.73765)),
+    # Parque Tecnológico Jaguaré / IPT (Av. Prof. Almeida Prado, 532 - Butantã / Jaguaré)
+    (["parque tecnologico jague", "parque tecnologico jaguare", "ipt", "pesquisas tecnologicas"], (-23.55675, -46.73625)),
+    # Distrito de Inovação de São Paulo / InovaUSP (Av. Prof. Lúcio Martins Rodrigues, 370 - Cidade Universitária)
+    (["inovausp", "inova usp", "distrito de inovacao"], (-23.55825, -46.72795)),
+    # InovaHC - Núcleo de Inovação Tecnológica do Hospital das Clínicas FMUSP (Rua Dr. Ovídio Pires de Campos, 225 - Cerqueira César)
+    (["inovahc", "inova hc", "hospital das clinicas"], (-23.55795, -46.66985)),
+    # Eretz.bio - Incubadora e Hub do Hospital Israelita Albert Einstein (Av. Albert Einstein, 627 - Morumbi / Vila Mariana)
+    (["eretz", "einstein"], (-23.59985, -46.71535)),
+    # Cubo Itaú (Alameda Vicente Pinzon, 54 - Vila Olímpia)
+    (["cubo itau", "cubo"], (-23.59615, -46.68695)),
+    # Hub de Inovação Paulo Cunha / Insper (Rua Quatá, 300 - Vila Olímpia)
+    (["insper", "paulo cunha"], (-23.59855, -46.67655)),
+    # Centro de Inovação FGV / FGVin (Av. 9 de Julho, 2029 - Bela Vista)
+    (["fgv", "fundacao getulio vargas"], (-23.55865, -46.65245)),
+    # Incubadora Mackenzie / MackGraphe (Rua da Consolação, 930 - Higienópolis)
+    (["mackenzie", "mackgraphe"], (-23.54765, -46.65185)),
+    # Inovabra Habitat - Bradesco (Av. Angélica, 2529 - Consolação / Bela Vista)
+    (["inovabra", "habitat"], (-23.55535, -46.66225)),
+    # State Innovation Center (Av. Manuel Bandeira, 360 - Vila Leopoldina)
+    (["state innovation", "state"], (-23.52735, -46.73515)),
+    # Distritos / Hub WeWork / Google for Startups Campus (Rua Coronel Oscar Porto, 70 - Paraíso)
+    (["google for startups", "campus sao paulo"], (-23.57185, -46.64625)),
+    # Wayra Brasil / Vivo (Av. Eng. Luís Carlos Berrini, 1376 - Cidade Monções)
+    (["wayra"], (-23.60645, -46.69685)),
+    # Oxigênio Aceleradora / Porto Seguro (Rua Guaianases, 1238 - Campos Elíseos)
+    (["oxigenio"], (-23.53265, -46.64655)),
+    # Artemisia (Rua Lisboa, 78 - Pinheiros)
+    (["artemisia"], (-23.56215, -46.67635)),
+    # Quintessa (Rua Fidalga, 27 - Vila Madalena / Pinheiros)
+    (["quintessa"], (-23.55825, -46.68945)),
+    # Plug and Play Brazil (Av. Brigadeiro Faria Lima, 3477 - Itaim Bibi)
+    (["plug and play"], (-23.58565, -46.68215)),
+    # Ace Cortex / ACE Startups (Av. Brigadeiro Faria Lima, 201 - Pinheiros)
+    (["ace startups", "ace cortex"], (-23.56645, -46.69395)),
+    # Darwin Startups (Av. Paulista, 1374 - Bela Vista)
+    (["darwin"], (-23.56285, -46.65455)),
+    # Baita / Liga Ventures (Av. Paulista, 171 - Bela Vista)
+    (["liga ventures"], (-23.56985, -46.64585)),
+    # Distrito (Av. Rebouças, 1585 - Pinheiros)
+    (["distrito"], (-23.56395, -46.67385)),
+    # BioHub / Instituto Butantan (Av. Vital Brasil, 1500 - Butantã)
+    (["butantan", "biohub"], (-23.56755, -46.71865)),
+    # SENAI-SP / Hub de Inovação SENAI (Av. Paulista, 1313 - Bela Vista)
+    (["senai"], (-23.56365, -46.65425)),
+    # Sebrae for Startups / Sebrae-SP (Rua Vergueiro, 1117 - Paraíso)
+    (["sebrae"], (-23.56785, -46.63965)),
+    # Parque Tecnológico de São Paulo - Zona Leste / Fatec-ETEC Itaquera (Av. Miguel Ignácio Curi, 360 - Itaquera)
+    (["zona leste", "itaquera", "parque tecnologico de sao paulo"], (-23.54185, -46.47125)),
+    # Adesampa / Agência São Paulo de Desenvolvimento / Teia (Rua Líbero Badaró, 425 - Centro)
+    (["adesampa", "teia"], (-23.54685, -46.63655)),
+    # Esalq / USP (caso conste com cidade São Paulo na planilha)
+    (["esalq"], (-22.70785, -47.63055)),
 ]
 
 def resolver_coordenada_ambiente(nome_ambiente, cidade_limpa):
@@ -528,6 +570,11 @@ def resolver_coordenada_ambiente(nome_ambiente, cidade_limpa):
 
     if cidade_norm == "campinas":
         for palavras_chave, coords in COORDENADAS_AMBIENTES_CAMPINAS:
+            if any(pk in nome_norm for pk in palavras_chave):
+                return coords
+
+    if cidade_norm == "sao paulo":
+        for palavras_chave, coords in COORDENADAS_AMBIENTES_SAO_PAULO:
             if any(pk in nome_norm for pk in palavras_chave):
                 return coords
 
