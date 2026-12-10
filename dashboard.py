@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.express as px
 import os
 import re
+import math
 import json
 import html
 import unicodedata
@@ -481,10 +482,85 @@ COORDENADAS_SP = {
     "Votuporanga": (-20.4228, -49.9728),
 }
 
-# Índice normalizado (ignora acentos, maiúsculas e espaços extras)
+# Índice normalizado de municípios (ignora acentos, maiúsculas e espaços extras)
 COORDENADAS_SP_NORM = {
     normalizar_texto(mun): coords for mun, coords in COORDENADAS_SP.items()
 }
+
+# Coordenadas geográficas individuais (Google Maps) dos ambientes de inovação de Campinas
+# Evita sobreposição no Polo II de Alta Tecnologia / Barão Geraldo / Rod. Dom Pedro I / Techno Park
+COORDENADAS_AMBIENTES_CAMPINAS = [
+    # Parque Científico e Tecnológico da Unicamp (Av. Alan Turing, 776 - Cidade Universitária)
+    (["parque cientifico e tecnologico da unicamp", "parque tecnologico da unicamp", "parque da unicamp", "inova unicamp"], (-22.81396, -47.05949)),
+    # Incubadora de Empresas de Base Tecnológica da Unicamp - Incamp (Prédio Núcleo - Av. Alan Turing, 776)
+    (["incamp", "incubadora de empresas de base tecnologica da unicamp"], (-22.81438, -47.05912)),
+    # Parque Tecnológico CPqD (Rod. Campinas-Mogi Mirim, km 118,5 - Polo II de Alta Tecnologia)
+    (["cpqd"], (-22.81185, -47.04390)),
+    # Parque Tecnológico CTI-Tec / CTI Renato Archer (Rod. Dom Pedro I, km 143,6 - Amarais)
+    (["cti", "renato archer", "cti-tec"], (-22.84535, -47.07895)),
+    # Techno Park Campinas (Av. John Dalton, 301 - Via Anhanguera km 104)
+    (["techno park", "technopark"], (-22.85324, -47.15034)),
+    # Mescla / CIT Mescla / Incubadora Mescla - PUC-Campinas (Rod. Dom Pedro I, km 136 - Parque das Universidades)
+    (["mescla", "puc-campinas", "puc campinas", "pucc"], (-22.83395, -47.04685)),
+    # Incubadora de Campinas - IMA (Informática de Municípios Associados - Rua Bernardo Sayão, 38 / Vila Industrial)
+    (["ima", "informatica de municipios"], (-22.91265, -47.06825)),
+    # Instituto Eldorado (Av. Alan Turing, 275 - Cidade Universitária / Barão Geraldo)
+    (["eldorado"], (-22.81545, -47.06095)),
+    # Venturus Centro de Inovação Tecnológica (Rua Giuseppe Máximo Scolfaro, 251 - Polo II de Alta Tecnologia)
+    (["venturus"], (-22.80580, -47.05120)),
+    # CNPEM - Centro Nacional de Pesquisa em Energia e Materiais (Rua Giuseppe Máximo Scolfaro, 10.000 - Polo II)
+    (["cnpem", "sirius", "lnls"], (-22.80462, -47.05297)),
+    # CIATEC / Polo II de Alta Tecnologia de Campinas (Rua Giuseppe Máximo Scolfaro - Polo II)
+    (["ciatec", "polo ii"], (-22.81750, -47.05055)),
+    # Embrapa Agricultura Digital (Av. Dr. André Tosello, 209 - Cidade Universitária)
+    (["embrapa"], (-22.81480, -47.06635)),
+    # Instituto Agronômico de Campinas - IAC (Av. Barão de Itapura, 1481 - Guanabara)
+    (["instituto agronomico", "iac"], (-22.89390, -47.06310)),
+    # ITAL - Instituto de Tecnologia de Alimentos (Av. Brasil, 2880 - Jardim Chapadão)
+    (["ital", "tecnologia de alimentos"], (-22.88865, -47.08125)),
+    # Campinas Tech / Hub / Aceleradoras no Centro / Cambuí
+    (["campinas tech", "cambui"], (-22.89890, -47.05280)),
+]
+
+def resolver_coordenada_ambiente(nome_ambiente, cidade_limpa):
+    nome_norm = normalizar_texto(nome_ambiente)
+    cidade_norm = normalizar_texto(cidade_limpa)
+
+    if cidade_norm == "campinas":
+        for palavras_chave, coords in COORDENADAS_AMBIENTES_CAMPINAS:
+            if any(pk in nome_norm for pk in palavras_chave):
+                return coords
+
+    return COORDENADAS_SP_NORM.get(cidade_norm, (None, None))
+
+# Aplica leve dispersão circular apenas quando dois ou mais pinos caem exatamente na mesma coordenada
+def aplicar_dispersao_sobreposicao(df_coords, raio_graus=0.0011):
+    df_out = df_coords.copy()
+    validos = df_out["Lat"].notna() & df_out["Lon"].notna()
+    if not validos.any():
+        return df_out
+
+    chaves = (
+        df_out.loc[validos, "Lat"].round(5).astype(str)
+        + "_"
+        + df_out.loc[validos, "Lon"].round(5).astype(str)
+    )
+    grupos = df_out.loc[validos].groupby(chaves).groups
+
+    for _, indices in grupos.items():
+        lista_idx = list(indices)
+        total_grupo = len(lista_idx)
+        if total_grupo <= 1:
+            continue
+        for pos, idx_row in enumerate(lista_idx):
+            angulo = (2.0 * math.pi * pos) / total_grupo
+            lat_orig = float(df_out.at[idx_row, "Lat"])
+            lon_orig = float(df_out.at[idx_row, "Lon"])
+            ajuste_lon = raio_graus / max(math.cos(math.radians(lat_orig)), 0.3)
+            df_out.at[idx_row, "Lat"] = lat_orig + raio_graus * math.sin(angulo)
+            df_out.at[idx_row, "Lon"] = lon_orig + ajuste_lon * math.cos(angulo)
+
+    return df_out
 
 # Estilização CSS Personalizada - Institucional SPAI
 st.markdown("""
@@ -1551,10 +1627,29 @@ def carregar_base_geral():
     if col_cidades is None and df.shape[1] > 3:
         col_cidades = df.columns[3]
 
-    cidade_col = df[col_cidades].astype(str).str.strip() if col_cidades is not None else pd.Series(dtype=str)
+    col_nome_base = df.columns[5] if df.shape[1] > 5 else df.columns[0]
+    cidade_col = df[col_cidades].astype(str).str.strip() if col_cidades is not None else pd.Series([""] * len(df))
     df["CIDADE_CLEAN"] = cidade_col
-    df["Lat"] = df["CIDADE_CLEAN"].map(lambda c: COORDENADAS_SP.get(c, (None, None))[0])
-    df["Lon"] = df["CIDADE_CLEAN"].map(lambda c: COORDENADAS_SP.get(c, (None, None))[1])
+
+    # Verifica se a própria planilha já possui colunas explícitas de Latitude / Longitude
+    col_lat_sheet = next((c for c in df.columns if normalizar_texto(c) in {"lat", "latitude"}), None)
+    col_lon_sheet = next((c for c in df.columns if normalizar_texto(c) in {"lon", "lng", "long", "longitude"}), None)
+
+    coords_resolvidas = [
+        resolver_coordenada_ambiente(nome, cid)
+        for nome, cid in zip(df[col_nome_base], df["CIDADE_CLEAN"])
+    ]
+    df["Lat"] = [pt[0] for pt in coords_resolvidas]
+    df["Lon"] = [pt[1] for pt in coords_resolvidas]
+
+    if col_lat_sheet and col_lon_sheet:
+        lat_plan = pd.to_numeric(df[col_lat_sheet].astype(str).str.replace(",", ".", regex=False), errors="coerce")
+        lon_plan = pd.to_numeric(df[col_lon_sheet].astype(str).str.replace(",", ".", regex=False), errors="coerce")
+        mascara_plan = lat_plan.notna() & lon_plan.notna()
+        df.loc[mascara_plan, "Lat"] = lat_plan[mascara_plan]
+        df.loc[mascara_plan, "Lon"] = lon_plan[mascara_plan]
+
+    df = aplicar_dispersao_sobreposicao(df)
     return df
 
 # Função para carregar arquivo Excel do caminho exato
@@ -1684,8 +1779,10 @@ def calcular_enquadramento_mapa(df_pontos, filtro_regional_ativo=False):
         return {"lat": -22.3, "lon": -48.8}, 6.1
 
     span = max(float(lat_max - lat_min), float(lon_max - lon_min))
-    if span < 0.05:
-        zoom = 11.2
+    if span < 0.03:
+        zoom = 12.2
+    elif span < 0.15:
+        zoom = 10.6
     elif span < 0.35:
         zoom = 9.4
     elif span < 0.9:
@@ -2655,6 +2752,11 @@ if painel_selecionado == "Visão Geral":
                 key="mapa_spai_vg",
                 use_container_width=True,
             )
+
+            sem_coord = df_filt[df_filt["Lat"].isna() | df_filt["Lon"].isna()]
+            if not sem_coord.empty:
+                cidades_faltantes = sorted(sem_coord["CIDADE_CLEAN"].dropna().unique().tolist())
+                st.caption(f"ℹ️ Municípios sem coordenada mapeada: {', '.join(cidades_faltantes)}")
         else:
             st.warning("⚠️ Nenhum ambiente com coordenadas mapeadas encontrado para os filtros aplicados.")
 
