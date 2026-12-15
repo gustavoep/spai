@@ -1384,62 +1384,78 @@ st.markdown("""
     }
 
     /* ====================================================
-       DESTAQUE PARA AMBIENTES CREDENCIADOS FAPESP (PIPE)
+       BOTÃO FILTRO FAPESP (PIPE) ACIMA DA LISTA
        ==================================================== */
-    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p em) {
-        background: linear-gradient(90deg, #fffbeb 0%, #ffffff 42%) !important;
-        border-color: #fcd34d !important;
-        border-left: 4.5px solid #d97706 !important;
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p strong):not(:has(p code)) {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        text-align: left !important;
+        background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%) !important;
+        border: 1px solid #f59e0b !important;
+        border-left: 4px solid #d97706 !important;
+        border-radius: 8px !important;
+        padding: 6px 11px !important;
+        min-height: 34px !important;
+        height: auto !important;
+        margin-bottom: 4px !important;
+        box-shadow: 0 1px 3px rgba(180, 83, 9, 0.10) !important;
+        transition: all 0.15s ease !important;
     }
-    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p em):hover {
-        background: linear-gradient(90deg, #fef3c7 0%, #f0fdfa 55%) !important;
-        border-color: #f59e0b !important;
-        border-left-color: #b45309 !important;
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p strong):not(:has(p code)) p {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        color: #78350f !important;
+        margin: 0 !important;
+        text-align: left !important;
     }
-    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p em) p em {
-        font-style: normal !important;
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p strong):not(:has(p code)) p strong {
         display: inline-flex !important;
         align-items: center !important;
-        gap: 3px !important;
         background-color: #fef3c7 !important;
         color: #92400e !important;
         border: 1px solid #f59e0b !important;
         border-radius: 999px !important;
-        padding: 1.5px 8px !important;
+        padding: 1px 8px !important;
         font-size: 10px !important;
         font-weight: 800 !important;
-        letter-spacing: 0.25px !important;
         white-space: nowrap !important;
         flex-shrink: 0 !important;
-        box-shadow: 0 1px 2px rgba(180, 83, 9, 0.12) !important;
     }
-    .fapesp-legenda-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 6px;
-        background-color: #fffbeb;
-        border: 1px solid #fde68a;
-        border-left: 3.5px solid #d97706;
-        border-radius: 7px;
-        padding: 5px 10px;
-        margin: 0 0 8px 0;
-        font-size: 11px;
-        color: #78350f;
-        line-height: 1.35;
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p strong):not(:has(p code)):hover {
+        background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%) !important;
+        border-color: #d97706 !important;
+        box-shadow: 0 2px 7px rgba(180, 83, 9, 0.18) !important;
     }
-    .fapesp-legenda-pill {
-        display: inline-flex;
-        align-items: center;
-        background-color: #fef3c7;
-        color: #92400e;
-        border: 1px solid #f59e0b;
-        border-radius: 999px;
-        padding: 1px 7px;
-        font-size: 10px;
-        font-weight: 800;
-        margin-right: 4px;
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button[kind="primary"]:has(p strong):not(:has(p code)) {
+        background: linear-gradient(90deg, #b45309 0%, #d97706 100%) !important;
+        border-color: #92400e !important;
+        border-left-color: #78350f !important;
+        box-shadow: 0 3px 9px rgba(146, 64, 14, 0.28) !important;
+    }
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button[kind="primary"]:has(p strong):not(:has(p code)) p {
+        color: #ffffff !important;
+    }
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button[kind="primary"]:has(p strong):not(:has(p code)) p strong {
+        background-color: #ffffff !important;
+        color: #92400e !important;
+        border-color: #ffffff !important;
+    }
+
+    /* Destaque sutil na borda dos botões credenciados FAPESP sem quebrar texto */
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p em) {
+        background: linear-gradient(90deg, #fffbeb 0%, #ffffff 35%) !important;
+        border-color: #fcd34d !important;
+        border-left: 4.5px solid #d97706 !important;
+    }
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p em) p em {
+        display: none !important;
     }
     .drawer-badge-fapesp {
         background-color: #fef3c7;
@@ -1803,7 +1819,7 @@ st.markdown("""
     }
 
     /* Botão gatilho discreto logo abaixo do card para abrir/fechar ambientes */
-    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:not(:has(p code)) {
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:not(:has(p code)):not(:has(p strong)) {
         border-radius: 8px !important;
         font-size: 12px !important;
         font-weight: 700 !important;
@@ -2778,6 +2794,8 @@ if painel_selecionado == "Visão Geral":
         st.session_state["cidade_sel_vg"] = "Todas"
     if "busca_nome_vg" not in st.session_state:
         st.session_state["busca_nome_vg"] = ""
+    if "filtro_fapesp_vg" not in st.session_state:
+        st.session_state["filtro_fapesp_vg"] = False
     if "ambiente_drawer_selecionado" not in st.session_state:
         st.session_state["ambiente_drawer_selecionado"] = None
     if "ultimo_ponto_mapa" not in st.session_state:
@@ -2789,6 +2807,7 @@ if painel_selecionado == "Visão Geral":
         st.session_state["regiao_sel_vg"] = "Todas"
         st.session_state["cidade_sel_vg"] = "Todas"
         st.session_state["busca_nome_vg"] = ""
+        st.session_state["filtro_fapesp_vg"] = False
         st.session_state["ambiente_drawer_selecionado"] = None
         st.session_state["ultimo_ponto_mapa"] = []
 
@@ -2919,6 +2938,11 @@ if painel_selecionado == "Visão Geral":
         termo_norm = normalizar_texto(termo_busca)
         df_filt = df_filt[df_filt[col_nome_orig].astype(str).apply(lambda x: termo_norm in normalizar_texto(x))]
 
+    qtd_fapesp_disponivel = sum(1 for n in df_filt[col_nome_orig] if eh_credenciado_fapesp(n))
+    filtro_fapesp_ativo = bool(st.session_state.get("filtro_fapesp_vg", False))
+    if filtro_fapesp_ativo:
+        df_filt = df_filt[df_filt[col_nome_orig].apply(eh_credenciado_fapesp)]
+
     df_filt = df_filt.reset_index(drop=True)
 
     st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
@@ -2948,7 +2972,7 @@ if painel_selecionado == "Visão Geral":
             df_m["_Municipio_Fmt"] = df_m.iloc[:, 3].astype(str).str.strip() if df_m.shape[1] > 3 else ""
             df_m["_Tipo_Fmt"] = df_m.iloc[:, 4].astype(str).str.strip().str.title() if df_m.shape[1] > 4 else ""
 
-            filtro_reg_ativo = (regiao_sel != "Todas") or (cidade_sel != "Todas") or bool(termo_busca)
+            filtro_reg_ativo = (regiao_sel != "Todas") or (cidade_sel != "Todas") or bool(termo_busca) or filtro_fapesp_ativo
             centro_mapa, zoom_mapa = calcular_enquadramento_mapa(df_m, filtro_regional_ativo=filtro_reg_ativo)
 
             hover_dict = {
@@ -2980,7 +3004,7 @@ if painel_selecionado == "Visão Geral":
             fig.update_layout(
                 map_style="carto-positron",
                 margin={"r": 0, "t": 0, "l": 0, "b": 0},
-                uirevision=f"{regiao_sel}_{cidade_sel}_{termo_busca}",
+                uirevision=f"{regiao_sel}_{cidade_sel}_{termo_busca}_{filtro_fapesp_ativo}",
             )
 
             nome_ativo = drawer_ativo["nome"] if drawer_ativo else ""
@@ -3018,30 +3042,41 @@ if painel_selecionado == "Visão Geral":
         )
 
         qtd_encontrados = len(df_filt)
-        qtd_fapesp_lista = sum(1 for n in df_filt[col_nome_orig] if eh_credenciado_fapesp(n))
         lbl_resultados = "ambiente encontrado" if qtd_encontrados == 1 else "ambientes encontrados"
         st.markdown(
-            f"<div style='font-size:12px; font-weight:700; color:#475569; margin: 2px 0 6px 2px;'>"
+            f"<div style='font-size:12px; font-weight:700; color:#475569; margin: 2px 0 4px 2px;'>"
             f"{qtd_encontrados} {lbl_resultados} · Clique para abrir detalhes"
-            f"</div>"
-            f"<div class='fapesp-legenda-bar'>"
-            f"<span><span class='fapesp-legenda-pill'>🔬 PIPE · FAPESP</span> Parceiros credenciados FAPESP ({qtd_fapesp_lista})</span>"
             f"</div>",
             unsafe_allow_html=True,
         )
 
+        rotulo_filtro_fapesp = (
+            f"**🔬 PIPE · FAPESP** Parceiros credenciados FAPESP ({qtd_fapesp_disponivel}) · ✓ Filtrando"
+            if filtro_fapesp_ativo
+            else f"**🔬 PIPE · FAPESP** Parceiros credenciados FAPESP ({qtd_fapesp_disponivel})"
+        )
+        if st.button(
+            rotulo_filtro_fapesp,
+            key="btn_filtro_fapesp_vg",
+            type="primary" if filtro_fapesp_ativo else "secondary",
+            help="Clique para filtrar apenas os ambientes credenciados pela FAPESP (Programa PIPE) ou exibir todos novamente",
+            use_container_width=True,
+        ):
+            st.session_state["filtro_fapesp_vg"] = not filtro_fapesp_ativo
+            st.rerun()
+
         nome_selecionado_lista = drawer_ativo["nome"] if drawer_ativo else ""
-        with st.container(height=412, border=True):
+        with st.container(height=405, border=True):
             if df_filt.empty:
                 st.info("Nenhum ambiente corresponde à busca atual.")
             else:
                 for idx_row, row_item in df_filt.iterrows():
                     nome_item = str(row_item[col_nome_orig]).strip().replace("`", "").replace("*", "")
                     mun_item = str(row_item.iloc[3]).strip().replace("`", "").replace("*", "") if df_filt.shape[1] > 3 else ""
-                    selo_fapesp_md = " *🔬 PIPE · FAPESP*" if eh_credenciado_fapesp(nome_item) else ""
+                    marcador_fapesp = " *.*" if eh_credenciado_fapesp(nome_item) else ""
                     rotulo_botao = (
-                        f"{nome_item}{selo_fapesp_md} · {mun_item} `Ver ficha ➔`"
-                        if mun_item else f"{nome_item}{selo_fapesp_md} `Ver ficha ➔`"
+                        f"{nome_item} · {mun_item}{marcador_fapesp} `Ver ficha ➔`"
+                        if mun_item else f"{nome_item}{marcador_fapesp} `Ver ficha ➔`"
                     )
                     esta_ativo_lista = (nome_item == nome_selecionado_lista)
 
@@ -3132,7 +3167,6 @@ if painel_selecionado == "Visão Geral":
                         const textoCompleto = ((pEl ? pEl.innerText : btn.innerText) || '').trim();
                         const nomeEnv = textoCompleto
                             .split(' · ')[0]
-                            .replace(/🔬\s*PIPE\s*·\s*FAPESP/g, '')
                             .replace(/Ver ficha.*$/, '')
                             .trim();
                         btn.addEventListener('mouseenter', () => destacarPinoMapa(nomeEnv));
