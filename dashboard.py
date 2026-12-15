@@ -3900,7 +3900,7 @@ elif painel_selecionado == "Dicionário de Inovação":
 # ====================================================
 elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAPESP)":
     st.title("🔬 Centros de Ciência para o Desenvolvimento (CCDs/FAPESP)")
-    st.caption("Relação completa dos núcleos de pesquisa orientada a desafios públicos apoiados pela FAPESP no Estado de São Paulo")
+    st.caption("Relação completa dos 115 núcleos de pesquisa orientada a desafios públicos apoiados pela FAPESP no Estado de São Paulo")
 
     st.markdown("""
     <div class="concept-card">
@@ -3916,13 +3916,13 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
         df_ccds, atualizado_ccd, fonte_ccd = carregar_ccds_fapesp()
 
     total_ccds = len(df_ccds)
-    total_cats_ccd = df_ccds["Categoria"].nunique() if not df_ccds.empty else 0
+    total_cats_ccd = len(CATEGORIAS_OFICIAIS_CCD)
     total_sedes_ccd = df_ccds["Instituição-Sede"].nunique() if not df_ccds.empty else 0
     total_muns_ccd = df_ccds["Município"].nunique() if not df_ccds.empty else 0
 
     c1, c2, c3, c4 = st.columns(4)
     c1.markdown(f'<div class="metric-card"><div class="metric-val">{total_ccds}</div><div class="metric-lbl">CCDs Mapeados</div></div>', unsafe_allow_html=True)
-    c2.markdown(f'<div class="metric-card"><div class="metric-val">{total_cats_ccd}</div><div class="metric-lbl">Áreas Temáticas FAPESP</div></div>', unsafe_allow_html=True)
+    c2.markdown(f'<div class="metric-card"><div class="metric-val">{total_cats_ccd}</div><div class="metric-lbl">Categorias Oficiais FAPESP</div></div>', unsafe_allow_html=True)
     c3.markdown(f'<div class="metric-card"><div class="metric-val">{total_sedes_ccd}</div><div class="metric-lbl">Instituições-Sede</div></div>', unsafe_allow_html=True)
     c4.markdown(f'<div class="metric-card"><div class="metric-val">{total_muns_ccd}</div><div class="metric-lbl">Municípios Sede</div></div>', unsafe_allow_html=True)
 
@@ -3959,15 +3959,16 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
     with hdr_c3:
         st.button("↺ Limpar", key="btn_limpar_ccd", on_click=resetar_filtros_ccd, use_container_width=True)
 
-    contagem_cats_ccd = df_ccds["Categoria"].value_counts().to_dict() if not df_ccds.empty else {}
-    cats_ccd_ordenadas = [c for c in CATEGORIAS_OFICIAIS_CCD if c in contagem_cats_ccd] + [
-        c for c in contagem_cats_ccd.keys() if c not in CATEGORIAS_OFICIAIS_CCD
-    ]
-
     mapa_lbl_cat_ccd = {"Todas": "Todas"}
     opcoes_pills_ccd = ["Todas"]
-    for c in cats_ccd_ordenadas:
-        lbl = f"{c} ({contagem_cats_ccd[c]})"
+    for c in CATEGORIAS_OFICIAIS_CCD:
+        if not df_ccds.empty and "Categorias_Lista" in df_ccds.columns:
+            qtd_c = sum(1 for cats in df_ccds["Categorias_Lista"] if c in cats)
+        elif not df_ccds.empty:
+            qtd_c = int((df_ccds["Categoria"] == c).sum())
+        else:
+            qtd_c = 0
+        lbl = f"{c} ({qtd_c})"
         opcoes_pills_ccd.append(lbl)
         mapa_lbl_cat_ccd[lbl] = c
 
@@ -3995,7 +3996,10 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
 
     df_ccd_filt = df_ccds.copy()
     if cat_ccd_limpa != "Todas":
-        df_ccd_filt = df_ccd_filt[df_ccd_filt["Categoria"] == cat_ccd_limpa]
+        if "Categorias_Lista" in df_ccd_filt.columns:
+            df_ccd_filt = df_ccd_filt[df_ccd_filt["Categorias_Lista"].apply(lambda lista: cat_ccd_limpa in lista)]
+        else:
+            df_ccd_filt = df_ccd_filt[df_ccd_filt["Categoria"] == cat_ccd_limpa]
 
     fc1, fc2, fc3 = st.columns([1.4, 1.8, 2.2], vertical_alignment="bottom")
     with fc1:
@@ -4017,7 +4021,7 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
     with fc3:
         busca_ccd = st.text_input(
             label="Buscar CCD",
-            placeholder="🔎 Buscar por nome do CCD, tema, responsável ou secretaria parceira...",
+            placeholder="🔎 Buscar por nome do CCD, tema, sigla ou secretaria parceira...",
             key="busca_ccd_txt",
         )
     if busca_ccd.strip():
@@ -4025,7 +4029,7 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
         df_ccd_filt = df_ccd_filt[
             df_ccd_filt.apply(
                 lambda r: t_ccd in normalizar_texto(
-                    f"{r['Título']} {r['Instituição-Sede']} {r['Parceiros Públicos']} {r['Responsável']} {r['Resumo']} {r['Município']}"
+                    f"{r['Título']} {r['Instituição-Sede']} {r['Parceiros Públicos']} {r.get('Responsável', '')} {r['Resumo']} {r['Município']}"
                 ),
                 axis=1,
             )
@@ -4076,7 +4080,7 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
                 for t in df_m_ccd["Título"]
             ]
             tamanhos_ccd = [
-                19 if str(t).strip() == titulo_ativo_ccd else 14
+                19 if str(t).strip() == titulo_ativo_ccd else 13
                 for t in df_m_ccd["Título"]
             ]
             fig_ccd.update_traces(marker=dict(size=tamanhos_ccd, color=cores_ccd, opacity=0.92))
