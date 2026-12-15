@@ -4003,4 +4003,250 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
         if st.session_state["mun_ccd_sel"] not in muns_ccd:
             st.session_state["mun_ccd_sel"] = "Todos"
         mun_ccd = st.selectbox("Município da Sede:", muns_ccd, key="mun_ccd_sel")
-    if mun_ccd != "
+    if mun_ccd != "Todos":
+        df_ccd_filt = df_ccd_filt[df_ccd_filt["Município"] == mun_ccd]
+
+    with fc2:
+        sedes_ccd = ["Todas"] + sorted(df_ccd_filt["Instituição-Sede"].dropna().unique().tolist())
+        if st.session_state["sede_ccd_sel"] not in sedes_ccd:
+            st.session_state["sede_ccd_sel"] = "Todas"
+        sede_ccd = st.selectbox("Instituição-Sede:", sedes_ccd, key="sede_ccd_sel")
+    if sede_ccd != "Todas":
+        df_ccd_filt = df_ccd_filt[df_ccd_filt["Instituição-Sede"] == sede_ccd]
+
+    with fc3:
+        busca_ccd = st.text_input(
+            label="Buscar CCD",
+            placeholder="🔎 Buscar por nome do CCD, tema, responsável ou secretaria parceira...",
+            key="busca_ccd_txt",
+        )
+    if busca_ccd.strip():
+        t_ccd = normalizar_texto(busca_ccd)
+        df_ccd_filt = df_ccd_filt[
+            df_ccd_filt.apply(
+                lambda r: t_ccd in normalizar_texto(
+                    f"{r['Título']} {r['Instituição-Sede']} {r['Parceiros Públicos']} {r['Responsável']} {r['Resumo']} {r['Município']}"
+                ),
+                axis=1,
+            )
+        ]
+
+    df_ccd_filt = df_ccd_filt.reset_index(drop=True)
+    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+
+    drawer_ccd_ativo = st.session_state.get("ccd_drawer_selecionado")
+    if drawer_ccd_ativo is not None:
+        col_m_ccd, col_l_ccd, col_d_ccd = st.columns([5.2, 3.3, 3.5], vertical_alignment="top")
+    else:
+        col_m_ccd, col_l_ccd = st.columns([6.0, 4.0], vertical_alignment="top")
+        col_d_ccd = None
+
+    map_event_ccd = None
+    with col_m_ccd:
+        df_m_ccd = df_ccd_filt.dropna(subset=["Lat", "Lon"]).copy().reset_index(drop=True)
+        if not df_m_ccd.empty:
+            filtro_geo_ccd = (mun_ccd != "Todos") or (sede_ccd != "Todas") or bool(busca_ccd.strip())
+            centro_ccd, zoom_ccd = calcular_enquadramento_mapa(df_m_ccd, filtro_regional_ativo=filtro_geo_ccd)
+
+            fig_ccd = px.scatter_map(
+                df_m_ccd,
+                lat="Lat",
+                lon="Lon",
+                hover_name="Título",
+                hover_data={
+                    "Lat": False,
+                    "Lon": False,
+                    "Categoria": True,
+                    "Instituição-Sede": True,
+                    "Município": True,
+                    "Endereço": True,
+                },
+                zoom=zoom_ccd,
+                center=centro_ccd,
+                height=500,
+            )
+            fig_ccd.update_layout(
+                map_style="carto-positron",
+                margin={"r": 0, "t": 0, "l": 0, "b": 0},
+                uirevision=f"ccd_{cat_ccd_limpa}_{mun_ccd}_{sede_ccd}_{busca_ccd}",
+            )
+            titulo_ativo_ccd = drawer_ccd_ativo["Título"] if drawer_ccd_ativo else ""
+            cores_ccd = [
+                "#e85d04" if str(t).strip() == titulo_ativo_ccd else "#005f73"
+                for t in df_m_ccd["Título"]
+            ]
+            tamanhos_ccd = [
+                19 if str(t).strip() == titulo_ativo_ccd else 14
+                for t in df_m_ccd["Título"]
+            ]
+            fig_ccd.update_traces(marker=dict(size=tamanhos_ccd, color=cores_ccd, opacity=0.92))
+
+            map_event_ccd = st.plotly_chart(
+                fig_ccd,
+                on_select="rerun",
+                selection_mode="points",
+                key="mapa_ccds_fapesp",
+                use_container_width=True,
+            )
+            st.caption(f"📍 Distribuição geográfica conforme o endereço institucional da sede · Fonte: {fonte_ccd} ({atualizado_ccd}) · [Acessar ccd.fapesp.br](https://ccd.fapesp.br/)")
+        else:
+            st.warning("⚠️ Nenhum CCD encontrado para os filtros aplicados.")
+
+    with col_l_ccd:
+        qtd_ccd_enc = len(df_ccd_filt)
+        lbl_ccd_enc = "centro encontrado" if qtd_ccd_enc == 1 else "centros encontrados"
+        st.markdown(
+            f"<div style='font-size:12px; font-weight:700; color:#475569; margin: 2px 0 6px 2px;'>"
+            f"{qtd_ccd_enc} {lbl_ccd_enc} · Clique para abrir detalhes da sede e parceiros"
+            f"</div>",
+            unsafe_allow_html=True,
+        )
+
+        titulo_sel_lista_ccd = drawer_ccd_ativo["Título"] if drawer_ccd_ativo else ""
+        with st.container(height=470, border=True):
+            if df_ccd_filt.empty:
+                st.info("Nenhum CCD corresponde aos filtros selecionados.")
+            else:
+                for idx_c, row_c in df_ccd_filt.iterrows():
+                    tit_c = str(row_c["Título"]).strip().replace("`", "").replace("*", "")
+                    sede_c = str(row_c["Instituição-Sede"]).strip().replace("`", "").replace("*", "")
+                    mun_c = str(row_c["Município"]).strip().replace("`", "").replace("*", "")
+                    rotulo_btn_c = f"{tit_c} · {sede_c} ({mun_c}) `Ver ficha ➔`"
+                    esta_ativo_c = (tit_c == titulo_sel_lista_ccd)
+
+                    if st.button(
+                        rotulo_btn_c,
+                        key=f"ccd_btn_{idx_c}_{tit_c[:35]}",
+                        type="primary" if esta_ativo_c else "secondary",
+                        use_container_width=True,
+                    ):
+                        st.session_state["ccd_drawer_selecionado"] = row_c.to_dict()
+                        st.rerun()
+
+    pontos_mapa_ccd = []
+    if map_event_ccd and isinstance(map_event_ccd, dict) and "selection" in map_event_ccd:
+        pontos_mapa_ccd = map_event_ccd["selection"].get("points", [])
+
+    if pontos_mapa_ccd != st.session_state["ultimo_ponto_mapa_ccd"]:
+        st.session_state["ultimo_ponto_mapa_ccd"] = list(pontos_mapa_ccd)
+        if pontos_mapa_ccd and not df_m_ccd.empty:
+            idx_p_ccd = pontos_mapa_ccd[0].get("point_index")
+            if idx_p_ccd is not None and 0 <= idx_p_ccd < len(df_m_ccd):
+                st.session_state["ccd_drawer_selecionado"] = df_m_ccd.iloc[idx_p_ccd].to_dict()
+                st.rerun()
+
+    if col_d_ccd is not None and st.session_state.get("ccd_drawer_selecionado") is not None:
+        with col_d_ccd:
+            renderizar_drawer_ccd(st.session_state["ccd_drawer_selecionado"], state_key="ccd_drawer_selecionado")
+
+# ====================================================
+# PAINEL 6: EDITAIS E PROGRAMAS EM ABERTO
+# ====================================================
+elif painel_selecionado == "Editais e Programas em Aberto":
+    st.title("🚀 Radar de Editais e Programas em Aberto")
+    hoje_fmt = datetime.now(FUSO_BRASILIA).strftime("%d/%m/%Y")
+    st.caption(f"Chamadas públicas com inscrições abertas vigentes na data da consulta ({hoje_fmt})")
+
+    st.markdown(
+        '<div class="placa-construcao-wrap">'
+        '<div class="placa-construcao-sinal">'
+        '<div class="placa-construcao-sinal-top">ATENÇÃO</div>'
+        '<div class="placa-construcao-sinal-bot">ÁREA EM<br>CONSTRUÇÃO</div>'
+        '</div>'
+        '<div>'
+        '<div class="placa-construcao-texto-titulo">Módulo em Desenvolvimento e Homologação</div>'
+        '<div class="placa-construcao-texto-desc">'
+        'O Radar automatizado de Editais e Programas em Aberto está passando por ajustes de integração e validação de fontes oficiais. '
+        'Algumas chamadas podem estar incompletas ou em atualização.'
+        '</div>'
+        '</div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    col_f_ed1, col_f_ed2, col_f_ed3 = st.columns([2, 2.5, 1.3], vertical_alignment="bottom")
+    with col_f_ed1:
+        escopo_selecionado = st.multiselect(
+            "Abrangência:",
+            options=["São Paulo", "Nacional"],
+            default=["São Paulo"],
+            key="escopo_editais_tavily",
+        )
+    with col_f_ed2:
+        palavra_chave = st.text_input(
+            "Filtrar por palavra-chave, agência ou tema (opcional):",
+            placeholder="Ex: PIPE, BEPE, IA, CERN, Software Livre, MCTI...",
+            key="palavra_chave_editais_tavily",
+        )
+    with col_f_ed3:
+        if st.button("🔄 Atualizar agora", use_container_width=True, key="btn_atualizar_tavily"):
+            buscar_editais_atualizados.clear()
+            st.rerun()
+
+    st.markdown("---")
+
+    if not escopo_selecionado:
+        st.warning("Selecione pelo menos uma abrangência para consultar as oportunidades.")
+    else:
+        dfs = []
+        ultima_atualizacao = ""
+        chave_ausente = False
+
+        with st.spinner("Extraindo chamadas vigentes e verificando prazos de inscrição..."):
+            for escopo in escopo_selecionado:
+                try:
+                    df_temp, ultima_atualizacao = buscar_editais_atualizados(escopo, palavra_chave)
+                    if df_temp is None:
+                        chave_ausente = True
+                        break
+                    dfs.append(df_temp)
+                except Exception as e:
+                    st.error(f"Erro ao consultar oportunidades ({escopo}): {e}")
+
+        if chave_ausente:
+            st.warning("⚠️ Chave `TAVILY_API_KEY` não configurada. Adicione `TAVILY_API_KEY = \"sua_chave\"` em `.streamlit/secrets.toml` (ou nas variáveis de ambiente).")
+        else:
+            df_final = pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
+
+            if ultima_atualizacao:
+                st.caption(f"Sincronizado em **{ultima_atualizacao}** · Exibindo **{len(df_final)}** chamadas com inscrições abertas em **{hoje_fmt}**")
+
+            if df_final.empty:
+                st.info("Nenhum edital com prazo aberto encontrado para os filtros selecionados.")
+            else:
+                for _, row in df_final.iterrows():
+                    titulo_esc = html.escape(str(row["Título"]))
+                    chamada_esc = html.escape(str(row["Chamada"]))
+                    prazo_esc = html.escape(str(row["Prazo"]))
+                    desc_esc = html.escape(str(row["Descrição"]))
+                    apoio_esc = html.escape(str(row["Apoio"]))
+                    escopo_esc = html.escape(str(row["Escopo"]))
+                    link_esc = html.escape(str(row["Link Oficial"]), quote=True)
+
+                    st.markdown(
+                        f'<div class="verbete-card">'
+                        f'<div class="verbete-header">'
+                        f'<div class="verbete-title">{titulo_esc}</div>'
+                        f'<span class="verbete-badge-letra">{chamada_esc} · {escopo_esc}</span>'
+                        f'</div>'
+                        f'<div style="font-size:12.5px; font-weight:700; color:#b45309; background-color:#fef3c7; '
+                        f'border:1px solid #fcd34d; display:inline-block; padding:3px 10px; border-radius:6px; margin-bottom:9px;">'
+                        f'📅 {prazo_esc}'
+                        f'</div>'
+                        f'<div class="verbete-definicao">{desc_esc}</div>'
+                        f'<div class="verbete-referencia" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">'
+                        f'<span><strong>Apoio:</strong> {apoio_esc}</span>'
+                        f'<a href="{link_esc}" target="_blank" rel="noopener noreferrer" '
+                        f'style="color:#005f73; font-weight:700; text-decoration:underline;">Acessar chamada oficial ➔</a>'
+                        f'</div>'
+                        f'</div>',
+                        unsafe_allow_html=True,
+                    )
+
+# ----------------------------------------------------
+# RODAPÉ
+# ----------------------------------------------------
+st.markdown("---")
+f1, f2 = st.columns([1, 1])
+f1.caption("Fontes: Mapeamento do Sistema Paulista de Ambientes de Inovação (SPAI).")
+f2.caption(f"Última verificação: {datetime.now(FUSO_BRASILIA).strftime('%d/%m/%Y %H:%M')}")
