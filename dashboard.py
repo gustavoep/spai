@@ -93,6 +93,538 @@ def eh_credenciado_fapesp(nome_ambiente):
         return True
     return any(sig in chave for sig in ASSINATURAS_FAPESP)
 
+# ====================================================
+# BASE DE DADOS E EXTRAÇÃO DOS CCDs / FAPESP (ccd.fapesp.br)
+# ====================================================
+CATEGORIAS_OFICIAIS_CCD = [
+    "Agricultura, Alimentação e Bioeconomia",
+    "Saúde e Bem-Estar",
+    "Energia, Clima e Sustentabilidade",
+    "Infraestrutura, Mobilidade e Cidades",
+    "Tecnologia, IA e Transformação Digital",
+    "Educação, Inclusão e Políticas Públicas",
+    "Indústria, Materiais e Economia Circular",
+]
+
+def classificar_categoria_oficial_ccd(titulo: str, descricao: str = "", parceiros: str = "") -> str:
+    txt = normalizar_texto(f"{titulo} {descricao} {parceiros}")
+    if any(k in txt for k in ["agricult", "agro", "cacau", "aquicult", "pesca", "alimento", "sanidade animal", "apicol", "fertiliz", "bioinsumo", "praga", "controle biologico", "seme", "soja", "cana", "citros"]):
+        return "Agricultura, Alimentação e Bioeconomia"
+    if any(k in txt for k in ["saude", "zoonos", "doenca", "epidemi", "clinica", "medic", "sus", "drogas", "hidrossanitaria", "hospital", "vacina", "soro"]):
+        return "Saúde e Bem-Estar"
+    if any(k in txt for k in ["energia", "clima", "climatic", "descarboniz", "co2", "beccs", "florest", "restauracao ecologica", "biodivers", "ambient", "hidrovia", "orla", "agua"]):
+        return "Energia, Clima e Sustentabilidade"
+    if any(k in txt for k in ["rodovi", "pavimento", "construcao civil", "resiliencia urbana", "mobilidade", "transporte", "cidade", "habitac", "urban"]):
+        return "Infraestrutura, Mobilidade e Cidades"
+    if any(k in txt for k in ["educa", "inclus", "acessibilidade", "autista", "espectro autista", "paralimp", "equidade", "matematica", "aprendizagem", "escola"]):
+        return "Educação, Inclusão e Políticas Públicas"
+    if any(k in txt for k in ["inteligencia artificial", "dados", "interoperabilidade", "computacional", "digital", "prodesp", "gestao publica", "ciber"]):
+        return "Tecnologia, IA e Transformação Digital"
+    if any(k in txt for k in ["industr", "manufatura", "materiais", "biopolimer", "metrolog", "rejeito", "mineral", "circular", "residuo"]):
+        return "Indústria, Materiais e Economia Circular"
+    return "Tecnologia, IA e Transformação Digital"
+
+# Mapeamento geográfico das Instituições-Sede oficiais dos CCDs (endereço institucional)
+SEDES_INSTITUICOES_CCD = [
+    (["embrapa agricultura digital", "embrapa informatica"], {
+        "municipio": "Campinas",
+        "endereco": "Av. Dr. André Tosello, 209 - Cidade Universitária, Campinas - SP",
+        "lat": -22.81480,
+        "lon": -47.06635,
+    }),
+    (["esalq", "luiz de queiroz"], {
+        "municipio": "Piracicaba",
+        "endereco": "Av. Pádua Dias, 11 - Agronomia, Piracicaba - SP",
+        "lat": -22.70785,
+        "lon": -47.63055,
+    }),
+    (["instituto biologico"], {
+        "municipio": "São Paulo",
+        "endereco": "Av. Conselheiro Rodrigues Alves, 1252 - Vila Mariana, São Paulo - SP",
+        "lat": -23.58685,
+        "lon": -46.65245,
+    }),
+    (["instituto agronomico", "iac"], {
+        "municipio": "Campinas",
+        "endereco": "Av. Barão de Itapura, 1481 - Guanabara, Campinas - SP",
+        "lat": -22.89390,
+        "lon": -47.06310,
+    }),
+    (["instituto de pesca"], {
+        "municipio": "Santos",
+        "endereco": "Av. Bartolomeu de Gusmão, 192 - Ponta da Praia, Santos - SP",
+        "lat": -23.98850,
+        "lon": -46.30680,
+    }),
+    (["instituto de tecnologia de alimentos", "ital"], {
+        "municipio": "Campinas",
+        "endereco": "Av. Brasil, 2880 - Jardim Chapadão, Campinas - SP",
+        "lat": -22.88865,
+        "lon": -47.08125,
+    }),
+    (["instituto de zootecnia"], {
+        "municipio": "Nova Odessa",
+        "endereco": "Rua Heitor Penteado, 56 - Centro, Nova Odessa - SP",
+        "lat": -22.77850,
+        "lon": -47.29580,
+    }),
+    (["instituto de pesquisas tecnologicas", "ipt"], {
+        "municipio": "São Paulo",
+        "endereco": "Av. Prof. Almeida Prado, 532 - Butantã, São Paulo - SP",
+        "lat": -23.55675,
+        "lon": -46.73625,
+    }),
+    (["instituto butantan", "butantan"], {
+        "municipio": "São Paulo",
+        "endereco": "Av. Vital Brasil, 1500 - Butantã, São Paulo - SP",
+        "lat": -23.56755,
+        "lon": -46.71865,
+    }),
+    (["instituto adolfo lutz"], {
+        "municipio": "São Paulo",
+        "endereco": "Av. Dr. Arnaldo, 355 - Cerqueira César, São Paulo - SP",
+        "lat": -23.55580,
+        "lon": -46.67050,
+    }),
+    (["instituto de saude"], {
+        "municipio": "São Paulo",
+        "endereco": "Rua Santo Antônio, 590 - Bela Vista, São Paulo - SP",
+        "lat": -23.55290,
+        "lon": -46.64380,
+    }),
+    (["instituto florestal", "instituto de pesquisas ambientais", "ipa"], {
+        "municipio": "São Paulo",
+        "endereco": "Rua do Horto, 931 - Horto Florestal, São Paulo - SP",
+        "lat": -23.45890,
+        "lon": -46.63450,
+    }),
+    (["fau", "arquitetura urbanismo"], {
+        "municipio": "São Paulo",
+        "endereco": "Rua do Lago, 876 - Cidade Universitária, São Paulo - SP",
+        "lat": -23.55980,
+        "lon": -46.72940,
+    }),
+    (["each", "artes ciencias humanas"], {
+        "municipio": "São Paulo",
+        "endereco": "Rua Arlindo Béttio, 1000 - Ermelino Matarazzo, São Paulo - SP",
+        "lat": -23.48240,
+        "lon": -46.50080,
+    }),
+    (["fflch", "filosofia letras"], {
+        "municipio": "São Paulo",
+        "endereco": "Av. Prof. Luciano Gualberto, 403 - Cidade Universitária, São Paulo - SP",
+        "lat": -23.56080,
+        "lon": -46.72590,
+    }),
+    (["poli", "escola politecnica"], {
+        "municipio": "São Paulo",
+        "endereco": "Av. Prof. Luciano Gualberto, Trav. 3, 380 - Cidade Universitária, São Paulo - SP",
+        "lat": -23.55620,
+        "lon": -46.73150,
+    }),
+    (["ime", "matematica estatistica"], {
+        "municipio": "São Paulo",
+        "endereco": "Rua do Matão, 1010 - Cidade Universitária, São Paulo - SP",
+        "lat": -23.55910,
+        "lon": -46.73190,
+    }),
+    (["icmc", "instituto de ciencias matematicas e de computacao"], {
+        "municipio": "São Carlos",
+        "endereco": "Av. Trabalhador São-carlense, 400 - Centro, São Carlos - SP",
+        "lat": -22.00680,
+        "lon": -47.89490,
+    }),
+    (["iqsc", "instituto de quimica de sao carlos"], {
+        "municipio": "São Carlos",
+        "endereco": "Av. Trabalhador São-carlense, 400 - Parque Arnold Schimidt, São Carlos - SP",
+        "lat": -22.00490,
+        "lon": -47.89750,
+    }),
+    (["fmrp", "faculdade de medicina de ribeirao preto"], {
+        "municipio": "Ribeirão Preto",
+        "endereco": "Av. Bandeirantes, 3900 - Monte Alegre, Ribeirão Preto - SP",
+        "lat": -21.16380,
+        "lon": -47.85050,
+    }),
+    (["fsp", "faculdade de saude publica"], {
+        "municipio": "São Paulo",
+        "endereco": "Av. Dr. Arnaldo, 715 - Cerqueira César, São Paulo - SP",
+        "lat": -23.55420,
+        "lon": -46.67320,
+    }),
+    (["fmusp", "faculdade de medicina/usp", "hospital das clinicas"], {
+        "municipio": "São Paulo",
+        "endereco": "Av. Dr. Arnaldo, 455 - Cerqueira César, São Paulo - SP",
+        "lat": -23.55530,
+        "lon": -46.67180,
+    }),
+    (["usp"], {
+        "municipio": "São Paulo",
+        "endereco": "Rua da Reitoria, 374 - Cidade Universitária, São Paulo - SP",
+        "lat": -23.55870,
+        "lon": -46.72780,
+    }),
+    (["unicamp", "nipe", "nucleo interdisciplinar planejamento energetico", "feagri", "fecfau", "fcm"], {
+        "municipio": "Campinas",
+        "endereco": "Cidade Universitária Zeferino Vaz - Barão Geraldo, Campinas - SP",
+        "lat": -22.81720,
+        "lon": -47.06950,
+    }),
+    (["unesp", "botucatu"], {
+        "municipio": "Botucatu",
+        "endereco": "Av. Prof. Mário Rubens Guimarães Montenegro, s/n - Rubião Jr., Botucatu - SP",
+        "lat": -22.88890,
+        "lon": -48.49650,
+    }),
+    (["ufscar"], {
+        "municipio": "São Carlos",
+        "endereco": "Rod. Washington Luís, km 235 - Monjolinho, São Carlos - SP",
+        "lat": -21.98350,
+        "lon": -47.88120,
+    }),
+    (["unifesp"], {
+        "municipio": "São Paulo",
+        "endereco": "Rua Sena Madureira, 1500 - Vila Clementino, São Paulo - SP",
+        "lat": -23.59780,
+        "lon": -46.64390,
+    }),
+    (["ccb", "centro ceramico do brasil"], {
+        "municipio": "Santa Gertrudes",
+        "endereco": "Rua Santa Gertrudes, 250 - Jardim Luciana, Santa Gertrudes - SP",
+        "lat": -22.45690,
+        "lon": -47.53030,
+    }),
+]
+
+def resolver_sede_ccd(instituicao_sede: str, titulo: str = ""):
+    texto_busca = normalizar_texto(f"{instituicao_sede} {titulo}")
+    for palavras, info in SEDES_INSTITUICOES_CCD:
+        if any(p in texto_busca for p in palavras):
+            return info.copy()
+    return {
+        "municipio": "São Paulo",
+        "endereco": "Rua Pio XI, 1500 - Alto da Lapa, São Paulo - SP (Coordenação FAPESP)",
+        "lat": -23.53220,
+        "lon": -46.71280,
+    }
+
+# Catálogo base extraído do portal oficial https://ccd.fapesp.br/ (garante disponibilidade imediata mesmo sem API)
+CATALOGO_BASE_CCDS_FAPESP = [
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento em Agricultura Digital (CCD-AD / SemeAr Digital)",
+        "categoria": "Agricultura, Alimentação e Bioeconomia",
+        "instituicao_sede": "Embrapa Agricultura Digital",
+        "parceiros_publicos": "Secretaria de Agricultura e Abastecimento do Estado de São Paulo (SAA-SP), Ministério da Agricultura e Pecuária (MAPA)",
+        "responsavel": "Silvia Maria Fonseca Silveira Massruhá",
+        "processo": "2022/09319-9",
+        "resumo": "Integração de tecnologias digitais nos processos produtivos rurais e implantação de Distritos Agrotecnológicos (DATs) para pequenos e médios produtores.",
+        "link": "https://ccd.fapesp.br/semear",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento de Soluções para os Resíduos Pós-Consumo: Embalagens e Produtos (CCD-Circula)",
+        "categoria": "Indústria, Materiais e Economia Circular",
+        "instituicao_sede": "Instituto de Tecnologia de Alimentos (ITAL / SAA-SP)",
+        "parceiros_publicos": "Secretaria de Meio Ambiente, Infraestrutura e Logística (SEMIL), Secretaria de Agricultura e Abastecimento (SAA-SP)",
+        "responsavel": "Claire Isabel Grígoli de Luca Sarantópoulos",
+        "processo": "2021/11967-6",
+        "resumo": "Desenvolvimento de tecnologias, metrologia e modelos de economia circular para reciclagem, biopolímeros e gestão de resíduos pós-consumo.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento em Saúde Única e Emergências Sanitárias (CCD-OneHealth)",
+        "categoria": "Saúde e Bem-Estar",
+        "instituicao_sede": "Instituto Biológico (IB / SAA-SP)",
+        "parceiros_publicos": "Secretaria de Agricultura e Abastecimento (SAA-SP), Secretaria de Estado da Saúde (SES-SP)",
+        "responsavel": "Ana Eugênia de Carvalho Campos",
+        "processo": "2021/11971-3",
+        "resumo": "Pesquisa aplicada em sanidade animal e apícola, controle de zoonoses, diagnóstico imunológico/molecular e assessoria sanitária.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento: Pescado para a Saúde",
+        "categoria": "Agricultura, Alimentação e Bioeconomia",
+        "instituicao_sede": "Instituto de Pesca (IP / SAA-SP)",
+        "parceiros_publicos": "Secretaria de Agricultura e Abastecimento (SAA-SP), Secretaria de Estado da Saúde (SES-SP)",
+        "responsavel": "Cristiane Rodrigues Pinheiro Neiva",
+        "processo": "2021/11969-9",
+        "resumo": "Avaliação nutricional, segurança alimentar e fortalecimento da cadeia produtiva do pescado para promoção da saúde pública no Estado de São Paulo.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento em Agricultura Sustentável e Controle Biológico (CCD-BioControl)",
+        "categoria": "Agricultura, Alimentação e Bioeconomia",
+        "instituicao_sede": "Escola Superior de Agricultura Luiz de Queiroz (ESALQ/USP)",
+        "parceiros_publicos": "Secretaria de Agricultura e Abastecimento do Estado de São Paulo (SAA-SP)",
+        "responsavel": "José Roberto Postali Parra",
+        "processo": "2021/11968-2",
+        "resumo": "Novas estratégias de manejo integrado com agentes de controle biológico em citros, cana-de-açúcar, café e hortaliças, reduzindo impactos ambientais.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento em Soluções Baseadas na Natureza e Serviços Ecossistêmicos (CCD-SBN / Biota Síntese)",
+        "categoria": "Energia, Clima e Sustentabilidade",
+        "instituicao_sede": "Instituto de Biociências da Universidade de São Paulo (IB/USP)",
+        "parceiros_publicos": "Secretaria de Meio Ambiente, Infraestrutura e Logística (SEMIL), Secretaria de Estado da Saúde (SES-SP)",
+        "responsavel": "Jean Paul Walter Metzger",
+        "processo": "2021/11970-7",
+        "resumo": "Restauração ecológica em áreas periurbanas, agricultura sustentável, controle de zoonoses e prevenção de doenças crônicas nas cidades.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento de Tecnologias para Economia Circular e Bioeconomia (CCD-SB100)",
+        "categoria": "Agricultura, Alimentação e Bioeconomia",
+        "instituicao_sede": "Instituto Agronômico de Campinas (IAC / SAA-SP)",
+        "parceiros_publicos": "Secretaria de Agricultura e Abastecimento do Estado de São Paulo (SAA-SP)",
+        "responsavel": "Heitor Cantarella",
+        "processo": "2022/09320-7",
+        "resumo": "Plataforma digital e índices de decisão multicritério para aumentar a eficiência no uso de fertilizantes e bioinsumos na agropecuária paulista.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento de Biofármacos e Soros Hiperimunes (CCD-BioFármacos)",
+        "categoria": "Saúde e Bem-Estar",
+        "instituicao_sede": "Centro de Estudos de Venenos e Animais Peçonhentos (CEVAP / UNESP Botucatu)",
+        "parceiros_publicos": "Secretaria de Estado da Saúde (SES-SP), Ministério da Saúde",
+        "responsavel": "Rui Seabra Ferreira Júnior",
+        "processo": "2021/11965-3",
+        "resumo": "Desenvolvimento clínico e produção de biofármacos nacionais inovadores, como o soro antiapílico e selante de fibrina heterólogo.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento em Políticas Públicas de Saúde (CCD-SES)",
+        "categoria": "Saúde e Bem-Estar",
+        "instituicao_sede": "Instituto de Saúde (IS / SES-SP)",
+        "parceiros_publicos": "Secretaria de Estado da Saúde de São Paulo (SES-SP)",
+        "responsavel": "Tereza Setsuko Toma",
+        "processo": "2021/11966-0",
+        "resumo": "Síntese de evidências científicas e avaliação de tecnologias em saúde para apoiar decisões de gestão no SUS paulista.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento em Dados para Gestão Pública (CCDEP)",
+        "categoria": "Tecnologia, IA e Transformação Digital",
+        "instituicao_sede": "Fundação Sistema Estadual de Análise de Dados (SEADE) / USP",
+        "parceiros_publicos": "Secretaria de Gestão e Governo Digital (SGGD), Companhia de Processamento de Dados do Estado de São Paulo (PRODESP)",
+        "responsavel": "Coordenação CCDEP / FAPESP",
+        "processo": "Chamada CCD",
+        "resumo": "Incorporação de inteligência artificial, interoperabilidade e metodologias computacionais avançadas para produção de estatísticas e dados públicos.",
+        "link": "https://ccd.fapesp.br/",
+    },
+    {
+        "titulo": "CCD Hidrovias Urbanas: Redes Hidroviárias e Orlas Fluviais frente às Mudanças Climáticas",
+        "categoria": "Energia, Clima e Sustentabilidade",
+        "instituicao_sede": "Faculdade de Arquitetura e Urbanismo da USP (FAU/USP)",
+        "parceiros_publicos": "Secretaria de Meio Ambiente, Infraestrutura e Logística (SEMIL), SP Urbanismo",
+        "responsavel": "Alexandre Carlos Penha Delijaicov",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Planejamento de redes hidroviárias e requalificação de orlas fluviais urbanas no Estado de São Paulo para adaptação climática e mobilidade.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento: Cenas Abertas de Uso de Drogas",
+        "categoria": "Saúde e Bem-Estar",
+        "instituicao_sede": "Faculdade de Filosofia, Letras e Ciências Humanas da USP (FFLCH/USP)",
+        "parceiros_publicos": "Secretaria de Estado da Saúde (SES-SP), Procuradoria Geral do Estado de São Paulo (PGE)",
+        "responsavel": "Amancio Jorge Silva Nunes de Oliveira",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Pesquisa interdisciplinar aplicada para subsidiar políticas públicas integradas de atenção, cuidado e reinserção social em cenas abertas de uso.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Pesquisa em Resiliência Urbana e Sustentabilidade (Reaproveitamento de RCC e Rejeitos Minerais)",
+        "categoria": "Infraestrutura, Mobilidade e Cidades",
+        "instituicao_sede": "Centro Cerâmico do Brasil (CCB)",
+        "parceiros_publicos": "Secretaria de Meio Ambiente, Infraestrutura e Logística (SEMIL)",
+        "responsavel": "Ana Paula Margarido Menegazzo",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Mitigação dos impactos ambientais da construção civil por meio do reaproveitamento de resíduos de construção e demolição (RCC) e rejeitos minerais.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento de Tecnologias para Captura e Armazenamento de CO2 da Indústria Sucroenergética (CCD em BECCS)",
+        "categoria": "Energia, Clima e Sustentabilidade",
+        "instituicao_sede": "Escola Politécnica da Universidade de São Paulo (POLI/USP)",
+        "parceiros_publicos": "Secretaria de Agricultura e Abastecimento (SAA-SP), Secretaria de Meio Ambiente, Infraestrutura e Logística (SEMIL)",
+        "responsavel": "Bruno Souza Carmo",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Desenvolvimento de rotas tecnológicas de bioenergia com captura e armazenamento de carbono (BECCS) no setor sucroenergético paulista.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Inclusão e Acessibilidade por meio da Tecnologia (CIATec) — IA para Educação Inclusiva e TEA",
+        "categoria": "Educação, Inclusão e Políticas Públicas",
+        "instituicao_sede": "Escola de Artes, Ciências e Humanidades da USP (EACH/USP)",
+        "parceiros_publicos": "Secretaria da Educação do Estado de São Paulo (SEDUC), Secretaria dos Direitos da Pessoa com Deficiência (SEDPcD)",
+        "responsavel": "Carlos Bandeira de Mello Monteiro",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Plataforma aberta de jogos adaptativos com inteligência artificial para aprendizagem personalizada de estudantes com Transtorno do Espectro Autista.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento em Saúde Hidrossanitária e Qualidade de Vida (CCD-SHQV)",
+        "categoria": "Saúde e Bem-Estar",
+        "instituicao_sede": "Instituto de Química de São Carlos da USP (IQSC/USP)",
+        "parceiros_publicos": "Secretaria de Estado da Saúde (SES-SP), Procuradoria Geral do Estado (PGE)",
+        "responsavel": "Emanuel Carrilho",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Monitoramento ambiental, diagnóstico rápido de contaminantes e soluções hidrossanitárias para promoção da saúde pública.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento da Aquicultura Integrada para a Produção de Alimentos (CCD-AQUAINTEGRA)",
+        "categoria": "Agricultura, Alimentação e Bioeconomia",
+        "instituicao_sede": "Instituto de Pesca (IP / SAA-SP)",
+        "parceiros_publicos": "Secretaria de Agricultura e Abastecimento do Estado de São Paulo (SAA-SP)",
+        "responsavel": "Fabiana Garcia Scaloppi",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Sistemas produtivos de aquicultura sustentável e integrada para incremento da segurança alimentar e competitividade da piscicultura paulista.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "CCD Sustentabilidade e Inovação em Infraestrutura Rodoviária — Reciclagem de Pavimentos como Pilar da Descarbonização",
+        "categoria": "Infraestrutura, Mobilidade e Cidades",
+        "instituicao_sede": "Escola Politécnica da Universidade de São Paulo (POLI/USP)",
+        "parceiros_publicos": "Secretaria de Meio Ambiente, Infraestrutura e Logística (SEMIL), ARTESP / DER-SP",
+        "responsavel": "Kamilla Vasconcelos Savasini",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Tecnologias de reciclagem asfáltica e materiais de baixo carbono para modernização e descarbonização da malha rodoviária paulista.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Pesquisa e Inovação em Equidade, Educação Física Inclusiva e Esporte Paralímpico",
+        "categoria": "Educação, Inclusão e Políticas Públicas",
+        "instituicao_sede": "Faculdade de Filosofia, Letras e Ciências Humanas da USP (FFLCH/USP)",
+        "parceiros_publicos": "Secretaria Estadual dos Direitos da Pessoa com Deficiência de São Paulo (SEDPcD)",
+        "responsavel": "Coordenação CCD 2024 / USP",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Desenvolvimento de metodologias inclusivas, tecnologia assistiva e políticas públicas voltadas ao paradesporto e equidade.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento: Inteligência Artificial para Matemática e Aprendizagem Inovadora (CCD-IAMAI)",
+        "categoria": "Educação, Inclusão e Políticas Públicas",
+        "instituicao_sede": "Instituto de Matemática e Estatística da USP (IME/USP)",
+        "parceiros_publicos": "Companhia de Processamento de Dados do Estado de São Paulo (PRODESP), Secretaria da Educação (SEDUC)",
+        "responsavel": "Roberto Marcondes Cesar Junior",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Ferramentas de inteligência artificial para apoio ao ensino-aprendizagem de matemática e redução de defasagens educacionais na rede pública.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Centro de Ciência para o Desenvolvimento de Inteligência Artificial na Educação Básica (CCD-IAEdu)",
+        "categoria": "Educação, Inclusão e Políticas Públicas",
+        "instituicao_sede": "Instituto de Ciências Matemáticas e de Computação da USP (ICMC/USP)",
+        "parceiros_publicos": "Secretaria da Educação do Estado de São Paulo (SEDUC)",
+        "responsavel": "Seiji Isotani",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Soluções baseadas em inteligência artificial ética e centrada no ser humano para apoiar professores e estudantes da educação básica.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+    {
+        "titulo": "Cacau 360° — Soluções Inovadoras para o Desenvolvimento Sustentável da Cadeia Produtiva do Cacau em São Paulo",
+        "categoria": "Agricultura, Alimentação e Bioeconomia",
+        "instituicao_sede": "Núcleo Interdisciplinar de Planejamento Energético da UNICAMP (NIPE/UNICAMP)",
+        "parceiros_publicos": "Secretaria de Agricultura e Abastecimento (SAA-SP), Secretaria de Meio Ambiente, Infraestrutura e Logística (SEMIL)",
+        "responsavel": "Coordenação Cacau 360° / UNICAMP",
+        "processo": "Chamada CCD 2024",
+        "resumo": "Sistemas produtivos de cacau em áreas não tradicionais, processos fermentativos e bioprocessos para aproveitamento integral do fruto.",
+        "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+    },
+]
+
+def _parsear_ccds_markdown(markdown_bruto: str):
+    if not markdown_bruto:
+        return []
+    registros = []
+    blocos = re.split(r"(?=Título\s*:)", markdown_bruto)
+    for bloco in blocos:
+        if "Título:" not in bloco:
+            continue
+        m_tit = re.search(r"Título\s*:\s*(.+)", bloco)
+        m_resp = re.search(r"Responsável\s*:\s*(.+)", bloco)
+        m_sede = re.search(r"Instituição-Sede\s*:\s*(.+)", bloco)
+        m_parc = re.search(r"Instituição\(ões\)\s*Pública\(s\)\s*Parceira\(s\)\s*:\s*(.+)", bloco)
+
+        titulo = m_tit.group(1).strip() if m_tit else ""
+        if not titulo or len(titulo) < 8:
+            continue
+        responsavel = m_resp.group(1).strip() if m_resp else "Consultar portal FAPESP"
+        sede = m_sede.group(1).strip() if m_sede else "Instituição Paulista"
+        parceiros = m_parc.group(1).strip() if m_parc else "Órgãos Públicos Parceiros"
+        cat = classificar_categoria_oficial_ccd(titulo, parceiros=parceiros)
+
+        registros.append({
+            "titulo": titulo,
+            "categoria": cat,
+            "instituicao_sede": sede,
+            "parceiros_publicos": parceiros,
+            "responsavel": responsavel,
+            "processo": "Chamada CCD / FAPESP",
+            "resumo": f"Centro de Ciência para o Desenvolvimento sediado em {sede}, em parceria com {parceiros}.",
+            "link": "https://ccd.fapesp.br/chamada-2024-resultado",
+        })
+    return registros
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def carregar_ccds_fapesp():
+    agora_br = datetime.now(FUSO_BRASILIA).strftime("%d/%m/%Y às %H:%M")
+    itens_map = {}
+
+    for item in CATALOGO_BASE_CCDS_FAPESP:
+        chave = _normalizar_chave_fapesp(item["titulo"])[:55]
+        itens_map[chave] = item.copy()
+
+    fonte_origem = "Portal Oficial CCD/FAPESP (ccd.fapesp.br)"
+    try:
+        api_key = st.secrets.get("TAVILY_API_KEY", os.environ.get("TAVILY_API_KEY", ""))
+    except Exception:
+        api_key = os.environ.get("TAVILY_API_KEY", "")
+
+    if api_key and api_key != "SUA_CHAVE_TAVILY_AQUI":
+        try:
+            client = TavilyClient(api_key=api_key)
+            extracao = client.extract(urls=["https://ccd.fapesp.br/", "https://ccd.fapesp.br/chamada-2024-resultado"])
+            for res in extracao.get("results", []):
+                extraidos = _parsear_ccds_markdown(res.get("raw_content", ""))
+                for item_ext in extraidos:
+                    chave = _normalizar_chave_fapesp(item_ext["titulo"])[:55]
+                    if chave not in itens_map:
+                        itens_map[chave] = item_ext
+                    else:
+                        if item_ext["instituicao_sede"] and "Paulista" not in item_ext["instituicao_sede"]:
+                            itens_map[chave]["instituicao_sede"] = item_ext["instituicao_sede"]
+                        if item_ext["parceiros_publicos"] and "Parceiros" not in item_ext["parceiros_publicos"]:
+                            itens_map[chave]["parceiros_publicos"] = item_ext["parceiros_publicos"]
+                        if item_ext["responsavel"] and "Consultar" not in item_ext["responsavel"]:
+                            itens_map[chave]["responsavel"] = item_ext["responsavel"]
+            fonte_origem = "Sincronizado ao vivo com https://ccd.fapesp.br/"
+        except Exception:
+            pass
+
+    linhas = []
+    for idx, item in enumerate(itens_map.values(), start=1):
+        sede_geo = resolver_sede_ccd(item["instituicao_sede"], item["titulo"])
+        linhas.append({
+            "ID": idx,
+            "Título": item["titulo"],
+            "Categoria": item["categoria"],
+            "Instituição-Sede": item["instituicao_sede"],
+            "Município": sede_geo["municipio"],
+            "Endereço": sede_geo["endereco"],
+            "Parceiros Públicos": item["parceiros_publicos"],
+            "Responsável": item["responsavel"],
+            "Processo": item["processo"],
+            "Resumo": item["resumo"],
+            "Link": item["link"],
+            "Lat": sede_geo["lat"],
+            "Lon": sede_geo["lon"],
+        })
+
+    df_ccd = pd.DataFrame(linhas)
+    if not df_ccd.empty:
+        df_ccd = aplicar_dispersao_sobreposicao(df_ccd, raio_graus=0.0014)
+    return df_ccd, agora_br, fonte_origem
+
 # Higieniza artefatos de quebra de página do PDF nos textos dos verbetes
 def limpar_texto_verbete(txt):
     if not isinstance(txt, str):
@@ -1282,7 +1814,7 @@ st.markdown("""
     }
 
     /* ====================================================
-       LISTA INTERATIVA COMPACTA DE AMBIENTES (TODAS AS ABAS)
+       LISTA INTERATIVA COMPACTA DE AMBIENTES / CCDs
        ==================================================== */
     div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stVerticalBlock"] {
         gap: 7px !important;
@@ -2133,6 +2665,55 @@ def renderizar_drawer_detalhes(dados, state_key="ambiente_drawer_selecionado"):
     )
     st.markdown(html_drawer, unsafe_allow_html=True)
 
+# Renderiza o Painel Lateral (Drawer) específico dos CCDs / FAPESP
+def renderizar_drawer_ccd(dados_ccd, state_key="ccd_drawer_selecionado"):
+    titulo_esc = html.escape(str(dados_ccd["Título"]))
+    cat_esc = html.escape(str(dados_ccd["Categoria"]))
+    sede_esc = html.escape(str(dados_ccd["Instituição-Sede"]))
+    mun_esc = html.escape(str(dados_ccd["Município"]))
+    end_esc = html.escape(str(dados_ccd["Endereço"]))
+    parc_esc = html.escape(str(dados_ccd["Parceiros Públicos"]))
+    resp_esc = html.escape(str(dados_ccd["Responsável"]))
+    proc_esc = html.escape(str(dados_ccd["Processo"]))
+    resumo_esc = html.escape(str(dados_ccd["Resumo"]))
+    link_url = html.escape(str(dados_ccd["Link"]), quote=True)
+    maps_url = f"https://www.google.com/maps/search/?api=1&query={quote(dados_ccd['Instituição-Sede'] + ' ' + dados_ccd['Endereço'])}"
+
+    c_hdr, c_close = st.columns([5, 1])
+    with c_hdr:
+        st.markdown("<div style='font-size:12px; font-weight:800; color:#005f73; text-transform:uppercase; letter-spacing:0.6px; padding-top:4px;'>🔬 Ficha do CCD · FAPESP</div>", unsafe_allow_html=True)
+    with c_close:
+        if st.button("✕", key=f"fechar_drawer_ccd_{state_key}", help="Fechar painel de detalhes", use_container_width=True):
+            st.session_state[state_key] = None
+            st.rerun()
+
+    html_drawer = (
+        f'<div class="drawer-panel">'
+        f'<div class="drawer-badge-row">'
+        f'<span class="drawer-badge-dark">CCD #{dados_ccd["ID"]}</span>'
+        f'<span class="drawer-badge-fapesp">🔬 {proc_esc}</span>'
+        f'<span class="drawer-badge">{cat_esc}</span>'
+        f'</div>'
+        f'<div class="drawer-title">{titulo_esc}</div>'
+        f'<div class="drawer-section-lbl">🏛️ Instituição-Sede e Endereço</div>'
+        f'<div class="drawer-resolucao-box">'
+        f'<div class="drawer-resolucao-txt">{sede_esc}</div>'
+        f'<div class="drawer-subvalue">{end_esc} ({mun_esc} - SP)</div>'
+        f'</div>'
+        f'<div class="drawer-section-lbl">🤝 Órgão(s) Público(s) Parceiro(s)</div>'
+        f'<div class="drawer-value">{parc_esc}</div>'
+        f'<div class="drawer-section-lbl">👩‍🔬 Pesquisador(a) Responsável</div>'
+        f'<div class="drawer-value">{resp_esc}</div>'
+        f'<div class="drawer-section-lbl">📋 Escopo e Desafio Público</div>'
+        f'<div class="drawer-value">{resumo_esc}</div>'
+        f'<div class="drawer-actions">'
+        f'<a href="{link_url}" target="_blank" rel="noopener noreferrer" class="drawer-btn-primary">🌐 Portal CCD / FAPESP</a>'
+        f'<a href="{maps_url}" target="_blank" rel="noopener noreferrer" class="drawer-btn-secondary">📍 Ver Sede no Mapa</a>'
+        f'</div>'
+        f'</div>'
+    )
+    st.markdown(html_drawer, unsafe_allow_html=True)
+
 # Mapeamento mestre de dados do SPAI pelo Nome do Ambiente
 col_spai_id = df_spai.columns[0]
 col_spai_cat = df_spai.columns[1] if df_spai.shape[1] > 1 else None
@@ -2204,6 +2785,7 @@ ESTRUTURA_MENU_SIDEBAR = [
         "secao": "Apoio e Oportunidades",
         "itens": [
             {"id": "Dicionário de Inovação", "rotulo": "Dicionário de Inovação", "subitem": False},
+            {"id": "Centros de Ciência para o Desenvolvimento (CCDs/FAPESP)", "rotulo": "Centros de Ciência para o Desenvolvimento (CCDs/FAPESP)", "subitem": False},
             {"id": "Editais e Programas em Aberto", "rotulo": "Editais e Programas em Aberto **EM CONSTRUÇÃO**", "subitem": False},
         ],
     },
@@ -3314,113 +3896,45 @@ elif painel_selecionado == "Dicionário de Inovação":
                 )
 
 # ====================================================
-# PAINEL 5: EDITAIS E PROGRAMAS EM ABERTO
+# PAINEL 5: CENTROS DE CIÊNCIA PARA O DESENVOLVIMENTO (CCDs/FAPESP)
 # ====================================================
-elif painel_selecionado == "Editais e Programas em Aberto":
-    st.title("🚀 Radar de Editais e Programas em Aberto")
-    hoje_fmt = datetime.now(FUSO_BRASILIA).strftime("%d/%m/%Y")
-    st.caption(f"Chamadas públicas com inscrições abertas vigentes na data da consulta ({hoje_fmt})")
+elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAPESP)":
+    st.title("🔬 Centros de Ciência para o Desenvolvimento (CCDs/FAPESP)")
+    st.caption("Relação completa dos núcleos de pesquisa orientada a desafios públicos apoiados pela FAPESP no Estado de São Paulo")
 
-    st.markdown(
-        '<div class="placa-construcao-wrap">'
-        '<div class="placa-construcao-sinal">'
-        '<div class="placa-construcao-sinal-top">ATENÇÃO</div>'
-        '<div class="placa-construcao-sinal-bot">ÁREA EM<br>CONSTRUÇÃO</div>'
-        '</div>'
-        '<div>'
-        '<div class="placa-construcao-texto-titulo">Módulo em Desenvolvimento e Homologação</div>'
-        '<div class="placa-construcao-texto-desc">'
-        'O Radar automatizado de Editais e Programas em Aberto está passando por ajustes de integração e validação de fontes oficiais. '
-        'Algumas chamadas podem estar incompletas ou em atualização.'
-        '</div>'
-        '</div>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
+    st.markdown("""
+    <div class="concept-card">
+        <div class="concept-title">🤝 Conexão Estratégica: CCDs/FAPESP &amp; SPAI</div>
+        <div class="concept-text">
+            Enquanto os <b>Centros de Ciência para o Desenvolvimento (CCDs/FAPESP)</b> financiam pesquisas aplicadas em colaboração com órgãos governamentais para resolver grandes desafios públicos, 
+            o <b>Sistema Paulista de Ambientes de Inovação (SPAI)</b> articula e fortalece a infraestrutura física e institucional onde a inovação, a transferência de tecnologia e os novos negócios acontecem.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    col_f_ed1, col_f_ed2, col_f_ed3 = st.columns([2, 2.5, 1.3], vertical_alignment="bottom")
-    with col_f_ed1:
-        escopo_selecionado = st.multiselect(
-            "Abrangência:",
-            options=["São Paulo", "Nacional"],
-            default=["São Paulo"],
-            key="escopo_editais_tavily",
-        )
-    with col_f_ed2:
-        palavra_chave = st.text_input(
-            "Filtrar por palavra-chave, agência ou tema (opcional):",
-            placeholder="Ex: PIPE, BEPE, IA, CERN, Software Livre, MCTI...",
-            key="palavra_chave_editais_tavily",
-        )
-    with col_f_ed3:
-        if st.button("🔄 Atualizar agora", use_container_width=True, key="btn_atualizar_tavily"):
-            buscar_editais_atualizados.clear()
-            st.rerun()
+    with st.spinner("Carregando relação dos Centros de Ciência para o Desenvolvimento (ccd.fapesp.br)..."):
+        df_ccds, atualizado_ccd, fonte_ccd = carregar_ccds_fapesp()
 
-    st.markdown("---")
+    total_ccds = len(df_ccds)
+    total_cats_ccd = df_ccds["Categoria"].nunique() if not df_ccds.empty else 0
+    total_sedes_ccd = df_ccds["Instituição-Sede"].nunique() if not df_ccds.empty else 0
+    total_muns_ccd = df_ccds["Município"].nunique() if not df_ccds.empty else 0
 
-    if not escopo_selecionado:
-        st.warning("Selecione pelo menos uma abrangência para consultar as oportunidades.")
-    else:
-        dfs = []
-        ultima_atualizacao = ""
-        chave_ausente = False
+    c1, c2, c3, c4 = st.columns(4)
+    c1.markdown(f'<div class="metric-card"><div class="metric-val">{total_ccds}</div><div class="metric-lbl">CCDs Mapeados</div></div>', unsafe_allow_html=True)
+    c2.markdown(f'<div class="metric-card"><div class="metric-val">{total_cats_ccd}</div><div class="metric-lbl">Áreas Temáticas FAPESP</div></div>', unsafe_allow_html=True)
+    c3.markdown(f'<div class="metric-card"><div class="metric-val">{total_sedes_ccd}</div><div class="metric-lbl">Instituições-Sede</div></div>', unsafe_allow_html=True)
+    c4.markdown(f'<div class="metric-card"><div class="metric-val">{total_muns_ccd}</div><div class="metric-lbl">Municípios Sede</div></div>', unsafe_allow_html=True)
 
-        with st.spinner("Extraindo chamadas vigentes e verificando prazos de inscrição..."):
-            for escopo in escopo_selecionado:
-                try:
-                    df_temp, ultima_atualizacao = buscar_editais_atualizados(escopo, palavra_chave)
-                    if df_temp is None:
-                        chave_ausente = True
-                        break
-                    dfs.append(df_temp)
-                except Exception as e:
-                    st.error(f"Erro ao consultar oportunidades ({escopo}): {e}")
+    st.markdown("<hr style='margin: 16px 0 14px 0; border-color: #e2e8f0;'>", unsafe_allow_html=True)
 
-        if chave_ausente:
-            st.warning("⚠️ Chave `TAVILY_API_KEY` não configurada. Adicione `TAVILY_API_KEY = \"sua_chave\"` em `.streamlit/secrets.toml` (ou nas variáveis de ambiente).")
-        else:
-            df_final = pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
-
-            if ultima_atualizacao:
-                st.caption(f"Sincronizado em **{ultima_atualizacao}** · Exibindo **{len(df_final)}** chamadas com inscrições abertas em **{hoje_fmt}**")
-
-            if df_final.empty:
-                st.info("Nenhum edital com prazo aberto encontrado para os filtros selecionados.")
-            else:
-                for _, row in df_final.iterrows():
-                    titulo_esc = html.escape(str(row["Título"]))
-                    chamada_esc = html.escape(str(row["Chamada"]))
-                    prazo_esc = html.escape(str(row["Prazo"]))
-                    desc_esc = html.escape(str(row["Descrição"]))
-                    apoio_esc = html.escape(str(row["Apoio"]))
-                    escopo_esc = html.escape(str(row["Escopo"]))
-                    link_esc = html.escape(str(row["Link Oficial"]), quote=True)
-
-                    st.markdown(
-                        f'<div class="verbete-card">'
-                        f'<div class="verbete-header">'
-                        f'<div class="verbete-title">{titulo_esc}</div>'
-                        f'<span class="verbete-badge-letra">{chamada_esc} · {escopo_esc}</span>'
-                        f'</div>'
-                        f'<div style="font-size:12.5px; font-weight:700; color:#b45309; background-color:#fef3c7; '
-                        f'border:1px solid #fcd34d; display:inline-block; padding:3px 10px; border-radius:6px; margin-bottom:9px;">'
-                        f'📅 {prazo_esc}'
-                        f'</div>'
-                        f'<div class="verbete-definicao">{desc_esc}</div>'
-                        f'<div class="verbete-referencia" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">'
-                        f'<span><strong>Apoio:</strong> {apoio_esc}</span>'
-                        f'<a href="{link_esc}" target="_blank" rel="noopener noreferrer" '
-                        f'style="color:#005f73; font-weight:700; text-decoration:underline;">Acessar chamada oficial ➔</a>'
-                        f'</div>'
-                        f'</div>',
-                        unsafe_allow_html=True,
-                    )
-
-# ----------------------------------------------------
-# RODAPÉ
-# ----------------------------------------------------
-st.markdown("---")
-f1, f2 = st.columns([1, 1])
-f1.caption("Fontes: Mapeamento do Sistema Paulista de Ambientes de Inovação (SPAI).")
-f2.caption(f"Última verificação: {datetime.now(FUSO_BRASILIA).strftime('%d/%m/%Y %H:%M')}")
+    if "cat_ccd_sel" not in st.session_state:
+        st.session_state["cat_ccd_sel"] = "Todas"
+    if "mun_ccd_sel" not in st.session_state:
+        st.session_state["mun_ccd_sel"] = "Todos"
+    if "sede_ccd_sel" not in st.session_state:
+        st.session_state["sede_ccd_sel"] = "Todas"
+    if "busca_ccd_txt" not in st.session_state:
+        st.session_state["busca_ccd_txt"] = ""
+    if "ccd_drawer_selecionado" not in st.session_state:
+        st.session_state["ccd_drawer_selecionado
