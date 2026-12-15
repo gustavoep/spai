@@ -38,6 +38,61 @@ def normalizar_texto(txt):
     txt = unicodedata.normalize('NFKD', txt).encode('ASCII', 'ignore').decode('utf-8')
     return txt
 
+# Lista oficial das incubadoras/ambientes credenciados pela FAPESP (Programa PIPE)
+AMBIENTES_CREDENCIADOS_FAPESP_RAW = [
+    "Incubadora 14 Bis",
+    "Incubadora de Empresas de Base Científica e Tecnológica da Unesp no Vale do Ribeira e Litoral Sul de São Paulo – Aquário de Ideias",
+    "Centro de Inovação Tecnológica da Alta Paulista",
+    "Incubadora de Base Tecnológica de São Paulo USP/IPEN – CIETEC",
+    "Comitiva Inovação",
+    "EsalqTec – Incubadora Tecnológica da Escola Superior de Agricultura “Luiz de Queiroz” da Universidade de São Paulo (Esalq/USP)",
+    "Incubadora de Empresas de Base Tecnológica de Araraquara",
+    "Incubadora de Base Tecnológica da Unicamp – Incamp",
+    "Incubadora de Empresas de Base Tecnológica – Impera",
+    "Incubadora de empresas de Jaboticabal - INOVA.JAB",
+    "Parque de Inovação Tecnológica São José dos Campos",
+    "Aceleradora Incubadora de Empresa de Base Tecnológica do IPT – Opentech",
+    "Parque Tecnológico Botucatu",
+    "PARQUE TECNOLÓGICO DE SÃO JOSÉ DO RIO PRETO",
+    "SUPERA Parque de Inovação e Tecnologia de Ribeirão Preto",
+    "SUPERA Incubadora de Empresas de Base Tecnológica",
+]
+
+def _normalizar_chave_fapesp(txt):
+    t = normalizar_texto(txt)
+    t = re.sub(r"[^a-z0-9\s]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+CHAVES_EXATAS_FAPESP = {_normalizar_chave_fapesp(nome) for nome in AMBIENTES_CREDENCIADOS_FAPESP_RAW}
+
+ASSINATURAS_FAPESP = [
+    "incubadora 14 bis",
+    "aquario de ideias",
+    "centro de inovacao tecnologica da alta paulista",
+    "cietec",
+    "comitiva inovacao",
+    "esalqtec",
+    "incubadora de empresas de base tecnologica de araraquara",
+    "incamp",
+    "impera",
+    "inova jab",
+    "parque de inovacao tecnologica sao jose dos campos",
+    "opentech",
+    "parque tecnologico botucatu",
+    "parque tecnologico de sao jose do rio preto",
+    "supera parque",
+    "supera incubadora",
+]
+
+def eh_credenciado_fapesp(nome_ambiente):
+    chave = _normalizar_chave_fapesp(nome_ambiente)
+    if not chave:
+        return False
+    if chave in CHAVES_EXATAS_FAPESP:
+        return True
+    return any(sig in chave for sig in ASSINATURAS_FAPESP)
+
 # Higieniza artefatos de quebra de página do PDF nos textos dos verbetes
 def limpar_texto_verbete(txt):
     if not isinstance(txt, str):
@@ -1328,6 +1383,74 @@ st.markdown("""
         border-color: #005f73 !important;
     }
 
+    /* ====================================================
+       DESTAQUE PARA AMBIENTES CREDENCIADOS FAPESP (PIPE)
+       ==================================================== */
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p em) {
+        background: linear-gradient(90deg, #fffbeb 0%, #ffffff 42%) !important;
+        border-color: #fcd34d !important;
+        border-left: 4.5px solid #d97706 !important;
+    }
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p em):hover {
+        background: linear-gradient(90deg, #fef3c7 0%, #f0fdfa 55%) !important;
+        border-color: #f59e0b !important;
+        border-left-color: #b45309 !important;
+    }
+    div[data-testid="stAppViewContainer"] :not(section[data-testid="stSidebar"]) div[data-testid="stButton"] button:has(p em) p em {
+        font-style: normal !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+        background-color: #fef3c7 !important;
+        color: #92400e !important;
+        border: 1px solid #f59e0b !important;
+        border-radius: 999px !important;
+        padding: 1.5px 8px !important;
+        font-size: 10px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.25px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        box-shadow: 0 1px 2px rgba(180, 83, 9, 0.12) !important;
+    }
+    .fapesp-legenda-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        background-color: #fffbeb;
+        border: 1px solid #fde68a;
+        border-left: 3.5px solid #d97706;
+        border-radius: 7px;
+        padding: 5px 10px;
+        margin: 0 0 8px 0;
+        font-size: 11px;
+        color: #78350f;
+        line-height: 1.35;
+    }
+    .fapesp-legenda-pill {
+        display: inline-flex;
+        align-items: center;
+        background-color: #fef3c7;
+        color: #92400e;
+        border: 1px solid #f59e0b;
+        border-radius: 999px;
+        padding: 1px 7px;
+        font-size: 10px;
+        font-weight: 800;
+        margin-right: 4px;
+    }
+    .drawer-badge-fapesp {
+        background-color: #fef3c7;
+        color: #92400e;
+        border: 1.5px solid #f59e0b;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 999px;
+    }
+
     /* Painel Lateral Sobreposto (Drawer) */
     .drawer-panel {
         background-color: #ffffff;
@@ -1878,6 +2001,7 @@ def montar_dados_ambiente(row_sel, col_id_orig, col_nome_orig, num_cols):
         "resolucao_txt": resolucao_txt,
         "verticais": v_env,
         "segmentos": s_env,
+        "credenciado_fapesp": eh_credenciado_fapesp(nome_env),
     }
 
 # Calcula o centro e o nível de zoom automático conforme os pontos filtrados
@@ -1919,6 +2043,11 @@ def renderizar_drawer_detalhes(dados, state_key="ambiente_drawer_selecionado"):
     nome_esc = html.escape(dados["nome"])
     tipo_esc = html.escape(dados["tipo"])
     cat_esc = html.escape(dados["categoria"])
+
+    badge_fapesp_html = (
+        '<span class="drawer-badge-fapesp">🔬 Credenciada FAPESP · PIPE</span>'
+        if dados.get("credenciado_fapesp") else ""
+    )
 
     res_txt = dados.get("resolucao_txt", "").strip()
     if res_txt:
@@ -1970,6 +2099,7 @@ def renderizar_drawer_detalhes(dados, state_key="ambiente_drawer_selecionado"):
         f'<span class="drawer-badge-dark">ID #{dados["id"]}</span>'
         f'<span class="drawer-badge">{tipo_esc}</span>'
         f'<span class="drawer-badge">{cat_esc}</span>'
+        f'{badge_fapesp_html}'
         f'</div>'
         f'<div class="drawer-title">{nome_esc}</div>'
         f'{resolucao_block_html}'
@@ -2029,6 +2159,7 @@ def obter_dados_completos_por_nome(nome_ambiente):
         "resolucao_txt": "",
         "verticais": v_env,
         "segmentos": s_env,
+        "credenciado_fapesp": eh_credenciado_fapesp(nome_ambiente),
     }
 
 # ----------------------------------------------------
@@ -2887,23 +3018,31 @@ if painel_selecionado == "Visão Geral":
         )
 
         qtd_encontrados = len(df_filt)
+        qtd_fapesp_lista = sum(1 for n in df_filt[col_nome_orig] if eh_credenciado_fapesp(n))
         lbl_resultados = "ambiente encontrado" if qtd_encontrados == 1 else "ambientes encontrados"
         st.markdown(
-            f"<div style='font-size:12px; font-weight:700; color:#475569; margin: 2px 0 8px 2px;'>"
+            f"<div style='font-size:12px; font-weight:700; color:#475569; margin: 2px 0 6px 2px;'>"
             f"{qtd_encontrados} {lbl_resultados} · Clique para abrir detalhes"
+            f"</div>"
+            f"<div class='fapesp-legenda-bar'>"
+            f"<span><span class='fapesp-legenda-pill'>🔬 PIPE · FAPESP</span> Parceiros credenciados FAPESP ({qtd_fapesp_lista})</span>"
             f"</div>",
             unsafe_allow_html=True,
         )
 
         nome_selecionado_lista = drawer_ativo["nome"] if drawer_ativo else ""
-        with st.container(height=440, border=True):
+        with st.container(height=412, border=True):
             if df_filt.empty:
                 st.info("Nenhum ambiente corresponde à busca atual.")
             else:
                 for idx_row, row_item in df_filt.iterrows():
-                    nome_item = str(row_item[col_nome_orig]).strip().replace("`", "")
-                    mun_item = str(row_item.iloc[3]).strip().replace("`", "") if df_filt.shape[1] > 3 else ""
-                    rotulo_botao = f"{nome_item} · {mun_item} `Ver ficha ➔`" if mun_item else f"{nome_item} `Ver ficha ➔`"
+                    nome_item = str(row_item[col_nome_orig]).strip().replace("`", "").replace("*", "")
+                    mun_item = str(row_item.iloc[3]).strip().replace("`", "").replace("*", "") if df_filt.shape[1] > 3 else ""
+                    selo_fapesp_md = " *🔬 PIPE · FAPESP*" if eh_credenciado_fapesp(nome_item) else ""
+                    rotulo_botao = (
+                        f"{nome_item}{selo_fapesp_md} · {mun_item} `Ver ficha ➔`"
+                        if mun_item else f"{nome_item}{selo_fapesp_md} `Ver ficha ➔`"
+                    )
                     esta_ativo_lista = (nome_item == nome_selecionado_lista)
 
                     if st.button(
@@ -2991,7 +3130,11 @@ if painel_selecionado == "Visão Geral":
                         btn.dataset.hoverBound = '1';
                         const pEl = btn.querySelector('p');
                         const textoCompleto = ((pEl ? pEl.innerText : btn.innerText) || '').trim();
-                        const nomeEnv = textoCompleto.split(' · ')[0].replace(/Ver ficha.*$/, '').trim();
+                        const nomeEnv = textoCompleto
+                            .split(' · ')[0]
+                            .replace(/🔬\s*PIPE\s*·\s*FAPESP/g, '')
+                            .replace(/Ver ficha.*$/, '')
+                            .trim();
                         btn.addEventListener('mouseenter', () => destacarPinoMapa(nomeEnv));
                         btn.addEventListener('mouseleave', () => destacarPinoMapa(null));
                     }});
