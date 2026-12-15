@@ -4182,4 +4182,3 @@ st.markdown("---")
 f1, f2 = st.columns([1, 1])
 f1.caption("Fontes: Mapeamento do Sistema Paulista de Ambientes de Inovação (SPAI).")
 f2.caption(f"Última verificação: {datetime.now(FUSO_BRASILIA).strftime('%d/%m/%Y %H:%M')}")
-```[cite: 3]
