@@ -699,8 +699,8 @@ def extrair_datas_prazo(texto_prazo: str):
             continue
     return datas_encontradas
 
-# Separa cada chamada individual da página da FAPESP e filtra somente inscrições abertas
-def parsear_chamadas_fapesp(markdown_bruto: str, data_hoje):
+# Separa cada chamada individual da página da FAPESP e filtra somente inscrições abertas na data de acesso
+def parsear_chamadas_fapesp(markdown_bruto: str, data_hoje, url_origem: str = "https://fapesp.br/2185/chamadas-de-propostas-2026"):
     if not markdown_bruto:
         return []
 
@@ -710,7 +710,7 @@ def parsear_chamadas_fapesp(markdown_bruto: str, data_hoje):
 
     for ln in linhas:
         ln_limpa = re.sub(r"^[#*\-\s]+", "", ln).strip()
-        if re.match(r"^Chamada\s+FAPESP\s+\d+/\d{4}", ln_limpa, flags=re.IGNORECASE):
+        if re.match(r"^Chamada\s+(?:de\s+Propostas\s+)?FAPESP\s+\d+/\d{4}", ln_limpa, flags=re.IGNORECASE):
             if len(bloco_atual) > 1:
                 titulo_anterior = bloco_atual.pop()
                 blocos.append(bloco_atual)
@@ -724,9 +724,11 @@ def parsear_chamadas_fapesp(markdown_bruto: str, data_hoje):
         blocos.append(bloco_atual)
 
     editais_abertos = []
+    titulos_vistos = set()
+
     for bloco in blocos:
         idx_cod = next(
-            (idx for idx, txt in enumerate(bloco) if re.match(r"^Chamada\s+FAPESP\s+\d+/\d{4}", txt, flags=re.IGNORECASE)),
+            (idx for idx, txt in enumerate(bloco) if re.match(r"^Chamada\s+(?:de\s+Propostas\s+)?FAPESP\s+\d+/\d{4}", txt, flags=re.IGNORECASE)),
             None,
         )
         if idx_cod is None:
@@ -739,12 +741,13 @@ def parsear_chamadas_fapesp(markdown_bruto: str, data_hoje):
             link_direto = m_link.group(2).strip()
         else:
             titulo = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", titulo_raw).strip()
-            link_direto = "https://fapesp.br/chamadas/"
+            link_direto = url_origem
 
         codigo_chamada = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", bloco[idx_cod]).strip()
         prazo_texto = ""
         apoio_texto = "FAPESP"
         descricao_partes = []
+        bloco_encerrado = False
 
         for txt in bloco[idx_cod + 1:]:
             txt_sem_md = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", txt).strip()
@@ -752,31 +755,46 @@ def parsear_chamadas_fapesp(markdown_bruto: str, data_hoje):
                 continue
             t_norm = normalizar_texto(txt_sem_md)
 
-            if any(k in t_norm for k in ["data limite", "data-limite", "prazo final", "prazos para recebimento", "submissao", "fluxo continuo"]):
+            if any(k in t_norm for k in ["inscricoes encerradas", "chamada encerrada", "prazo encerrado", "submissao encerrada"]):
+                bloco_encerrado = True
+                break
+
+            if any(k in t_norm for k in ["data limite", "data-limite", "prazo final", "prazos para recebimento", "submissao", "inscricoes ate", "fluxo continuo"]):
                 prazo_texto = txt_sem_md
             elif t_norm.startswith("apoio:"):
                 apoio_texto = txt_sem_md.split(":", 1)[1].strip()
             else:
-                if link_direto == "https://fapesp.br/chamadas/":
+                if link_direto == url_origem:
                     m_sub = re.search(r"\((https?://[^\)]+)\)", txt)
                     if m_sub:
                         link_direto = m_sub.group(1).strip()
                 if len(txt_sem_md) > 25:
                     descricao_partes.append(txt_sem_md)
 
-        datas_prazo = extrair_datas_prazo(prazo_texto)
-        eh_fluxo_continuo = "fluxo continuo" in normalizar_texto(prazo_texto)
+        if bloco_encerrado:
+            continue
 
+        datas_prazo = extrair_datas_prazo(prazo_texto)
+        if not datas_prazo:
+            datas_prazo = extrair_datas_prazo(" ".join(descricao_partes))
+        eh_fluxo_continuo = "fluxo continuo" in normalizar_texto(f"{prazo_texto} {' '.join(descricao_partes)}")
+
+        # Filtra estritamente chamadas vigentes na data de acesso
         if datas_prazo:
             if max(datas_prazo) < data_hoje:
                 continue
         elif not eh_fluxo_continuo:
             continue
 
+        chave_dedup = normalizar_texto(f"{codigo_chamada}_{titulo}")[:80]
+        if chave_dedup in titulos_vistos:
+            continue
+        titulos_vistos.add(chave_dedup)
+
         editais_abertos.append({
             "Título": titulo,
             "Chamada": codigo_chamada,
-            "Prazo": prazo_texto or "Fluxo contínuo",
+            "Prazo": prazo_texto or ("Fluxo contínuo" if eh_fluxo_continuo else f"Vigente até {max(datas_prazo).strftime('%d/%m/%Y')}"),
             "Data_Ordenacao": min([d for d in datas_prazo if d >= data_hoje], default=datetime(2099, 12, 31).date()),
             "Descrição": " ".join(descricao_partes).strip(),
             "Apoio": apoio_texto,
@@ -804,10 +822,24 @@ def buscar_editais_atualizados(escopo: str, termo_extra: str = ""):
     registros = []
 
     if escopo == "São Paulo":
-        extracao = client.extract(urls=["https://fapesp.br/chamadas/"])
-        for item in extracao.get("results", []):
+        url_fapesp_preferencial = "https://fapesp.br/2185/chamadas-de-propostas-2026"
+        extracao = client.extract(urls=[url_fapesp_preferencial, "https://fapesp.br/chamadas/"])
+        codigos_vistos = set()
+
+        # Prioriza os resultados vindos da página de Chamadas de Propostas 2026
+        resultados_ordenados = sorted(
+            extracao.get("results", []),
+            key=lambda r: 0 if "2185/chamadas-de-propostas-2026" in (r.get("url") or "") else 1,
+        )
+
+        for item in resultados_ordenados:
+            url_item = item.get("url") or url_fapesp_preferencial
             raw_content = item.get("raw_content", "")
-            registros.extend(parsear_chamadas_fapesp(raw_content, hoje_br))
+            for ed in parsear_chamadas_fapesp(raw_content, hoje_br, url_origem=url_item):
+                chave_ed = normalizar_texto(f"{ed['Chamada']}_{ed['Título']}")[:80]
+                if chave_ed not in codigos_vistos:
+                    codigos_vistos.add(chave_ed)
+                    registros.append(ed)
     else:
         ano_atual = agora_br.year
         resposta = client.search(
@@ -819,10 +851,12 @@ def buscar_editais_atualizados(escopo: str, termo_extra: str = ""):
         for item in resposta.get("results", []):
             titulo = (item.get("title") or "").strip()
             conteudo = (item.get("content") or "").strip()
-            datas = extrair_datas_prazo(conteudo)
-            if datas and max(datas) < hoje_br:
+            if any(k in normalizar_texto(f"{titulo} {conteudo}") for k in ["inscricoes encerradas", "edital encerrado", "prazo encerrado"]):
                 continue
-            prazo_str = f"Prazo identificado: {max(datas).strftime('%d/%m/%Y')}" if datas else "Consultar edital"
+            datas = extrair_datas_prazo(conteudo)
+            if not datas or max(datas) < hoje_br:
+                continue
+            prazo_str = f"Inscrições abertas até {max(datas).strftime('%d/%m/%Y')}"
             registros.append({
                 "Título": titulo,
                 "Chamada": "Chamada Nacional",
@@ -2387,7 +2421,6 @@ st.markdown("""
     }
     </style>
 """, unsafe_allow_html=True)
-
 # Função de carregamento com cache da Base Geral (somente ambientes com dados completos)
 @st.cache_data(ttl=120)
 def carregar_base_geral():
@@ -4077,7 +4110,76 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
 elif painel_selecionado == "Editais e Programas em Aberto":
     st.title("🚀 Radar de Editais e Programas em Aberto")
     hoje_fmt = datetime.now(FUSO_BRASILIA).strftime("%d/%m/%Y")
-    st.caption(f"Chamadas públicas com inscrições abertas vigentes na data da consulta ({hoje_fmt})")
+    st.caption(f"Programas prioritários da SCTI-SP e chamadas públicas com inscrições abertas vigentes na data de acesso ({hoje_fmt})")
+
+    # ----------------------------------------------------
+    # DESTAQUE FIXO E PRIVILEGIADO: PROGRAMAS DA SCTI-SP
+    # ----------------------------------------------------
+    st.markdown(
+        """
+        <div style="background: linear-gradient(135deg, #0f172a 0%, #005f73 55%, #0a9396 100%);
+                    border: 2px solid #0a9396;
+                    border-left: 7px solid #f59e0b;
+                    border-radius: 14px;
+                    padding: 20px 24px;
+                    margin-bottom: 18px;
+                    color: #ffffff;
+                    box-shadow: 0 8px 24px rgba(0, 95, 115, 0.24);">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span style="background-color:#f59e0b; color:#0f172a; font-size:11px; font-weight:900;
+                                 padding:4px 11px; border-radius:999px; letter-spacing:0.5px; text-transform:uppercase;">
+                        ⭐ Programa Prioritário · SCTI-SP
+                    </span>
+                    <span style="background-color:rgba(255,255,255,0.14); color:#e2e8f0; border:1px solid rgba(255,255,255,0.28);
+                                 font-size:11px; font-weight:700; padding:4px 11px; border-radius:999px;">
+                        Operação: InvestSP · Preferencial para Membros SPAI
+                    </span>
+                </div>
+                <span style="background-color:#fef3c7; color:#92400e; border:1px solid #f59e0b;
+                             font-size:11.5px; font-weight:800; padding:4px 12px; border-radius:8px;">
+                    📅 Próxima Edição (4ª Turma): Previsão de abertura Outubro/Novembro de 2027
+                </span>
+            </div>
+            <div style="font-size:21px; font-weight:900; color:#ffffff; line-height:1.25; margin-bottom:8px;">
+                🌍 SP Global Tech — Internacionalização de Startups Paulistas
+            </div>
+            <div style="font-size:13.5px; color:#f1f5f9; line-height:1.55; margin-bottom:14px;">
+                Iniciativa da <b>Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP)</b> em parceria com a <b>InvestSP</b> para preparar e conectar startups paulistas de base tecnológica (preferencialmente vinculadas aos ambientes do <b>SPAI</b>) aos principais ecossistemas globais de inovação.
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:16px;">
+                <div style="background-color:rgba(15, 23, 42, 0.45); border:1px solid rgba(148, 210, 189, 0.35); border-radius:9px; padding:10px 13px;">
+                    <div style="font-size:11px; font-weight:800; color:#94d2bd; text-transform:uppercase; letter-spacing:0.4px;">🗓️ Ciclo Atual (3ª Edição)</div>
+                    <div style="font-size:12.5px; color:#ffffff; font-weight:600; margin-top:3px;">Inscrições encerradas em 06/12/2026 · Capacitação online de Jan a Abr/2027 e missões internacionais em 2027 (VivaTech Paris &amp; SWITCH Singapura).</div>
+                </div>
+                <div style="background-color:rgba(15, 23, 42, 0.45); border:1px solid rgba(251, 191, 36, 0.45); border-radius:9px; padding:10px 13px;">
+                    <div style="font-size:11px; font-weight:800; color:#fde68a; text-transform:uppercase; letter-spacing:0.4px;">🔔 Previsão de Próximas Edições</div>
+                    <div style="font-size:12.5px; color:#ffffff; font-weight:600; margin-top:3px;">Chamadas anuais lançadas entre <b>outubro e novembro</b>. Abertura prevista da <b>4ª Edição: Outubro/2027</b> (para missões internacionais em 2028).</div>
+                </div>
+                <div style="background-color:rgba(15, 23, 42, 0.45); border:1px solid rgba(148, 210, 189, 0.35); border-radius:9px; padding:10px 13px;">
+                    <div style="font-size:11px; font-weight:800; color:#94d2bd; text-transform:uppercase; letter-spacing:0.4px;">🎯 Benefícios Diretos</div>
+                    <div style="font-size:12.5px; color:#ffffff; font-weight:600; margin-top:3px;">Capacitação gratuita, mentorias internacionais e reembolso de até <b>50% das despesas elegíveis (limite de US$ 3.000)</b> por startup selecionada.</div>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="https://www.inovacao.sp.gov.br/sec_tecnologia_inovacao/programas/sp_global_tech" target="_blank" rel="noopener noreferrer"
+                       style="background-color:#f59e0b; color:#0f172a !important; text-decoration:none !important;
+                              font-size:12.5px; font-weight:800; padding:9px 16px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2);">
+                        🏛️ Acessar Página Oficial SCTI-SP ➔
+                    </a>
+                    <a href="https://investsp.org.br/sp-global-tech/" target="_blank" rel="noopener noreferrer"
+                       style="background-color:rgba(255,255,255,0.14); color:#ffffff !important; border:1px solid rgba(255,255,255,0.4);
+                              text-decoration:none !important; font-size:12.5px; font-weight:700; padding:9px 16px; border-radius:8px;">
+                        📄 Editais e Cronograma (InvestSP) ↗
+                    </a>
+                </div>
+                <span style="font-size:11.5px; color:#cbd5e1;">Dúvidas: <b>spglobaltech@investsp.org.br</b></span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.markdown(
         '<div class="placa-construcao-wrap">'
@@ -4088,8 +4190,8 @@ elif painel_selecionado == "Editais e Programas em Aberto":
         '<div>'
         '<div class="placa-construcao-texto-titulo">Módulo em Desenvolvimento e Homologação</div>'
         '<div class="placa-construcao-texto-desc">'
-        'O Radar automatizado de Editais e Programas em Aberto está passando por ajustes de integração e validação de fontes oficiais. '
-        'Algumas chamadas podem estar incompletas ou em atualização.'
+        'O Radar automatizado consulta prioritariamente as chamadas de propostas vigentes da FAPESP '
+        '(<code>fapesp.br/2185/chamadas-de-propostas-2026</code>) exibindo apenas editais com inscrições abertas na data da consulta.'
         '</div>'
         '</div>'
         '</div>',
@@ -4107,7 +4209,7 @@ elif painel_selecionado == "Editais e Programas em Aberto":
     with col_f_ed2:
         palavra_chave = st.text_input(
             "Filtrar por palavra-chave, agência ou tema (opcional):",
-            placeholder="Ex: PIPE, BEPE, IA, CERN, Software Livre, MCTI...",
+            placeholder="Ex: PIPE, PITE, Jovem Pesquisador, IA, Bioeconomia...",
             key="palavra_chave_editais_tavily",
         )
     with col_f_ed3:
@@ -4124,7 +4226,7 @@ elif painel_selecionado == "Editais e Programas em Aberto":
         ultima_atualizacao = ""
         chave_ausente = False
 
-        with st.spinner("Extraindo chamadas vigentes e verificando prazos de inscrição..."):
+        with st.spinner("Consultando chamadas de propostas vigentes e filtrando apenas inscrições abertas..."):
             for escopo in escopo_selecionado:
                 try:
                     df_temp, ultima_atualizacao = buscar_editais_atualizados(escopo, palavra_chave)
@@ -4141,10 +4243,13 @@ elif painel_selecionado == "Editais e Programas em Aberto":
             df_final = pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
             if ultima_atualizacao:
-                st.caption(f"Sincronizado em **{ultima_atualizacao}** · Exibindo **{len(df_final)}** chamadas com inscrições abertas em **{hoje_fmt}**")
+                st.caption(
+                    f"Sincronizado em **{ultima_atualizacao}** · Fonte preferencial: `fapesp.br/2185/chamadas-de-propostas-2026` · "
+                    f"Exibindo **{len(df_final)}** chamadas com inscrições abertas em **{hoje_fmt}**"
+                )
 
             if df_final.empty:
-                st.info("Nenhum edital com prazo aberto encontrado para os filtros selecionados.")
+                st.info(f"Nenhuma chamada externa com prazo aberto encontrada na data de hoje ({hoje_fmt}) para os filtros selecionados.")
             else:
                 for _, row in df_final.iterrows():
                     titulo_esc = html.escape(str(row["Título"]))
@@ -4161,9 +4266,9 @@ elif painel_selecionado == "Editais e Programas em Aberto":
                         f'<div class="verbete-title">{titulo_esc}</div>'
                         f'<span class="verbete-badge-letra">{chamada_esc} · {escopo_esc}</span>'
                         f'</div>'
-                        f'<div style="font-size:12.5px; font-weight:700; color:#b45309; background-color:#fef3c7; '
-                        f'border:1px solid #fcd34d; display:inline-block; padding:3px 10px; border-radius:6px; margin-bottom:9px;">'
-                        f'📅 {prazo_esc}'
+                        f'<div style="font-size:12.5px; font-weight:700; color:#065f46; background-color:#d1fae5; '
+                        f'border:1px solid #6ee7b7; display:inline-block; padding:3px 10px; border-radius:6px; margin-bottom:9px;">'
+                        f'🟢 Inscrições Abertas · {prazo_esc}'
                         f'</div>'
                         f'<div class="verbete-definicao">{desc_esc}</div>'
                         f'<div class="verbete-referencia" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">'
@@ -4179,6 +4284,4 @@ elif painel_selecionado == "Editais e Programas em Aberto":
 # RODAPÉ
 # ----------------------------------------------------
 st.markdown("---")
-f1, f2 = st.columns([1, 1])
-f1.caption("Fontes: Mapeamento do Sistema Paulista de Ambientes de Inovação (SPAI).")
-f2.caption(f"Última verificação: {datetime.now(FUSO_BRASILIA).strftime('%d/%m/%Y %H:%M')}")
+st.caption("© Secretaria de Ciência, Tecnologia e Inovação (SCTI) | Governo do Estado de São Paulo")
