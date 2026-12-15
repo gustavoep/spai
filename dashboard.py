@@ -308,7 +308,7 @@ def resolver_sede_ccd(instituicao_sede: str, titulo: str = ""):
         "lon": -46.71280,
     }
 
-# Catálogo base extraído do portal oficial https://ccd.fapesp.br/ (garante disponibilidade imediata mesmo sem API)
+# Catálogo base extraído do portal oficial https://ccd.fapesp.br/
 CATALOGO_BASE_CCDS_FAPESP = [
     {
         "titulo": "Centro de Ciência para o Desenvolvimento em Agricultura Digital (CCD-AD / SemeAr Digital)",
@@ -3937,4 +3937,70 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
     if "busca_ccd_txt" not in st.session_state:
         st.session_state["busca_ccd_txt"] = ""
     if "ccd_drawer_selecionado" not in st.session_state:
-        st.session_state["ccd_drawer_selecionado
+        st.session_state["ccd_drawer_selecionado"] = None
+    if "ultimo_ponto_mapa_ccd" not in st.session_state:
+        st.session_state["ultimo_ponto_mapa_ccd"] = []
+
+    def resetar_filtros_ccd():
+        st.session_state["cat_ccd_sel"] = "Todas"
+        st.session_state["mun_ccd_sel"] = "Todos"
+        st.session_state["sede_ccd_sel"] = "Todas"
+        st.session_state["busca_ccd_txt"] = ""
+        st.session_state["ccd_drawer_selecionado"] = None
+        st.session_state["ultimo_ponto_mapa_ccd"] = []
+
+    hdr_c1, hdr_c2, hdr_c3 = st.columns([4.8, 1.1, 1.1], vertical_alignment="center")
+    with hdr_c1:
+        st.markdown("<div style='font-size:15.5px; font-weight:800; color:#0f172a;'>🔍 Explorar CCDs por Categoria Oficial e Sede</div>", unsafe_allow_html=True)
+    with hdr_c2:
+        if st.button("🔄 Atualizar", key="btn_atualizar_ccd", use_container_width=True, help="Sincronizar novamente com ccd.fapesp.br"):
+            carregar_ccds_fapesp.clear()
+            st.rerun()
+    with hdr_c3:
+        st.button("↺ Limpar", key="btn_limpar_ccd", on_click=resetar_filtros_ccd, use_container_width=True)
+
+    contagem_cats_ccd = df_ccds["Categoria"].value_counts().to_dict() if not df_ccds.empty else {}
+    cats_ccd_ordenadas = [c for c in CATEGORIAS_OFICIAIS_CCD if c in contagem_cats_ccd] + [
+        c for c in contagem_cats_ccd.keys() if c not in CATEGORIAS_OFICIAIS_CCD
+    ]
+
+    mapa_lbl_cat_ccd = {"Todas": "Todas"}
+    opcoes_pills_ccd = ["Todas"]
+    for c in cats_ccd_ordenadas:
+        lbl = f"{c} ({contagem_cats_ccd[c]})"
+        opcoes_pills_ccd.append(lbl)
+        mapa_lbl_cat_ccd[lbl] = c
+
+    cat_atual_ccd = mapa_lbl_cat_ccd.get(st.session_state["cat_ccd_sel"], "Todas")
+    if cat_atual_ccd == "Todas":
+        st.session_state["cat_ccd_sel"] = "Todas"
+    else:
+        corresp = [lbl for lbl, raw in mapa_lbl_cat_ccd.items() if raw == cat_atual_ccd]
+        st.session_state["cat_ccd_sel"] = corresp[0] if corresp else "Todas"
+
+    st.markdown("<div style='font-size:12.5px; font-weight:700; color:#475569; margin: 6px 0 6px 0;'>Categorias Oficiais FAPESP (Áreas Temáticas):</div>", unsafe_allow_html=True)
+    if hasattr(st, "pills"):
+        cat_ccd_display = st.pills(
+            label="Categorias Oficiais FAPESP",
+            options=opcoes_pills_ccd,
+            key="cat_ccd_sel",
+            label_visibility="collapsed",
+        )
+        if not cat_ccd_display:
+            cat_ccd_display = "Todas"
+    else:
+        cat_ccd_display = st.selectbox("Categoria Oficial:", opcoes_pills_ccd, key="cat_ccd_sel_box", label_visibility="collapsed")
+
+    cat_ccd_limpa = mapa_lbl_cat_ccd.get(cat_ccd_display, "Todas")
+
+    df_ccd_filt = df_ccds.copy()
+    if cat_ccd_limpa != "Todas":
+        df_ccd_filt = df_ccd_filt[df_ccd_filt["Categoria"] == cat_ccd_limpa]
+
+    fc1, fc2, fc3 = st.columns([1.4, 1.8, 2.2], vertical_alignment="bottom")
+    with fc1:
+        muns_ccd = ["Todos"] + sorted(df_ccd_filt["Município"].dropna().unique().tolist())
+        if st.session_state["mun_ccd_sel"] not in muns_ccd:
+            st.session_state["mun_ccd_sel"] = "Todos"
+        mun_ccd = st.selectbox("Município da Sede:", muns_ccd, key="mun_ccd_sel")
+    if mun_ccd != "
