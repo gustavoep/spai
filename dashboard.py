@@ -895,7 +895,7 @@ def carregar_ccds_fapesp():
             "parceiros_publicos": base.get("parceiros_publicos", "Órgãos Públicos Parceiros / Governo de SP"),
             "responsavel": base.get("responsavel", "Consultar portal ccd.fapesp.br"),
             "processo": base.get("processo", "Programa CCD / FAPESP"),
-            "resumo": base.get("resumo") or f"Centro de Ciência para o Desenvolvimento apoiado pela FAPESP na área de {categoria}.",
+            "resumo": base.get("resumo") or "",
             "link": base.get("link", "https://ccd.fapesp.br/"),
         }
 
@@ -3032,17 +3032,47 @@ def renderizar_drawer_detalhes(dados, state_key="ambiente_drawer_selecionado"):
     st.markdown(html_drawer, unsafe_allow_html=True)
 
 # Renderiza o Painel Lateral (Drawer) específico dos CCDs / FAPESP (sem link para o portal)
-def renderizar_drawer_ccd(dados_ccd, state_key="ccd_drawer_selecionado"):
+CATEGORIA_DESCRICAO_CCD = {
+    "Agricultura, Alimentação e Bioeconomia": "Produção agropecuária sustentável, sanidade animal e vegetal, segurança alimentar e bioeconomia.",
+    "Saúde e Bem-Estar": "Pesquisas e tecnologias para o SUS, vigilância em saúde, doenças, biofármacos e cuidado.",
+    "Energia, Clima e Sustentabilidade": "Transição energética, mitigação e adaptação às mudanças climáticas, restauração ambiental e recursos hídricos.",
+    "Infraestrutura, Mobilidade e Cidades": "Planejamento urbano, mobilidade, habitação, infraestrutura viária e resiliência das cidades.",
+    "Tecnologia, IA e Transformação Digital": "Inteligência artificial, dados, interoperabilidade e transformação digital de serviços públicos.",
+    "Educação, Inclusão e Políticas Públicas": "Aprendizagem, inclusão e acessibilidade, tecnologia assistiva e avaliação de políticas públicas.",
+    "Indústria, Materiais e Economia Circular": "Materiais, manufatura, reciclagem de resíduos e economia circular.",
+}
+
+
+def renderizar_drawer_ccd(dados_ccd, state_key="ccd_drawer_selecionado", df_ccds=None):
     titulo_esc = html.escape(str(dados_ccd["Título"]))
-    cat_esc = html.escape(str(dados_ccd["Categoria"]))
+    cat = str(dados_ccd["Categoria"])
+    cat_esc = html.escape(cat)
     sede_esc = html.escape(str(dados_ccd["Instituição-Sede"]))
     mun_esc = html.escape(str(dados_ccd["Município"]))
     end_esc = html.escape(str(dados_ccd["Endereço"]))
     parc_esc = html.escape(str(dados_ccd["Parceiros Públicos"]))
     resp_esc = html.escape(str(dados_ccd["Responsável"]))
     proc_esc = html.escape(str(dados_ccd["Processo"]))
-    resumo_esc = html.escape(str(dados_ccd["Resumo"]))
-    maps_url = f"https://www.google.com/maps/search/?api=1&query={quote(dados_ccd['Instituição-Sede'] + ' ' + dados_ccd['Endereço'])}"
+    resumo_bruto = str(dados_ccd["Resumo"]).strip()
+    resumo_esc = html.escape(resumo_bruto) if resumo_bruto else (
+        "Descrição detalhada ainda não disponível nesta base. "
+        "Consulte a página oficial do centro para escopo, metas e resultados."
+    )
+    descricao_area = html.escape(CATEGORIA_DESCRICAO_CCD.get(cat, ""))
+    link = str(dados_ccd["Link"]).strip()
+    maps_url = f"https://www.google.com/maps/search/?api=1&query={quote(str(dados_ccd['Instituição-Sede']) + ' ' + str(dados_ccd['Endereço']))}"
+
+    outros_html = ""
+    if df_ccds is not None and not df_ccds.empty:
+        outros = df_ccds[
+            (df_ccds["Categoria"] == cat) & (df_ccds["Título"] != dados_ccd["Título"])
+        ]["Título"].tolist()
+        if outros:
+            itens = "".join(f'<div class="drawer-value">• {html.escape(str(t))}</div>' for t in outros[:6])
+            restante = len(outros) - 6
+            if restante > 0:
+                itens += f'<div class="drawer-subvalue">+ {restante} outro(s) nesta área</div>'
+            outros_html = f'<div class="drawer-section-lbl">🧭 Outros centros nesta área</div>{itens}'
 
     c_hdr, c_close = st.columns([5, 1])
     with c_hdr:
@@ -3052,28 +3082,33 @@ def renderizar_drawer_ccd(dados_ccd, state_key="ccd_drawer_selecionado"):
             st.session_state[state_key] = None
             st.rerun()
 
+    botoes = f'<a href="{maps_url}" target="_blank" rel="noopener noreferrer" class="drawer-btn-secondary">📍 Ver sede no mapa</a>'
+    if link and link.rstrip("/") != "https://ccd.fapesp.br":
+        botoes += f' <a href="{html.escape(link)}" target="_blank" rel="noopener noreferrer" class="drawer-btn-secondary">🔗 Página oficial</a>'
+
     html_drawer = (
         f'<div class="drawer-panel">'
         f'<div class="drawer-badge-row">'
         f'<span class="drawer-badge-dark">CCD #{dados_ccd["ID"]}</span>'
         f'<span class="drawer-badge-fapesp">🔬 {proc_esc}</span>'
-        f'<span class="drawer-badge">{cat_esc}</span>'
         f'</div>'
         f'<div class="drawer-title">{titulo_esc}</div>'
-        f'<div class="drawer-section-lbl">🏛️ Instituição-Sede e Endereço</div>'
+        f'<div class="drawer-section-lbl">🧭 Área temática FAPESP</div>'
         f'<div class="drawer-resolucao-box">'
-        f'<div class="drawer-resolucao-txt">{sede_esc}</div>'
-        f'<div class="drawer-subvalue">{end_esc} ({mun_esc} - SP)</div>'
+        f'<div class="drawer-resolucao-txt">{cat_esc}</div>'
+        f'<div class="drawer-subvalue">{descricao_area}</div>'
         f'</div>'
-        f'<div class="drawer-section-lbl">🤝 Órgão(s) Público(s) Parceiro(s)</div>'
-        f'<div class="drawer-value">{parc_esc}</div>'
-        f'<div class="drawer-section-lbl">👩‍🔬 Pesquisador(a) Responsável</div>'
-        f'<div class="drawer-value">{resp_esc}</div>'
-        f'<div class="drawer-section-lbl">📋 Escopo e Desafio Público</div>'
+        f'<div class="drawer-section-lbl">📋 Sobre o centro</div>'
         f'<div class="drawer-value">{resumo_esc}</div>'
-        f'<div class="drawer-actions">'
-        f'<a href="{maps_url}" target="_blank" rel="noopener noreferrer" class="drawer-btn-secondary">📍 Ver Sede no Mapa</a>'
-        f'</div>'
+        f'<div class="drawer-section-lbl">🏛️ Instituição-sede</div>'
+        f'<div class="drawer-value">{sede_esc}</div>'
+        f'<div class="drawer-subvalue">{end_esc} ({mun_esc} - SP)</div>'
+        f'<div class="drawer-section-lbl">🤝 Órgão(s) público(s) parceiro(s)</div>'
+        f'<div class="drawer-value">{parc_esc}</div>'
+        f'<div class="drawer-section-lbl">👩‍🔬 Pesquisador(a) responsável</div>'
+        f'<div class="drawer-value">{resp_esc}</div>'
+        f'{outros_html}'
+        f'<div class="drawer-actions">{botoes}</div>'
         f'</div>'
     )
     st.markdown(html_drawer, unsafe_allow_html=True)
@@ -4294,10 +4329,6 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
 
     if "cat_ccd_sel" not in st.session_state:
         st.session_state["cat_ccd_sel"] = "Todas"
-    if "mun_ccd_sel" not in st.session_state:
-        st.session_state["mun_ccd_sel"] = "Todos"
-    if "sede_ccd_sel" not in st.session_state:
-        st.session_state["sede_ccd_sel"] = "Todas"
     if "busca_ccd_txt" not in st.session_state:
         st.session_state["busca_ccd_txt"] = ""
     if "ccd_drawer_selecionado" not in st.session_state:
@@ -4305,14 +4336,12 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
 
     def resetar_filtros_ccd():
         st.session_state["cat_ccd_sel"] = "Todas"
-        st.session_state["mun_ccd_sel"] = "Todos"
-        st.session_state["sede_ccd_sel"] = "Todas"
         st.session_state["busca_ccd_txt"] = ""
         st.session_state["ccd_drawer_selecionado"] = None
 
     hdr_c1, hdr_c2, hdr_c3 = st.columns([4.8, 1.1, 1.1], vertical_alignment="center")
     with hdr_c1:
-        st.markdown("<div style='font-size:15.5px; font-weight:800; color:#0f172a;'>🔍 Explorar CCDs por Categoria Oficial e Sede</div>", unsafe_allow_html=True)
+        st.markdown("<div style='font-size:15.5px; font-weight:800; color:#0f172a;'>🔍 Explorar CCDs por Área Temática FAPESP</div>", unsafe_allow_html=True)
     with hdr_c2:
         if st.button("🔄 Atualizar", key="btn_atualizar_ccd", use_container_width=True, help="Sincronizar novamente os dados dos CCDs"):
             carregar_ccds_fapesp.clear()
@@ -4325,62 +4354,41 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
         c for c in contagem_cats_ccd.keys() if c not in CATEGORIAS_OFICIAIS_CCD
     ]
 
-    mapa_lbl_cat_ccd = {"Todas": "Todas"}
-    opcoes_pills_ccd = ["Todas"]
-    for c in cats_ccd_ordenadas:
-        lbl = f"{c} ({contagem_cats_ccd[c]})"
-        opcoes_pills_ccd.append(lbl)
-        mapa_lbl_cat_ccd[lbl] = c
+    st.markdown("<div style='font-size:12.5px; font-weight:700; color:#475569; margin: 6px 0 8px 0;'>Escolha uma área temática para carregar os centros correspondentes:</div>", unsafe_allow_html=True)
 
-    cat_atual_ccd = mapa_lbl_cat_ccd.get(st.session_state["cat_ccd_sel"], "Todas")
-    if cat_atual_ccd == "Todas":
+    opcoes_cat_ccd = ["Todas"] + cats_ccd_ordenadas
+    cat_ccd_ativa = st.session_state["cat_ccd_sel"]
+    if cat_ccd_ativa not in opcoes_cat_ccd:
+        cat_ccd_ativa = "Todas"
         st.session_state["cat_ccd_sel"] = "Todas"
-    else:
-        corresp = [lbl for lbl, raw in mapa_lbl_cat_ccd.items() if raw == cat_atual_ccd]
-        st.session_state["cat_ccd_sel"] = corresp[0] if corresp else "Todas"
 
-    st.markdown("<div style='font-size:12.5px; font-weight:700; color:#475569; margin: 6px 0 6px 0;'>Categorias Oficiais FAPESP (Áreas Temáticas):</div>", unsafe_allow_html=True)
-    if hasattr(st, "pills"):
-        cat_ccd_display = st.pills(
-            label="Categorias Oficiais FAPESP",
-            options=opcoes_pills_ccd,
-            key="cat_ccd_sel",
-            label_visibility="collapsed",
-        )
-        if not cat_ccd_display:
-            cat_ccd_display = "Todas"
-    else:
-        cat_ccd_display = st.selectbox("Categoria Oficial:", opcoes_pills_ccd, key="cat_ccd_sel_box", label_visibility="collapsed")
-
-    cat_ccd_limpa = mapa_lbl_cat_ccd.get(cat_ccd_display, "Todas")
+    colunas_btn = 4
+    for i in range(0, len(opcoes_cat_ccd), colunas_btn):
+        linha = st.columns(colunas_btn)
+        for j, opc in enumerate(opcoes_cat_ccd[i:i + colunas_btn]):
+            qtd = len(df_ccds) if opc == "Todas" else contagem_cats_ccd.get(opc, 0)
+            rotulo = f"{'Todas as áreas' if opc == 'Todas' else opc} ({qtd})"
+            chave_btn = "btn_cat_ccd_" + normalizar_texto(opc).replace(" ", "_")[:40]
+            with linha[j]:
+                if st.button(
+                    rotulo,
+                    key=chave_btn,
+                    type="primary" if opc == cat_ccd_ativa else "secondary",
+                    use_container_width=True,
+                ):
+                    st.session_state["cat_ccd_sel"] = opc
+                    st.session_state["ccd_drawer_selecionado"] = None
+                    st.rerun()
 
     df_ccd_filt = df_ccds.copy()
-    if cat_ccd_limpa != "Todas":
-        df_ccd_filt = df_ccd_filt[df_ccd_filt["Categoria"] == cat_ccd_limpa]
+    if cat_ccd_ativa != "Todas":
+        df_ccd_filt = df_ccd_filt[df_ccd_filt["Categoria"] == cat_ccd_ativa]
 
-    fc1, fc2, fc3 = st.columns([1.4, 1.8, 2.2], vertical_alignment="bottom")
-    with fc1:
-        muns_ccd = ["Todos"] + sorted(df_ccd_filt["Município"].dropna().unique().tolist())
-        if st.session_state["mun_ccd_sel"] not in muns_ccd:
-            st.session_state["mun_ccd_sel"] = "Todos"
-        mun_ccd = st.selectbox("Município da Sede:", muns_ccd, key="mun_ccd_sel")
-    if mun_ccd != "Todos":
-        df_ccd_filt = df_ccd_filt[df_ccd_filt["Município"] == mun_ccd]
-
-    with fc2:
-        sedes_ccd = ["Todas"] + sorted(df_ccd_filt["Instituição-Sede"].dropna().unique().tolist())
-        if st.session_state["sede_ccd_sel"] not in sedes_ccd:
-            st.session_state["sede_ccd_sel"] = "Todas"
-        sede_ccd = st.selectbox("Instituição-Sede:", sedes_ccd, key="sede_ccd_sel")
-    if sede_ccd != "Todas":
-        df_ccd_filt = df_ccd_filt[df_ccd_filt["Instituição-Sede"] == sede_ccd]
-
-    with fc3:
-        busca_ccd = st.text_input(
-            label="Buscar CCD",
-            placeholder="🔎 Buscar por nome do CCD, tema, responsável ou secretaria parceira...",
-            key="busca_ccd_txt",
-        )
+    busca_ccd = st.text_input(
+        label="Buscar CCD",
+        placeholder="🔎 Buscar por nome do CCD, tema, responsável ou órgão parceiro...",
+        key="busca_ccd_txt",
+    )
     if busca_ccd.strip():
         t_ccd = normalizar_texto(busca_ccd)
         df_ccd_filt = df_ccd_filt[
@@ -4407,7 +4415,7 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
         lbl_ccd_enc = "centro encontrado" if qtd_ccd_enc == 1 else "centros encontrados"
         st.markdown(
             f"<div style='font-size:12px; font-weight:700; color:#475569; margin: 2px 0 6px 2px;'>"
-            f"{qtd_ccd_enc} {lbl_ccd_enc} · Clique para abrir detalhes da sede e parceiros"
+            f"{qtd_ccd_enc} {lbl_ccd_enc} · Clique em um centro para abrir a ficha"
             f"</div>",
             unsafe_allow_html=True,
         )
@@ -4435,7 +4443,7 @@ elif painel_selecionado == "Centros de Ciência para o Desenvolvimento (CCDs/FAP
 
     if col_d_ccd is not None and st.session_state.get("ccd_drawer_selecionado") is not None:
         with col_d_ccd:
-            renderizar_drawer_ccd(st.session_state["ccd_drawer_selecionado"], state_key="ccd_drawer_selecionado")
+            renderizar_drawer_ccd(st.session_state["ccd_drawer_selecionado"], state_key="ccd_drawer_selecionado", df_ccds=df_ccds)
 
 # ====================================================
 # PAINEL 6: EDITAIS E PROGRAMAS EM ABERTO
