@@ -4457,68 +4457,34 @@ elif painel_selecionado == "Editais e Programas em Aberto":
     # DESTAQUE FIXO E PRIVILEGIADO: PROGRAMAS DA SCTI-SP
     # ----------------------------------------------------
     st.markdown(
-        """
-        <div style="background: linear-gradient(135deg, #0f172a 0%, #005f73 55%, #0a9396 100%);
-                    border: 2px solid #0a9396;
-                    border-left: 7px solid #f59e0b;
-                    border-radius: 14px;
-                    padding: 20px 24px;
-                    margin-bottom: 18px;
-                    color: #ffffff;
-                    box-shadow: 0 8px 24px rgba(0, 95, 115, 0.24);">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <span style="background-color:#f59e0b; color:#0f172a; font-size:11px; font-weight:900;
-                                 padding:4px 11px; border-radius:999px; letter-spacing:0.5px; text-transform:uppercase;">
-                        ⭐ Programa Prioritário · SCTI-SP
-                    </span>
-                    <span style="background-color:rgba(255,255,255,0.14); color:#e2e8f0; border:1px solid rgba(255,255,255,0.28);
-                                 font-size:11px; font-weight:700; padding:4px 11px; border-radius:999px;">
-                        Operação: InvestSP · Preferencial para Membros SPAI
-                    </span>
-                </div>
-                <span style="background-color:#fef3c7; color:#92400e; border:1px solid #f59e0b;
-                             font-size:11.5px; font-weight:800; padding:4px 12px; border-radius:8px;">
-                    📅 Próxima Edição (4ª Turma): Previsão de abertura Outubro/Novembro de 2027
-                </span>
-            </div>
-            <div style="font-size:21px; font-weight:900; color:#ffffff; line-height:1.25; margin-bottom:8px;">
-                🌍 SP Global Tech — Internacionalização de Startups Paulistas
-            </div>
-            <div style="font-size:13.5px; color:#f1f5f9; line-height:1.55; margin-bottom:14px;">
-                Iniciativa da <b>Secretaria de Ciência, Tecnologia e Inovação (SCTI-SP)</b> em parceria com a <b>InvestSP</b> para preparar e conectar startups paulistas de base tecnológica (preferencialmente vinculadas aos ambientes do <b>SPAI</b>) aos principais ecossistemas globais de inovação.
-            </div>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:16px;">
-                <div style="background-color:rgba(15, 23, 42, 0.45); border:1px solid rgba(148, 210, 189, 0.35); border-radius:9px; padding:10px 13px;">
-                    <div style="font-size:11px; font-weight:800; color:#94d2bd; text-transform:uppercase; letter-spacing:0.4px;">🗓️ Ciclo Atual (3ª Edição)</div>
-                    <div style="font-size:12.5px; color:#ffffff; font-weight:600; margin-top:3px;">Inscrições encerradas em 06/12/2026 · Capacitação online de Jan a Abr/2027 e missões internacionais em 2027 (VivaTech Paris &amp; SWITCH Singapura).</div>
-                </div>
-                <div style="background-color:rgba(15, 23, 42, 0.45); border:1px solid rgba(251, 191, 36, 0.45); border-radius:9px; padding:10px 13px;">
-                    <div style="font-size:11px; font-weight:800; color:#fde68a; text-transform:uppercase; letter-spacing:0.4px;">🔔 Previsão de Próximas Edições</div>
-                    <div style="font-size:12.5px; color:#ffffff; font-weight:600; margin-top:3px;">Chamadas anuais lançadas entre <b>outubro e novembro</b>. Abertura prevista da <b>4ª Edição: Outubro/2027</b> (para missões internacionais em 2028).</div>
-                </div>
-                <div style="background-color:rgba(15, 23, 42, 0.45); border:1px solid rgba(148, 210, 189, 0.35); border-radius:9px; padding:10px 13px;">
-                    <div style="font-size:11px; font-weight:800; color:#94d2bd; text-transform:uppercase; letter-spacing:0.4px;">🎯 Benefícios Diretos</div>
-                    <div style="font-size:12.5px; color:#ffffff; font-weight:600; margin-top:3px;">Capacitação gratuita, mentorias internacionais e reembolso de até <b>50% das despesas elegíveis (limite de US$ 3.000)</b> por startup selecionada.</div>
-                </div>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <a href="https://www.inovacao.sp.gov.br/sec_tecnologia_inovacao/programas/sp_global_tech" target="_blank" rel="noopener noreferrer"
-                       style="background-color:#f59e0b; color:#0f172a !important; text-decoration:none !important;
-                              font-size:12.5px; font-weight:800; padding:9px 16px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2);">
-                        🏛️ Acessar Página Oficial SCTI-SP ➔
-                    </a>
-                    <a href="https://investsp.org.br/sp-global-tech/" target="_blank" rel="noopener noreferrer"
-                       style="background-color:rgba(255,255,255,0.14); color:#ffffff !important; border:1px solid rgba(255,255,255,0.4);
-                              text-decoration:none !important; font-size:12.5px; font-weight:700; padding:9px 16px; border-radius:8px;">
-                        📄 Editais e Cronograma (InvestSP) ↗
-                    </a>
-                </div>
-                <span style="font-size:11.5px; color:#cbd5e1;">Dúvidas: <b>spglobaltech@investsp.org.br</b></span>
-            </div>
-        </div>
-        """,
+        '<div class="verbete-card" style="border-left:5px solid #f59e0b; background-color:#fffbeb;">'
+        '<div class="verbete-header">'
+        '<div class="verbete-title">🌍 SP Global Tech — Internacionalização de Startups Paulistas</div>'
+        '<span class="verbete-badge-letra" style="background-color:#f59e0b; color:#0f172a; border-color:#f59e0b;">'
+        '⭐ Programa Prioritário · SCTI-SP</span>'
+        '</div>'
+        '<div style="font-size:12.5px; font-weight:700; color:#92400e; background-color:#fef3c7; '
+        'border:1px solid #f59e0b; display:inline-block; padding:3px 10px; border-radius:6px; margin-bottom:9px;">'
+        '🔴 Inscrições encerradas · Próxima edição: previsão de abertura em Outubro/Novembro de 2027'
+        '</div>'
+        '<div class="verbete-definicao">'
+        'Iniciativa da SCTI-SP em parceria com a InvestSP para preparar e conectar startups paulistas de base tecnológica '
+        '(preferencialmente vinculadas aos ambientes do SPAI) aos principais ecossistemas globais de inovação. '
+        'Benefícios: capacitação gratuita, mentorias internacionais e reembolso de até 50% das despesas elegíveis '
+        '(limite de US$ 3.000) por startup selecionada. Ciclo atual (3ª edição): capacitação online de jan a abr/2027 '
+        'e missões internacionais em 2027 (VivaTech Paris e SWITCH Singapura).'
+        '</div>'
+        '<div class="verbete-referencia" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">'
+        '<span><strong>Operação:</strong> InvestSP · <strong>Dúvidas:</strong> spglobaltech@investsp.org.br</span>'
+        '<span>'
+        '<a href="https://www.inovacao.sp.gov.br/sec_tecnologia_inovacao/programas/sp_global_tech" target="_blank" rel="noopener noreferrer" '
+        'style="color:#b45309; font-weight:700; text-decoration:underline;">Acessar página oficial SCTI-SP ➔</a>'
+        ' &nbsp; '
+        '<a href="https://investsp.org.br/sp-global-tech/" target="_blank" rel="noopener noreferrer" '
+        'style="color:#b45309; font-weight:700; text-decoration:underline;">Editais e cronograma (InvestSP) ↗</a>'
+        '</span>'
+        '</div>'
+        '</div>',
         unsafe_allow_html=True,
     )
 
