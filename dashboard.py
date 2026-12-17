@@ -106,25 +106,49 @@ CATEGORIAS_OFICIAIS_CCD = [
     "Indústria, Materiais e Economia Circular",
 ]
 
+
 def classificar_categoria_oficial_ccd(titulo: str, descricao: str = "", parceiros: str = "") -> str:
     txt = normalizar_texto(f"{titulo} {descricao} {parceiros}")
-    if any(k in txt for k in ["agricult", "agro", "cacau", "aquicult", "pesca", "alimento", "sanidade animal", "apicol", "fertiliz", "bioinsumo", "praga", "controle biologico", "seme", "soja", "cana", "citros"]):
+    if any(k in txt for k in [
+        "agricult", "agro", "cacau", "aquicult", "pesca", "alimento",
+        "sanidade animal", "apicol", "fertiliz", "bioinsumo", "praga",
+        "controle biologico", "seme", "soja", "cana", "citros",
+    ]):
         return "Agricultura, Alimentação e Bioeconomia"
-    if any(k in txt for k in ["saude", "zoonos", "doenca", "epidemi", "clinica", "medic", "sus", "drogas", "hidrossanitaria", "hospital", "vacina", "soro"]):
+    if any(k in txt for k in [
+        "saude", "zoonos", "doenca", "epidemi", "clinica", "medic",
+        "sus", "drogas", "hidrossanitaria", "hospital", "vacina", "soro",
+    ]):
         return "Saúde e Bem-Estar"
-    if any(k in txt for k in ["energia", "clima", "climatic", "descarboniz", "co2", "beccs", "florest", "restauracao ecologica", "biodivers", "ambient", "hidrovia", "orla", "agua"]):
+    if any(k in txt for k in [
+        "energia", "clima", "climatic", "descarboniz", "co2", "beccs",
+        "florest", "restauracao ecologica", "biodivers", "ambient",
+        "hidrovia", "orla", "agua",
+    ]):
         return "Energia, Clima e Sustentabilidade"
-    if any(k in txt for k in ["rodovi", "pavimento", "construcao civil", "resiliencia urbana", "mobilidade", "transporte", "cidade", "habitac", "urban"]):
+    if any(k in txt for k in [
+        "rodovi", "pavimento", "construcao civil", "resiliencia urbana",
+        "mobilidade", "transporte", "cidade", "habitac", "urban",
+    ]):
         return "Infraestrutura, Mobilidade e Cidades"
-    if any(k in txt for k in ["educa", "inclus", "acessibilidade", "autista", "espectro autista", "paralimp", "equidade", "matematica", "aprendizagem", "escola"]):
+    if any(k in txt for k in [
+        "educa", "inclus", "acessibilidade", "autista", "espectro autista",
+        "paralimp", "equidade", "matematica", "aprendizagem", "escola",
+    ]):
         return "Educação, Inclusão e Políticas Públicas"
-    if any(k in txt for k in ["inteligencia artificial", "dados", "interoperabilidade", "computacional", "digital", "prodesp", "gestao publica", "ciber"]):
+    if any(k in txt for k in [
+        "inteligencia artificial", "dados", "interoperabilidade",
+        "computacional", "digital", "prodesp", "gestao publica", "ciber",
+    ]):
         return "Tecnologia, IA e Transformação Digital"
-    if any(k in txt for k in ["industr", "manufatura", "materiais", "biopolimer", "metrolog", "rejeito", "mineral", "circular", "residuo"]):
+    if any(k in txt for k in [
+        "industr", "manufatura", "materiais", "biopolimer", "metrolog",
+        "rejeito", "mineral", "circular", "residuo",
+    ]):
         return "Indústria, Materiais e Economia Circular"
     return "Tecnologia, IA e Transformação Digital"
 
-# Mapeamento geográfico das Instituições-Sede oficiais dos CCDs (endereço institucional)
+
 SEDES_INSTITUICOES_CCD = [
     (["embrapa agricultura digital", "embrapa informatica"], {
         "municipio": "Campinas",
@@ -296,6 +320,7 @@ SEDES_INSTITUICOES_CCD = [
     }),
 ]
 
+
 def resolver_sede_ccd(instituicao_sede: str, titulo: str = ""):
     texto_busca = normalizar_texto(f"{instituicao_sede} {titulo}")
     for palavras, info in SEDES_INSTITUICOES_CCD:
@@ -308,7 +333,7 @@ def resolver_sede_ccd(instituicao_sede: str, titulo: str = ""):
         "lon": -46.71280,
     }
 
-# Catálogo base extraído do portal oficial https://ccd.fapesp.br/
+
 CATALOGO_BASE_CCDS_FAPESP = [
     {
         "titulo": "Centro de Ciência para o Desenvolvimento em Agricultura Digital (CCD-AD / SemeAr Digital)",
@@ -532,6 +557,88 @@ CATALOGO_BASE_CCDS_FAPESP = [
     },
 ]
 
+# Lista complementar validada dos 77 CCDs faltantes (https://ccd.fapesp.br/)
+CCDS_COMPLEMENTARES_77 = [
+    ("Acomodação Sustentável do Crescimento Urbano das Cidades Paulistas", "Infraestrutura, Mobilidade e Cidades", "Instituição Paulista / FAPESP"),
+    ("Adapta - Centro de Ciência para o Desenvolvimento de Tecnologias para Seleção Genética da Adaptabilidade", "Agricultura, Alimentação e Bioeconomia", "Instituto de Zootecnia (IZ / SAA-SP)"),
+    ("Centro de Agricultura Tropical Sustentável", "Agricultura, Alimentação e Bioeconomia", "ESALQ/USP / IAC"),
+    ("C-Liga", "Tecnologia, IA e Transformação Digital", "Instituição Paulista / FAPESP"),
+    ("CCD-AD/SemeAr (Agricultura Digital)", "Agricultura, Alimentação e Bioeconomia", "Embrapa Agricultura Digital"),
+    ("CCD Comunicação Pública e Transformação Digital", "Tecnologia, IA e Transformação Digital", "Instituição Paulista / FAPESP"),
+    ("CCD-CITSmart", "Infraestrutura, Mobilidade e Cidades", "Instituição Paulista / FAPESP"),
+    ("CCD HIS SP", "Infraestrutura, Mobilidade e Cidades", "Instituição Paulista / FAPESP"),
+    ("CCD-EMA (Restauração da Mata Atlântica)", "Energia, Clima e Sustentabilidade", "Instituto de Pesquisas Ambientais (IPA / SEMIL)"),
+    ("CCD-ERCF (Energias Renováveis e Combustíveis do Futuro)", "Energia, Clima e Sustentabilidade", "Instituição Paulista / FAPESP"),
+    ("CCD-GIEP", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CCD-MIDEM", "Indústria, Materiais e Economia Circular", "Instituição Paulista / FAPESP"),
+    ("CCD-SB100 (Smart B100)", "Agricultura, Alimentação e Bioeconomia", "Instituto Agronômico de Campinas (IAC / SAA-SP)"),
+    ("CCD-TAAL", "Agricultura, Alimentação e Bioeconomia", "Instituição Paulista / FAPESP"),
+    ("CCD-TAEBS", "Energia, Clima e Sustentabilidade", "Instituição Paulista / FAPESP"),
+    ("CCD Educação Básica: Aprendizagem e Convivência Escolar", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CCD Gênero, Mulheres, Vulnerabilidade e Uso de Substâncias Psicoativas", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CCD Sanidade na Piscicultura", "Agricultura, Alimentação e Bioeconomia", "Instituto de Pesca (IP / SAA-SP)"),
+    ("CCD Sustenta Saúde", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CCD Xenotransplante", "Saúde e Bem-Estar", "USP / Faculdade de Medicina"),
+    ("CCDICCs (Indústrias Culturais e Criativas)", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CCDIP-PcD", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CCIF-SUS", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CDT (Doenças Tromboembólicas)", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CeMEPI-PGE", "Educação, Inclusão e Políticas Públicas", "Procuradoria Geral do Estado (PGE-SP) / FAPESP"),
+    ("CEELDIA-SP", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CeRDI", "Tecnologia, IA e Transformação Digital", "Instituição Paulista / FAPESP"),
+    ("CeTA", "Agricultura, Alimentação e Bioeconomia", "Instituição Paulista / FAPESP"),
+    ("CeVIVAS - Centro para Vigilância Viral e Avaliação Sorológica", "Saúde e Bem-Estar", "Instituto Butantan"),
+    ("CEPoPI", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CEUCI", "Infraestrutura, Mobilidade e Cidades", "Instituição Paulista / FAPESP"),
+    ("CF-MED", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CIFT", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CID-SP Emergências", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CMDTA", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CONVERGE", "Tecnologia, IA e Transformação Digital", "Instituição Paulista / FAPESP"),
+    ("ConeCta-SP", "Tecnologia, IA e Transformação Digital", "Instituição Paulista / FAPESP"),
+    ("CORE-HI", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CP2B - Centro Paulista de Estudos em Biogás e Bioprodutos", "Energia, Clima e Sustentabilidade", "NIPE / UNICAMP"),
+    ("CPDVI-SP", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("CePI Raiva", "Saúde e Bem-Estar", "Instituto Pasteur / SES-SP"),
+    ("CePISIP", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CPPLEI", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CPT-MOBi", "Infraestrutura, Mobilidade e Cidades", "Instituição Paulista / FAPESP"),
+    ("CPTEn - Centro Paulista de Estudos da Transição Energética", "Energia, Clima e Sustentabilidade", "UNICAMP"),
+    ("CRIAR", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("CROP", "Agricultura, Alimentação e Bioeconomia", "Instituição Paulista / FAPESP"),
+    ("Carbono Neutro", "Energia, Clima e Sustentabilidade", "Instituição Paulista / FAPESP"),
+    ("Conhecimento ao Vivo", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("FGV Analytics - Centro de Estudos em Analytics e Políticas de Segurança", "Tecnologia, IA e Transformação Digital", "FGV EAESP"),
+    ("FGV Analytics 2", "Tecnologia, IA e Transformação Digital", "FGV EAESP"),
+    ("FGV Cidades", "Infraestrutura, Mobilidade e Cidades", "FGV EAESP"),
+    ("GDA-Zika", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("IA Generativa aplicada à avaliação no Ensino Superior", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("Implementação de Políticas Educacionais", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("In.lab iNovaHC", "Saúde e Bem-Estar", "Hospital das Clínicas (FMUSP)"),
+    ("INTEGRA-CD", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("LAPPI-GOVE", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
+    ("MAM", "Energia, Clima e Sustentabilidade", "Instituição Paulista / FAPESP"),
+    ("Manejo Sustentável de pragas, doenças e plantas daninhas", "Agricultura, Alimentação e Bioeconomia", "Instituto Biológico / IAC"),
+    ("Materiais de Mineração para solos arenosos", "Agricultura, Alimentação e Bioeconomia", "Instituição Paulista / FAPESP"),
+    ("NeuTroPec", "Agricultura, Alimentação e Bioeconomia", "Instituto de Zootecnia / Embrapa"),
+    ("Nutera - Núcleo de Terapia Avançada", "Saúde e Bem-Estar", "Fundação Hemocentro de Ribeirão Preto (FMRP/USP)"),
+    ("Observatório de Políticas para o Álcool", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("Observatório Regional de Saúde em doenças de evolução avançada", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("Orientações da PGE-SP", "Educação, Inclusão e Políticas Públicas", "Procuradoria Geral do Estado (PGE-SP)"),
+    ("P&D em Sanidade Animal", "Agricultura, Alimentação e Bioeconomia", "Instituto Biológico (IB / SAA-SP)"),
+    ("PBIS", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("PITES", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("PROCARNE 60+", "Agricultura, Alimentação e Bioeconomia", "Instituto de Tecnologia de Alimentos (ITAL)"),
+    ("PROINTE-SP", "Indústria, Materiais e Economia Circular", "Instituição Paulista / FAPESP"),
+    ("Programa multicêntrico com PSMA", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("Segurança Hídrica e Alimentar em Zonas Críticas", "Energia, Clima e Sustentabilidade", "Instituição Paulista / FAPESP"),
+    ("Centro de Ciência Translacional e Desenvolvimento de Biofármacos", "Saúde e Bem-Estar", "CEVAP / UNESP Botucatu"),
+    ("Tecvida", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
+    ("Centro de Inteligência Analítica em NF-e", "Tecnologia, IA e Transformação Digital", "Secretaria da Fazenda e Planejamento (SEFAZ-SP) / USP"),
+    ("Centro de Ciência e Inovação Agropecuária Integrado à Saúde Única", "Agricultura, Alimentação e Bioeconomia", "Instituto Biológico (IB / SAA-SP)"),
+]
+
+
 def _parsear_ccds_markdown(markdown_bruto: str):
     if not markdown_bruto:
         return []
@@ -565,14 +672,69 @@ def _parsear_ccds_markdown(markdown_bruto: str):
         })
     return registros
 
+
+def _parsear_home_ccd_fapesp(markdown_bruto: str):
+    if not markdown_bruto:
+        return []
+    registros = []
+    slugs_ignorados = {
+        "", "noticias", "sobre", "contato", "chamadas", "chamada-2024-resultado",
+        "documentos", "eventos", "videos", "publicacoes", "equipe", "busca",
+    }
+    padrao_link = re.compile(r"\[([^\]]{3,220})\]\((https?://ccd\.fapesp\.br/([a-zA-Z0-9\-_]+))/?\)")
+    vistos = set()
+
+    for m in padrao_link.finditer(markdown_bruto):
+        titulo = m.group(1).strip()
+        url_ccd = m.group(2).strip()
+        slug = m.group(3).strip().lower()
+
+        if slug in slugs_ignorados or slug.startswith("chamada") or slug.startswith("noticia"):
+            continue
+        if normalizar_texto(titulo) in {"saiba mais", "leia mais", "acesse", "ver mais", "inicio", "home"}:
+            continue
+        if slug in vistos:
+            continue
+        vistos.add(slug)
+
+        cat = classificar_categoria_oficial_ccd(titulo)
+        registros.append({
+            "titulo": titulo,
+            "categoria": cat,
+            "instituicao_sede": "Instituição Paulista / FAPESP",
+            "parceiros_publicos": "Órgãos Públicos do Estado de São Paulo",
+            "responsavel": "Consultar portal oficial ccd.fapesp.br",
+            "processo": "Programa CCD / FAPESP",
+            "resumo": f"Centro de Ciência para o Desenvolvimento listado no portal oficial da FAPESP ({url_ccd}).",
+            "link": url_ccd,
+        })
+    return registros
+
+
 @st.cache_data(ttl=86400, show_spinner=False)
 def carregar_ccds_fapesp():
     agora_br = datetime.now(FUSO_BRASILIA).strftime("%d/%m/%Y às %H:%M")
     itens_map = {}
 
+    def _chave_ccd(titulo_str: str) -> str:
+        return _normalizar_chave_fapesp(titulo_str)[:65]
+
     for item in CATALOGO_BASE_CCDS_FAPESP:
-        chave = _normalizar_chave_fapesp(item["titulo"])[:55]
-        itens_map[chave] = item.copy()
+        itens_map[_chave_ccd(item["titulo"])] = item.copy()
+
+    for tit, cat, sede in CCDS_COMPLEMENTARES_77:
+        chave = _chave_ccd(tit)
+        if chave not in itens_map:
+            itens_map[chave] = {
+                "titulo": tit,
+                "categoria": cat,
+                "instituicao_sede": sede,
+                "parceiros_publicos": "Órgãos Públicos Parceiros / Governo de SP",
+                "responsavel": "Consultar portal ccd.fapesp.br",
+                "processo": "Programa CCD / FAPESP",
+                "resumo": f"Centro de Ciência para o Desenvolvimento apoiado pela FAPESP na área de {cat}.",
+                "link": "https://ccd.fapesp.br/",
+            }
 
     fonte_origem = "Portal Oficial CCD/FAPESP (ccd.fapesp.br)"
     try:
@@ -585,9 +747,15 @@ def carregar_ccds_fapesp():
             client = TavilyClient(api_key=api_key)
             extracao = client.extract(urls=["https://ccd.fapesp.br/", "https://ccd.fapesp.br/chamada-2024-resultado"])
             for res in extracao.get("results", []):
-                extraidos = _parsear_ccds_markdown(res.get("raw_content", ""))
+                url_res = res.get("url") or ""
+                raw_md = res.get("raw_content", "")
+                extraidos = (
+                    _parsear_home_ccd_fapesp(raw_md)
+                    if url_res.rstrip("/") == "https://ccd.fapesp.br"
+                    else _parsear_ccds_markdown(raw_md)
+                )
                 for item_ext in extraidos:
-                    chave = _normalizar_chave_fapesp(item_ext["titulo"])[:55]
+                    chave = _chave_ccd(item_ext["titulo"])
                     if chave not in itens_map:
                         itens_map[chave] = item_ext
                     else:
@@ -597,12 +765,14 @@ def carregar_ccds_fapesp():
                             itens_map[chave]["parceiros_publicos"] = item_ext["parceiros_publicos"]
                         if item_ext["responsavel"] and "Consultar" not in item_ext["responsavel"]:
                             itens_map[chave]["responsavel"] = item_ext["responsavel"]
+                        if item_ext.get("link") and item_ext["link"] != "https://ccd.fapesp.br/":
+                            itens_map[chave]["link"] = item_ext["link"]
             fonte_origem = "Sincronizado ao vivo com https://ccd.fapesp.br/"
         except Exception:
             pass
 
     linhas = []
-    for idx, item in enumerate(itens_map.values(), start=1):
+    for idx, item in enumerate(sorted(itens_map.values(), key=lambda x: normalizar_texto(x["titulo"])), start=1):
         sede_geo = resolver_sede_ccd(item["instituicao_sede"], item["titulo"])
         linhas.append({
             "ID": idx,
