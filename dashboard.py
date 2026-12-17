@@ -563,7 +563,6 @@ CCDS_COMPLEMENTARES_77 = [
     ("Adapta - Centro de Ciência para o Desenvolvimento de Tecnologias para Seleção Genética da Adaptabilidade", "Agricultura, Alimentação e Bioeconomia", "Instituto de Zootecnia (IZ / SAA-SP)"),
     ("Centro de Agricultura Tropical Sustentável", "Agricultura, Alimentação e Bioeconomia", "ESALQ/USP / IAC"),
     ("C-Liga", "Tecnologia, IA e Transformação Digital", "Instituição Paulista / FAPESP"),
-    ("CCD-AD/SemeAr (Agricultura Digital)", "Agricultura, Alimentação e Bioeconomia", "Embrapa Agricultura Digital"),
     ("CCD Comunicação Pública e Transformação Digital", "Tecnologia, IA e Transformação Digital", "Instituição Paulista / FAPESP"),
     ("CCD-CITSmart", "Infraestrutura, Mobilidade e Cidades", "Instituição Paulista / FAPESP"),
     ("CCD HIS SP", "Infraestrutura, Mobilidade e Cidades", "Instituição Paulista / FAPESP"),
@@ -571,7 +570,6 @@ CCDS_COMPLEMENTARES_77 = [
     ("CCD-ERCF (Energias Renováveis e Combustíveis do Futuro)", "Energia, Clima e Sustentabilidade", "Instituição Paulista / FAPESP"),
     ("CCD-GIEP", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
     ("CCD-MIDEM", "Indústria, Materiais e Economia Circular", "Instituição Paulista / FAPESP"),
-    ("CCD-SB100 (Smart B100)", "Agricultura, Alimentação e Bioeconomia", "Instituto Agronômico de Campinas (IAC / SAA-SP)"),
     ("CCD-TAAL", "Agricultura, Alimentação e Bioeconomia", "Instituição Paulista / FAPESP"),
     ("CCD-TAEBS", "Energia, Clima e Sustentabilidade", "Instituição Paulista / FAPESP"),
     ("CCD Educação Básica: Aprendizagem e Convivência Escolar", "Educação, Inclusão e Políticas Públicas", "Instituição Paulista / FAPESP"),
@@ -632,7 +630,6 @@ CCDS_COMPLEMENTARES_77 = [
     ("PROINTE-SP", "Indústria, Materiais e Economia Circular", "Instituição Paulista / FAPESP"),
     ("Programa multicêntrico com PSMA", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
     ("Segurança Hídrica e Alimentar em Zonas Críticas", "Energia, Clima e Sustentabilidade", "Instituição Paulista / FAPESP"),
-    ("Centro de Ciência Translacional e Desenvolvimento de Biofármacos", "Saúde e Bem-Estar", "CEVAP / UNESP Botucatu"),
     ("Tecvida", "Saúde e Bem-Estar", "Instituição Paulista / FAPESP"),
     ("Centro de Inteligência Analítica em NF-e", "Tecnologia, IA e Transformação Digital", "Secretaria da Fazenda e Planejamento (SEFAZ-SP) / USP"),
     ("Centro de Ciência e Inovação Agropecuária Integrado à Saúde Única", "Agricultura, Alimentação e Bioeconomia", "Instituto Biológico (IB / SAA-SP)"),
@@ -711,30 +708,196 @@ def _parsear_home_ccd_fapesp(markdown_bruto: str):
     return registros
 
 
+def _siglas_ccd(titulo: str) -> set:
+    """Extrai siglas tipo CCD-XXX / XXX com dígito, para detectar duplicatas."""
+    siglas = set(m.upper() for m in re.findall(r"CCD[- ]([A-Za-z0-9]+)", titulo, re.I))
+    siglas |= set(m.upper() for m in re.findall(r"\b([A-Z]{2,}-?[A-Z0-9]*\d[A-Z0-9]*)\b", titulo))
+    return siglas
+
+
+# Lista oficial dos 115 Centros (fonte: "Conheça os 115 Centros", FAPESP/CCD).
+# Cada entrada: (título oficial, código da categoria oficial). Centros que aparecem
+# em mais de uma área temática foram listados uma única vez.
+CCDS_OFICIAIS_115 = [
+    ("Adapta - Centro de Ciência para o Desenvolvimento de Tecnologias para Seleção Genética da Adaptabilidade e Sustentabilidade de Bovinos de Corte", "AG"),
+    ("BIOTA Síntese - Núcleo de Análise e Síntese de Soluções Baseadas na Natureza", "ENE"),
+    ("Cacau 360° - Soluções inovadoras para o desenvolvimento sustentável da cadeia produtiva do cacau em São Paulo", "AG"),
+    ("Centro Avançado de Pesquisa Smart B100 (CCD-SB100)", "AG"),
+    ("Centro de Ciência para o Desenvolvimento da Aquicultura Integrada para a Produção de Alimentos (AQUAINTEGRA)", "AG"),
+    ("Centro de Ciência para o Desenvolvimento e Inovação Agropecuária Integrado à Saúde Única", "SAU"),
+    ("Centro de Ciência para o Desenvolvimento em Agricultura Digital (CCD-AD/SemeAr)", "AG"),
+    ("Centro de Inovação para a Preservação da Biodiversidade Agrícola e Produção Sustentável", "AG"),
+    ("Centro de Inovação para Aumento da Resiliência Agrícola Frente aos Estresses do Clima", "AG"),
+    ("Centro de Manejo Sustentável de pragas, doenças e plantas daninhas", "AG"),
+    ("Centro de P&D em Sanidade Animal", "AG"),
+    ("Centro de Pesquisa de lignina grafitizada para transformação de solos agrícolas e ambientais - C-Liga", "IND"),
+    ("Estratégias biotecnológicas e genômicas para qualidade, produtividade e manejo sustentável de citros, café e cana-de-açúcar no Estado de São Paulo (CROP)", "AG"),
+    ("Materiais de Mineração para o Aumento da Resiliência de Solos Arenosos aos Impactos das Mudanças Climáticas", "AG"),
+    ("Pecuária de Corte em Regiões Tropicais (NeuTroPec)", "AG"),
+    ("Acomodação Sustentável do Crescimento Urbano das Cidades Paulistas", "INF"),
+    ("CCD - Comunicação Pública e Transformação Digital: Inteligência Artificial, TV 3.0 e Inovação Cidadã para Comunicação de Interesse Público", "TEC"),
+    ("CCD Sustentabilidade e Inovação em Infraestrutura Rodoviária - Reciclagem de Pavimentos como Pilar da Descarbonização", "INF"),
+    ("CCD-CITSmart: Integração entre Ambientes Promotores de Inovação e Ecossistemas Locais de Inovação", "INF"),
+    ("Centro de Ciência para o Desenvolvimento (CCD) - Cidades Resilientes a Inundações", "INF"),
+    ("Centro de Ciência para o Desenvolvimento de Habitação de Interesse Social do Estado de São Paulo (CCD HIS SP)", "INF"),
+    ("Centro de Ciência para o Desenvolvimento de Sistemas Hidroviários Interiores (HIDROSIS)", "INF"),
+    ("Centro de Ciência para o Desenvolvimento de Soluções para os Resíduos Pós-Consumo: Embalagens e Produtos (CCD Circula)", "IND"),
+    ("Centro de Ciência para o Desenvolvimento Hidrovias Urbanas", "ENE"),
+    ("Centro de Estudos sobre o Urbanismo para o Conhecimento e a Inovação (CEUCI)", "INF"),
+    ("Centro de Inovação em Resiliência Urbana e Energética (CIRUE)", "ENE"),
+    ("Centro de Pesquisa em Resiliência Urbana e Sustentabilidade", "INF"),
+    ("Centro Paulista de Inovação em Serviços de Iluminação Pública (CePISIP)", "ENE"),
+    ("Centro Paulista de Integração de Dados para Monitoramento de Eventos Extremos (CePEX)", "ENE"),
+    ("FGV Cidades: Centro de Inovação em Políticas Públicas Urbanas", "INF"),
+    ("Saneamento e Resiliência Climática (SANEACLIMA)", "ENE"),
+    ("CEELDIA-SP - Centro de Ciência para o Desenvolvimento de um Ecossistema Educacional e Laboral Digital, Inclusivo e Acessível no Estado de São Paulo", "EDU"),
+    ("Centro de Ciência para o Desenvolvimento da Educação Básica: Aprendizagem e Convivência Escolar", "EDU"),
+    ("Centro de Ciência para o Desenvolvimento das Indústrias Culturais e Criativas (CCDICCs)", "EDU"),
+    ("Centro de Ciência para o Desenvolvimento de Inteligência Artificial na Educação Básica (CCD-IAEdu)", "EDU"),
+    ("Centro de Ciência para o Desenvolvimento em Inteligência Artificial Generativa Aplicada ao Processo de Avaliação no Ensino Superior", "EDU"),
+    ("Centro de Ciência para o Desenvolvimento: Inteligência Artificial para Matemática e Aprendizagem Inovadora (CCD IAMAI)", "EDU"),
+    ("Centro de Estudos em Implementação de Políticas Educacionais", "EDU"),
+    ("Centro de Inclusão e Acessibilidade por meio da Tecnologia (CIATec)", "EDU"),
+    ("Centro de Pesquisa e Orientação sobre Deficiência Visual (CPODV)", "EDU"),
+    ("Centro de Tecnologia Assistiva e Inclusão Escolar (CTAIE)", "EDU"),
+    ("Desenvolvimento de Tecnologia Assistiva para a Educação Bilíngue de Surdos (CCD-TAEBS)", "EDU"),
+    ("Centro de Ciência de Dados para Estatísticas Públicas (CCDEP)", "TEC"),
+    ("Centro de Ciência e Desenvolvimento: Procuradoria, Inovação e Tecnologia - São Paulo (PROINTE-SP)", "EDU"),
+    ("Centro de Ciência para o Desenvolvimento da Gestão Intergovernamental e Educação Pública (CCD-GIEP)", "EDU"),
+    ("Centro de Ciência para o Desenvolvimento em Saúde Hidrossanitária e Qualidade de Vida (CCD - SHQV)", "SAU"),
+    ("Centro de Evidências e Governança para Políticas Públicas de Inovação (CEPoPI) / Arquiteturas de Evidências e Governança de Políticas de Inovação Interfederativa em Regiões Metropolitanas", "EDU"),
+    ("Centro de Excelência em IA SP GOV (IA4GOV)", "TEC"),
+    ("Centro de IA e Gestão Pública (CIA-GP)", "TEC"),
+    ("Centro de Inovação e Soluções para Transição Energética em Municípios (CISTEM)", "ENE"),
+    ("Centro de Inteligência Analítica em NF-e: Auditoria e Compliance Fiscal", "TEC"),
+    ("Centro de Pesquisa Aplicada em Sustentabilidade Hídrica e Gestão de Recursos Ambientais (CEHIGERA)", "ENE"),
+    ("Centro de Pesquisas em Direito e Avaliação de Tecnologias em Saúde (DATS)", "SAU"),
+    ("Centro Multidisciplinar de Estratégia, Pesquisa e Inovação da Procuradoria Geral do Estado de São Paulo (CeMEPI-PGE)", "EDU"),
+    ("Centro Paulista de Estudos da Transição Energética (CPTEn)", "ENE"),
+    ("Centros de Ciência para o Desenvolvimento Cenas Abertas de Uso de Drogas", "SAU"),
+    ("Conectando Dados, Transformando São Carlos (IntegraSanca)", "TEC"),
+    ("CONVERGE - Centro de Ciência para o Desenvolvimento de Soluções Digitais Colaborativas de Convergência de Documentos e Ações Culturais-Criativas Dedicadas ao Patrimônio Histórico e Cultural do Estado de São Paulo", "TEC"),
+    ("Orientações da PGE-SP e sua Aplicação pela Gestão Pública Paulista", "EDU"),
+    ("Projeto CID-SP EMERGÊNCIAS: Centro de Inteligência de Dados em Saúde Pública", "SAU"),
+    ("Restauração de vegetação nativa na Mata Atlântica pela combinação estratégica de medidas obrigatórias e compromissos voluntários (CCD-EMA)", "ENE"),
+    ("Centro de Ciência para o Desenvolvimento - Tecnologia Assistiva e Acessibilidade em Libras (CCD-TAAL)", "EDU"),
+    ("Centro de Pesquisa e Inovação em Equidade, Educação Física Inclusiva e Esporte Paralímpico", "EDU"),
+    ("Centro de Tecnologias Assistivas para as Atividades da Vida Diária (Tecvida)", "SAU"),
+    ("Centro Multidisciplinar para o Desenvolvimento de Tecnologia Assistiva (CMDTA)", "SAU"),
+    ("Centro Multiprofissional de Estudos Paralímpico e Paradesportivo (CMEPP)", "EDU"),
+    ("Inclusão Produtiva da Pessoa com Deficiência: CCDIP-PcD", "EDU"),
+    ("Núcleo de Pesquisa em Manufatura Aditiva de Metais (MAM)", "IND"),
+    ("Centro de Ciência para o Desenvolvimento Carbono Neutro", "ENE"),
+    ("Centro de Ciência para o Desenvolvimento: Cetras Universitário - CEMPAS (Centro de Medicina e Pesquisa em Animais Selvagens)", "SAU"),
+    ("Centro de Estudos e Proteção das Abelhas (CEPA)", "AG"),
+    ("Centro para Segurança Hídrica e Alimentar em Zonas Críticas", "AG"),
+    ("Centro Paulista de Estudos em Biogás e Bioprodutos (CP2B)", "ENE"),
+    ("Integração Inteligente e Sistêmica de Dados para o Monitoramento e Avaliação de Políticas Públicas de Descarbonização no Setor de Transporte Rodoviário - CPT-MOBi: Centro Paulista de Inteligência Estratégica para a Descarbonização do Transporte Rodoviário", "INF"),
+    ("BioForti na Saúde (BFS)", "SAU"),
+    ("CCD - Sustenta Saúde - Centro de Ciência para o Desenvolvimento de Estratégias de Modernização Tecnológica e Eficiência em Infraestrutura Médica Hospitalar no Estado de São Paulo", "SAU"),
+    ("Centro Avançado para o Desenvolvimento de Pesquisas Clínicas ARO-HCFMUSP", "SAU"),
+    ("Centro de Ciência e Inovação dos Cuidados em Fonoaudiologia Aplicados ao SUS (CCIF-SUS)", "SAU"),
+    ("Centro de Ciência para o Desenvolvimento de Modelos Inteligentes no SUS para o Tratamento de Pessoas com Demência (CCD-MIDEM)", "SAU"),
+    ("Centro de Ciência para o Desenvolvimento em Xenotransplante", "SAU"),
+    ("Centro de Ciência para o Desenvolvimento: Observatório de Políticas para o Álcool", "SAU"),
+    ("Centro de Ciência Translacional e Desenvolvimento de Biofármacos", "SAU"),
+    ("Centro de Ciência, Tecnologia e Desenvolvimento para inovação em Medicina e Saúde: In.lab.iNovaHC FMUSP", "SAU"),
+    ("Centro de Doenças Tromboembólicas (CDT)", "SAU"),
+    ("Centro de Inovação em Funcionalidade e Tecnologia Robótica (CIFT)", "SAU"),
+    ("Centro de Pesquisa e Desenvolvimento em Imunobiológicos (CeRDI)", "SAU"),
+    ("Centro de Pesquisa, Diagnóstico e Vigilância Integrada de Doenças Infecciosas - SP (CPDVI-SP)", "SAU"),
+    ("Centro de Produção e Imunobiológicos - Vacina da Raiva (CePI - Raiva)", "SAU"),
+    ("Centro de Robótica para Inclusão, Autonomia e Reabilitação (CRIAR)", "SAU"),
+    ("Centro de Tecnologia em Arbovírus - CeTA", "SAU"),
+    ("Centro para Ciência do Desenvolvimento (CCD): Gênero, Mulheres, Vulnerabilidade e Uso de Substâncias Psicoativas", "SAU"),
+    ("Centro para Observatório e Pesquisa em Inteligência Hospitalar (CORE-HI)", "SAU"),
+    ("Centro para Vigilância Viral e Avaliação Sorológica (CeVIVAS)", "SAU"),
+    ("CF-MED: Validação Clínica de Biossensores Point-of-Care para Detecção de Resistência Antimicrobiana: Estudo de Impacto no SUS", "SAU"),
+    ("Controle do Câncer no Estado de São Paulo (ConeCta-SP)", "SAU"),
+    ("Grupo para Desenvolvimento Avançado - Vacina de Zika (GDA-Zika)", "SAU"),
+    ("INTEGRA-CD - Centro de Inovação e Integração do Cuidado em Câncer Digestivo", "SAU"),
+    ("Núcleo de Terapia Avançada (Nutera)", "SAU"),
+    ("Observatório Regional de Saúde em doenças de evolução avançada e cuidados paliativos", "SAU"),
+    ("Plataforma de Inovação Tecnológica para Emergências em Saúde (PITES)", "SAU"),
+    ("Programa multicêntrico utilizando radioligantes de PSMA para o diagnóstico e terapia de pacientes com câncer de próstata", "SAU"),
+    ("Saúde mental de adolescentes e jovens estudantes de música: Um estudo misto no Guri e Escola de Música do Estado de São Paulo/Emesp - Tom Jobim", "SAU"),
+    ("Centro de Agricultura Tropical Sustentável: Ciência, Biodiversidade e Inovação para a Agricultura Sustentável, Integrando as Dimensões Social, Ambiental e Econômica para a Segurança Alimentar e o Fortalecimento das Cadeias Produtivas", "AG"),
+    ("Centro de Ciência para o Desenvolvimento em Sanidade na Piscicultura", "AG"),
+    ("Núcleo de Pesquisa Pescado para Saúde", "AG"),
+    ("Plataforma Biotecnológica Integrada de Ingredientes Saudáveis (PBIS)", "AG"),
+    ("PROCARNE 60 + Centro Integrado de Ciência, Tecnologia e Inovação em Produtos Cárneos para Longevidade Saudável", "AG"),
+    ("Centro de Estudos em Analytics e Inteligência Territorial para Políticas de Segurança - FGV Analytics 2", "TEC"),
+    ("Centro de Estudos em Analytics e Políticas de Segurança - FGV Analytics", "TEC"),
+    ("Centro de Pesquisa e Desenvolvimento sobre Conhecimento ao Vivo", "TEC"),
+    ("Centro de Ciência para o Desenvolvimento de Tecnologias para Captura e Armazenamento de CO2 da Indústria Sucroenergética", "ENE"),
+    ("Centro de Ciência para o Desenvolvimento do Etanol - CCD Etanol", "ENE"),
+    ("Centro de Ciências para o Desenvolvimento em Energias Renováveis e Combustíveis do Futuro (CCD-ERCF)", "ENE"),
+    ("Centro Paulista de Planejamento Energético Integrado - CPPLEI", "ENE"),
+    ("Laboratório de Programas e Projetos Integrados para a Governança Energética Municipal: LAPPI-GOVE", "ENE"),
+]
+
+CODIGO_CATEGORIA_CCD = {
+    "AG": "Agricultura, Alimentação e Bioeconomia",
+    "SAU": "Saúde e Bem-Estar",
+    "ENE": "Energia, Clima e Sustentabilidade",
+    "INF": "Infraestrutura, Mobilidade e Cidades",
+    "TEC": "Tecnologia, IA e Transformação Digital",
+    "EDU": "Educação, Inclusão e Políticas Públicas",
+    "IND": "Indústria, Materiais e Economia Circular",
+}
+
+
+def _encontrar_fonte_ccd(titulo: str, fontes: list):
+    """Acha o registro de origem (catálogo base/complementar) do mesmo centro, por título normalizado ou sigla."""
+    chave = _normalizar_chave_fapesp(titulo)[:65]
+    for f in fontes:
+        if _normalizar_chave_fapesp(f["titulo"])[:65] == chave:
+            return f
+    sig = _siglas_ccd(titulo)
+    if sig:
+        for f in fontes:
+            if sig & _siglas_ccd(f["titulo"]):
+                return f
+    return None
+
+
+def _fontes_enriquecimento_ccd():
+    fontes = [item.copy() for item in CATALOGO_BASE_CCDS_FAPESP]
+    for tit, cat, sede in CCDS_COMPLEMENTARES_77:
+        fontes.append({
+            "titulo": tit,
+            "categoria": cat,
+            "instituicao_sede": sede,
+            "parceiros_publicos": "Órgãos Públicos Parceiros / Governo de SP",
+            "responsavel": "Consultar portal ccd.fapesp.br",
+            "processo": "Programa CCD / FAPESP",
+            "resumo": "",
+            "link": "https://ccd.fapesp.br/",
+        })
+    return fontes
+
+
 @st.cache_data(ttl=86400, show_spinner=False)
 def carregar_ccds_fapesp():
     agora_br = datetime.now(FUSO_BRASILIA).strftime("%d/%m/%Y às %H:%M")
+    fontes = _fontes_enriquecimento_ccd()
+
+    # A lista oficial de 115 centros define o conjunto. Cada um é enriquecido com
+    # sede, parceiros, responsável e link quando há dados disponíveis.
     itens_map = {}
-
-    def _chave_ccd(titulo_str: str) -> str:
-        return _normalizar_chave_fapesp(titulo_str)[:65]
-
-    for item in CATALOGO_BASE_CCDS_FAPESP:
-        itens_map[_chave_ccd(item["titulo"])] = item.copy()
-
-    for tit, cat, sede in CCDS_COMPLEMENTARES_77:
-        chave = _chave_ccd(tit)
-        if chave not in itens_map:
-            itens_map[chave] = {
-                "titulo": tit,
-                "categoria": cat,
-                "instituicao_sede": sede,
-                "parceiros_publicos": "Órgãos Públicos Parceiros / Governo de SP",
-                "responsavel": "Consultar portal ccd.fapesp.br",
-                "processo": "Programa CCD / FAPESP",
-                "resumo": f"Centro de Ciência para o Desenvolvimento apoiado pela FAPESP na área de {cat}.",
-                "link": "https://ccd.fapesp.br/",
-            }
+    for titulo, cod in CCDS_OFICIAIS_115:
+        categoria = CODIGO_CATEGORIA_CCD[cod]
+        base = _encontrar_fonte_ccd(titulo, fontes) or {}
+        itens_map[_normalizar_chave_fapesp(titulo)[:65]] = {
+            "titulo": titulo,
+            "categoria": categoria,
+            "instituicao_sede": base.get("instituicao_sede", "Instituição Paulista / FAPESP"),
+            "parceiros_publicos": base.get("parceiros_publicos", "Órgãos Públicos Parceiros / Governo de SP"),
+            "responsavel": base.get("responsavel", "Consultar portal ccd.fapesp.br"),
+            "processo": base.get("processo", "Programa CCD / FAPESP"),
+            "resumo": base.get("resumo") or f"Centro de Ciência para o Desenvolvimento apoiado pela FAPESP na área de {categoria}.",
+            "link": base.get("link", "https://ccd.fapesp.br/"),
+        }
 
     fonte_origem = "Portal Oficial CCD/FAPESP (ccd.fapesp.br)"
     try:
@@ -755,18 +918,18 @@ def carregar_ccds_fapesp():
                     else _parsear_ccds_markdown(raw_md)
                 )
                 for item_ext in extraidos:
-                    chave = _chave_ccd(item_ext["titulo"])
-                    if chave not in itens_map:
-                        itens_map[chave] = item_ext
-                    else:
-                        if item_ext["instituicao_sede"] and "Paulista" not in item_ext["instituicao_sede"]:
-                            itens_map[chave]["instituicao_sede"] = item_ext["instituicao_sede"]
-                        if item_ext["parceiros_publicos"] and "Parceiros" not in item_ext["parceiros_publicos"]:
-                            itens_map[chave]["parceiros_publicos"] = item_ext["parceiros_publicos"]
-                        if item_ext["responsavel"] and "Consultar" not in item_ext["responsavel"]:
-                            itens_map[chave]["responsavel"] = item_ext["responsavel"]
-                        if item_ext.get("link") and item_ext["link"] != "https://ccd.fapesp.br/":
-                            itens_map[chave]["link"] = item_ext["link"]
+                    # Só enriquece centros já na lista oficial; nunca adiciona novos.
+                    alvo = itens_map.get(_normalizar_chave_fapesp(item_ext["titulo"])[:65])
+                    if alvo is None:
+                        continue
+                    if item_ext["instituicao_sede"] and "Paulista" not in item_ext["instituicao_sede"]:
+                        alvo["instituicao_sede"] = item_ext["instituicao_sede"]
+                    if item_ext["parceiros_publicos"] and "Parceiros" not in item_ext["parceiros_publicos"]:
+                        alvo["parceiros_publicos"] = item_ext["parceiros_publicos"]
+                    if item_ext["responsavel"] and "Consultar" not in item_ext["responsavel"]:
+                        alvo["responsavel"] = item_ext["responsavel"]
+                    if item_ext.get("link") and item_ext["link"] != "https://ccd.fapesp.br/":
+                        alvo["link"] = item_ext["link"]
             fonte_origem = "Sincronizado ao vivo com https://ccd.fapesp.br/"
         except Exception:
             pass
